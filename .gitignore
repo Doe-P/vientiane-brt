@@ -1,0 +1,38 @@
+# OS / editor
+.DS_Store
+.idea/
+.vscode/*
+!.vscode/extensions.json
+
+# Dependencies and build output
+node_modules/
+dist/
+dev-dist/
+build/
+coverage/
+*.tsbuildinfo
+.cache/
+
+# Environment and secrets (templates included on purpose: never commit real values)
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+*.pfx
+
+# Logs
+*.log
+npm-debug.log*
+bun-debug.log*
+
+# Local data
+data/backups/
+*.dump
+
+# Archify: keep sources (docs/diagrams/src/) and the HTML diagrams,
+# ignore delivery receipts, browser-check evidence and review runs
+docs/diagrams/*.json
+docs/diagrams/.review/
+.archify/

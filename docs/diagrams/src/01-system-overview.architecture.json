@@ -1,0 +1,48 @@
+{
+  "schema_version": 1,
+  "diagram_type": "architecture",
+  "meta": {
+    "title": "Vientiane BRT Tracker — System Overview (MVP)",
+    "output": "docs/diagrams/01-system-overview.html",
+    "locale": "en",
+    "quality_profile": "showcase"
+  },
+  "layout": { "mode": "auto" },
+  "components": [
+    { "id": "passenger", "type": "external", "label": "Passenger", "sublabel": "phone browser, no login" },
+    { "id": "admin", "type": "external", "label": "Admin", "sublabel": "single password" },
+    { "id": "consumers", "type": "external", "label": "Other transit apps", "sublabel": "open GTFS feed" },
+    { "id": "pwa", "type": "frontend", "label": "Passenger PWA", "sublabel": "React + Vite, offline cache", "href": "02-check-arrivals.sequence.html" },
+    { "id": "adminui", "type": "frontend", "label": "Admin pages", "sublabel": "/admin in the same SPA" },
+    { "id": "pages", "type": "cloud", "label": "Cloudflare Pages", "sublabel": "static SPA + _redirects" },
+    { "id": "edge", "type": "cloud", "label": "Cloudflare DNS + proxy", "sublabel": "SSL, DDoS, api.<domain>" },
+    { "id": "caddy", "type": "security", "label": "Caddy", "sublabel": "HTTPS reverse proxy" },
+    { "id": "api", "type": "backend", "label": "Elysia API", "sublabel": "Bun, REST /api/v1 + /ws", "href": "04-eta-pipeline.dataflow.html" },
+    { "id": "memory", "type": "database", "label": "In-memory state", "sublabel": "vehicles, arrivals, rate limits", "href": "05-vehicle-freshness.lifecycle.html" },
+    { "id": "jobs", "type": "backend", "label": "Scheduled jobs", "sublabel": "03:00 learn, 02:00 backup" },
+    { "id": "db", "type": "database", "label": "PostgreSQL 16 + PostGIS", "sublabel": "GTFS, pings, reports" },
+    { "id": "r2", "type": "cloud", "label": "Cloudflare R2", "sublabel": "pg_dump, 14 days" }
+  ],
+  "boundaries": [
+    { "kind": "region", "label": "VPS Singapore — Docker Compose", "wraps": ["caddy", "api", "memory", "jobs", "db"] }
+  ],
+  "connections": [
+    { "id": "passenger-uses-pwa", "from": "passenger", "to": "pwa", "label": "open app", "variant": "emphasis" },
+    { "id": "pages-serves-pwa", "from": "pages", "to": "pwa", "label": "static files" },
+    { "id": "admin-uses-ui", "from": "admin", "to": "adminui", "label": "manage" },
+    { "id": "pwa-to-edge", "from": "pwa", "to": "edge", "label": "HTTPS + WSS", "variant": "emphasis" },
+    { "id": "adminui-to-edge", "from": "adminui", "to": "edge", "label": "JWT REST", "variant": "security" },
+    { "id": "consumers-to-edge", "from": "consumers", "to": "edge", "label": "GET /gtfs.zip", "variant": "dashed" },
+    { "id": "edge-to-caddy", "from": "edge", "to": "caddy", "label": "proxy", "variant": "emphasis" },
+    { "id": "caddy-to-api", "from": "caddy", "to": "api", "label": ":3000", "variant": "emphasis" },
+    { "id": "api-memory", "from": "api", "to": "memory", "label": "live state" },
+    { "id": "api-db", "from": "api", "to": "db", "label": "SQL + PostGIS" },
+    { "id": "jobs-db", "from": "jobs", "to": "db", "label": "segment_times" },
+    { "id": "jobs-r2", "from": "jobs", "to": "r2", "label": "nightly backup", "variant": "dashed" }
+  ],
+  "cards": [
+    { "dot": "cyan", "title": "Edge", "items": ["Web app is static on Cloudflare Pages (free)", "API at api.<domain>, domain bought via Cloudflare Registrar", "VPS provider still to be chosen (~4–6 USD/month)"] },
+    { "dot": "emerald", "title": "Backend", "items": ["One Elysia process on Bun serves REST and WebSocket", "No Redis in the MVP: live vehicles, arrivals and rate limits live in memory", "After a restart, live data rebuilds from new pings within minutes; schedule shown meanwhile"] },
+    { "dot": "rose", "title": "Access", "items": ["Passengers never log in; location is sent only in ride mode", "Admin endpoints require a JWT from a single password"] }
+  ]
+}

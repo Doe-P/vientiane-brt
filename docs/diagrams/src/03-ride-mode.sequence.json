@@ -1,0 +1,258 @@
+{
+  "schema_version": 1,
+  "diagram_type": "sequence",
+  "meta": {
+    "title": "Ride Mode — Passenger Shares Location",
+    "output": "docs/diagrams/03-ride-mode.sequence.html",
+    "locale": "en",
+    "quality_profile": "showcase",
+    "parentHref": "01-system-overview.html"
+  },
+  "participants": [
+    {
+      "id": "passenger",
+      "type": "external",
+      "label": "Passenger",
+      "sublabel": "on a BRT bus"
+    },
+    {
+      "id": "pwa",
+      "type": "frontend",
+      "label": "Passenger PWA",
+      "sublabel": "/ride screen"
+    },
+    {
+      "id": "device",
+      "type": "frontend",
+      "label": "Browser APIs",
+      "sublabel": "Geolocation, Wake Lock"
+    },
+    {
+      "id": "api",
+      "type": "backend",
+      "label": "Elysia API",
+      "sublabel": "rides, pings"
+    },
+    {
+      "id": "memory",
+      "type": "database",
+      "label": "In-memory state",
+      "sublabel": "vehicles"
+    },
+    {
+      "id": "db",
+      "type": "database",
+      "label": "PostGIS",
+      "sublabel": "ride_sessions, pings"
+    }
+  ],
+  "segments": [
+    {
+      "from": 150,
+      "to": 356,
+      "label": "Start ride"
+    },
+    {
+      "from": 362,
+      "to": 612,
+      "label": "Tracking"
+    },
+    {
+      "from": 618,
+      "to": 712,
+      "label": "End ride"
+    }
+  ],
+  "messages": [
+    {
+      "id": "tap-on-bus",
+      "from": "passenger",
+      "to": "pwa",
+      "y": 160,
+      "label": "tap I'm on the bus",
+      "variant": "emphasis"
+    },
+    {
+      "id": "ask-permission",
+      "from": "pwa",
+      "to": "device",
+      "y": 188,
+      "label": "ask location permission",
+      "variant": "security",
+      "note": "One-line reason first; if denied, ride mode cannot start"
+    },
+    {
+      "id": "permission-ok",
+      "from": "device",
+      "to": "pwa",
+      "y": 256,
+      "label": "allowed + wake lock",
+      "variant": "return"
+    },
+    {
+      "id": "start-ride",
+      "from": "pwa",
+      "to": "api",
+      "y": 284,
+      "label": "POST /rides",
+      "variant": "emphasis"
+    },
+    {
+      "id": "insert-session",
+      "from": "api",
+      "to": "db",
+      "y": 312,
+      "label": "new session, random id"
+    },
+    {
+      "id": "session-id",
+      "from": "api",
+      "to": "pwa",
+      "y": 340,
+      "label": "session_id",
+      "variant": "return"
+    },
+    {
+      "id": "positions",
+      "from": "device",
+      "to": "pwa",
+      "y": 372,
+      "label": "position every 5 s",
+      "variant": "dashed"
+    },
+    {
+      "id": "send-pings",
+      "from": "pwa",
+      "to": "api",
+      "y": 400,
+      "label": "POST pings (1–4 pts)",
+      "variant": "emphasis",
+      "note": "Batched every 15 s; server allows 1 request / 10 s"
+    },
+    {
+      "id": "store-pings",
+      "from": "api",
+      "to": "db",
+      "y": 456,
+      "label": "store + match to shape"
+    },
+    {
+      "id": "matched",
+      "from": "db",
+      "to": "api",
+      "y": 484,
+      "label": "dist_m, on_route",
+      "variant": "return"
+    },
+    {
+      "id": "update-vehicle",
+      "from": "api",
+      "to": "memory",
+      "y": 512,
+      "label": "bind or create vehicle",
+      "note": "On bus: 3 on-route points, moving forward, > 12 km/h"
+    },
+    {
+      "id": "ride-update",
+      "from": "api",
+      "to": "pwa",
+      "y": 568,
+      "label": "next stop + ETA (WS)",
+      "variant": "return"
+    },
+    {
+      "id": "countdown",
+      "from": "pwa",
+      "to": "passenger",
+      "y": 596,
+      "label": "countdown, alert near stop",
+      "variant": "return"
+    },
+    {
+      "id": "end-ride",
+      "from": "pwa",
+      "to": "api",
+      "y": 628,
+      "label": "POST /rides/:id/end",
+      "note": "Tap End, or automatic when off route > 3 min"
+    },
+    {
+      "id": "close-session",
+      "from": "api",
+      "to": "db",
+      "y": 684,
+      "label": "set ended_at"
+    }
+  ],
+  "activations": [
+    {
+      "participant": "pwa",
+      "from": 156,
+      "to": 692,
+      "type": "frontend"
+    },
+    {
+      "participant": "device",
+      "from": 184,
+      "to": 378,
+      "type": "frontend"
+    },
+    {
+      "participant": "api",
+      "from": 280,
+      "to": 346,
+      "type": "backend"
+    },
+    {
+      "participant": "api",
+      "from": 396,
+      "to": 574,
+      "type": "backend"
+    },
+    {
+      "participant": "db",
+      "from": 452,
+      "to": 490,
+      "type": "database"
+    },
+    {
+      "participant": "memory",
+      "from": 508,
+      "to": 542,
+      "type": "database"
+    },
+    {
+      "participant": "api",
+      "from": 624,
+      "to": 690,
+      "type": "backend"
+    }
+  ],
+  "cards": [
+    {
+      "dot": "rose",
+      "title": "Privacy",
+      "items": [
+        "Session id is random and changes every trip",
+        "No device id is stored with rides or pings",
+        "Raw pings are deleted after 30 days"
+      ]
+    },
+    {
+      "dot": "amber",
+      "title": "Device limits",
+      "items": [
+        "Browsers stop location when the page is closed or the screen locks",
+        "Wake Lock keeps the screen on during the ride",
+        "iPhone has no web vibration: use sound or on-screen alert"
+      ]
+    },
+    {
+      "dot": "emerald",
+      "title": "Value to others",
+      "items": [
+        "Every confirmed rider turns a schedule slot into a live bus for people waiting at later stops"
+      ]
+    }
+  ]
+}

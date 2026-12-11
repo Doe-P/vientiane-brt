@@ -1,0 +1,580 @@
+{
+  "schema_version": 1,
+  "diagram_type": "erd",
+  "meta": {
+    "title": "Vientiane BRT Tracker — Database (MVP)",
+    "locale": "en",
+    "output": "docs/diagrams/06-database.erd.html",
+    "quality_profile": "standard"
+  },
+  "layout": {
+    "mode": "grid"
+  },
+  "entities": [
+    {
+      "id": "alerts",
+      "label": "alerts",
+      "tag": "ops",
+      "row": 0,
+      "col": 0,
+      "attributes": [
+        {
+          "name": "id",
+          "type": "bigserial",
+          "key": "pk"
+        },
+        {
+          "name": "route_id",
+          "type": "text",
+          "key": "fk",
+          "references": "routes.id"
+        },
+        {
+          "name": "title_lo",
+          "type": "text"
+        },
+        {
+          "name": "title_en",
+          "type": "text"
+        },
+        {
+          "name": "body_lo",
+          "type": "text"
+        },
+        {
+          "name": "body_en",
+          "type": "text"
+        },
+        {
+          "name": "starts_at",
+          "type": "timestamptz"
+        },
+        {
+          "name": "ends_at",
+          "type": "timestamptz"
+        },
+        {
+          "name": "created_at",
+          "type": "timestamptz"
+        }
+      ]
+    },
+    {
+      "id": "vehicles",
+      "label": "vehicles",
+      "tag": "computed",
+      "row": 1,
+      "col": 0,
+      "attributes": [
+        {
+          "name": "id",
+          "type": "uuid",
+          "key": "pk"
+        },
+        {
+          "name": "pattern_id",
+          "type": "text",
+          "key": "fk",
+          "references": "patterns.id"
+        },
+        {
+          "name": "dist_m",
+          "type": "real"
+        },
+        {
+          "name": "speed_mps",
+          "type": "real"
+        },
+        {
+          "name": "source",
+          "type": "text  -- live | report"
+        },
+        {
+          "name": "last_seen",
+          "type": "timestamptz"
+        }
+      ]
+    },
+    {
+      "id": "routes",
+      "label": "routes",
+      "tag": "static GTFS",
+      "row": 0,
+      "col": 1,
+      "attributes": [
+        {
+          "name": "id",
+          "type": "text",
+          "key": "pk"
+        },
+        {
+          "name": "short_name",
+          "type": "varchar(16)"
+        },
+        {
+          "name": "name_lo",
+          "type": "text"
+        },
+        {
+          "name": "name_en",
+          "type": "text"
+        },
+        {
+          "name": "color",
+          "type": "char(6)"
+        }
+      ]
+    },
+    {
+      "id": "patterns",
+      "label": "patterns",
+      "tag": "static GTFS",
+      "row": 1,
+      "col": 1,
+      "attributes": [
+        {
+          "name": "id",
+          "type": "text",
+          "key": "pk"
+        },
+        {
+          "name": "route_id",
+          "type": "text",
+          "key": "fk",
+          "references": "routes.id"
+        },
+        {
+          "name": "direction",
+          "type": "smallint  -- 0 | 1"
+        },
+        {
+          "name": "headsign_lo",
+          "type": "text"
+        },
+        {
+          "name": "headsign_en",
+          "type": "text"
+        },
+        {
+          "name": "shape",
+          "type": "geometry(LineString,4326)"
+        },
+        {
+          "name": "length_m",
+          "type": "real"
+        }
+      ]
+    },
+    {
+      "id": "headways",
+      "label": "headways",
+      "tag": "static GTFS",
+      "row": 2,
+      "col": 1,
+      "attributes": [
+        {
+          "name": "pattern_id",
+          "type": "text",
+          "key": [
+            "pk",
+            "fk"
+          ],
+          "references": "patterns.id"
+        },
+        {
+          "name": "start_time",
+          "type": "time",
+          "key": "pk"
+        },
+        {
+          "name": "end_time",
+          "type": "time"
+        },
+        {
+          "name": "headway_s",
+          "type": "integer"
+        }
+      ]
+    },
+    {
+      "id": "stops",
+      "label": "stops",
+      "tag": "static GTFS",
+      "row": 0,
+      "col": 2,
+      "attributes": [
+        {
+          "name": "id",
+          "type": "text",
+          "key": "pk"
+        },
+        {
+          "name": "name_lo",
+          "type": "text"
+        },
+        {
+          "name": "name_en",
+          "type": "text"
+        },
+        {
+          "name": "location",
+          "type": "geometry(Point,4326)"
+        },
+        {
+          "name": "verified",
+          "type": "boolean"
+        }
+      ]
+    },
+    {
+      "id": "pattern_stops",
+      "label": "pattern_stops",
+      "tag": "static GTFS",
+      "row": 1,
+      "col": 2,
+      "attributes": [
+        {
+          "name": "pattern_id",
+          "type": "text",
+          "key": [
+            "pk",
+            "fk"
+          ],
+          "references": "patterns.id"
+        },
+        {
+          "name": "seq",
+          "type": "smallint",
+          "key": "pk"
+        },
+        {
+          "name": "stop_id",
+          "type": "text",
+          "key": "fk",
+          "references": "stops.id"
+        },
+        {
+          "name": "dist_m",
+          "type": "real"
+        }
+      ]
+    },
+    {
+      "id": "segment_times",
+      "label": "segment_times",
+      "tag": "static GTFS",
+      "row": 2,
+      "col": 2,
+      "attributes": [
+        {
+          "name": "pattern_id",
+          "type": "text",
+          "key": [
+            "pk",
+            "fk"
+          ],
+          "references": "patterns.id"
+        },
+        {
+          "name": "from_seq",
+          "type": "smallint",
+          "key": "pk"
+        },
+        {
+          "name": "hour_band",
+          "type": "smallint",
+          "key": "pk"
+        },
+        {
+          "name": "day_type",
+          "type": "text",
+          "key": "pk"
+        },
+        {
+          "name": "median_s",
+          "type": "integer"
+        },
+        {
+          "name": "p90_s",
+          "type": "integer"
+        },
+        {
+          "name": "sample_count",
+          "type": "integer"
+        },
+        {
+          "name": "updated_at",
+          "type": "timestamptz"
+        }
+      ]
+    },
+    {
+      "id": "reports",
+      "label": "reports",
+      "tag": "rider data",
+      "row": 0,
+      "col": 3,
+      "attributes": [
+        {
+          "name": "id",
+          "type": "bigserial",
+          "key": "pk"
+        },
+        {
+          "name": "type",
+          "type": "text  -- passed_stop"
+        },
+        {
+          "name": "pattern_id",
+          "type": "text",
+          "key": "fk",
+          "references": "patterns.id"
+        },
+        {
+          "name": "stop_id",
+          "type": "text",
+          "key": "fk",
+          "references": "stops.id"
+        },
+        {
+          "name": "ts",
+          "type": "timestamptz"
+        },
+        {
+          "name": "location",
+          "type": "geometry(Point,4326)"
+        },
+        {
+          "name": "accuracy_m",
+          "type": "real"
+        },
+        {
+          "name": "device_hash",
+          "type": "char(64)"
+        },
+        {
+          "name": "accepted",
+          "type": "boolean"
+        },
+        {
+          "name": "reject_reason",
+          "type": "text"
+        }
+      ]
+    },
+    {
+      "id": "ride_sessions",
+      "label": "ride_sessions",
+      "tag": "rider data",
+      "row": 1,
+      "col": 3,
+      "attributes": [
+        {
+          "name": "id",
+          "type": "uuid",
+          "key": "pk"
+        },
+        {
+          "name": "pattern_id",
+          "type": "text",
+          "key": "fk",
+          "references": "patterns.id"
+        },
+        {
+          "name": "started_at",
+          "type": "timestamptz"
+        },
+        {
+          "name": "ended_at",
+          "type": "timestamptz"
+        },
+        {
+          "name": "end_reason",
+          "type": "text  -- user | off_route | timeout"
+        }
+      ]
+    },
+    {
+      "id": "pings",
+      "label": "pings",
+      "tag": "rider data",
+      "row": 2,
+      "col": 3,
+      "attributes": [
+        {
+          "name": "id",
+          "type": "bigserial",
+          "key": "pk"
+        },
+        {
+          "name": "session_id",
+          "type": "uuid",
+          "key": "fk",
+          "references": "ride_sessions.id"
+        },
+        {
+          "name": "ts",
+          "type": "timestamptz"
+        },
+        {
+          "name": "location",
+          "type": "geometry(Point,4326)"
+        },
+        {
+          "name": "accuracy_m",
+          "type": "real"
+        },
+        {
+          "name": "speed_mps",
+          "type": "real"
+        },
+        {
+          "name": "dist_m",
+          "type": "real"
+        },
+        {
+          "name": "on_route",
+          "type": "boolean"
+        }
+      ]
+    }
+  ],
+  "relationships": [
+    {
+      "id": "patterns_routes",
+      "from": "patterns",
+      "to": "routes",
+      "fromCardinality": "many",
+      "toCardinality": "one",
+      "label": "belongs to"
+    },
+    {
+      "id": "pattern_stops_patterns",
+      "from": "pattern_stops",
+      "to": "patterns",
+      "fromCardinality": "many",
+      "toCardinality": "one"
+    },
+    {
+      "id": "pattern_stops_stops",
+      "from": "pattern_stops",
+      "to": "stops",
+      "fromCardinality": "many",
+      "toCardinality": "one"
+    },
+    {
+      "id": "headways_patterns",
+      "from": "headways",
+      "to": "patterns",
+      "fromCardinality": "many",
+      "toCardinality": "one"
+    },
+    {
+      "id": "segment_times_patterns",
+      "from": "segment_times",
+      "to": "patterns",
+      "fromCardinality": "many",
+      "toCardinality": "one"
+    },
+    {
+      "id": "vehicles_patterns",
+      "from": "vehicles",
+      "to": "patterns",
+      "fromCardinality": "many",
+      "toCardinality": "one",
+      "fromOptional": true,
+      "identifying": false,
+      "variant": "dashed"
+    },
+    {
+      "id": "alerts_routes",
+      "from": "alerts",
+      "to": "routes",
+      "fromCardinality": "many",
+      "toCardinality": "one",
+      "fromOptional": true,
+      "toOptional": true,
+      "identifying": false,
+      "variant": "dashed",
+      "label": "affects"
+    },
+    {
+      "id": "reports_stops",
+      "from": "reports",
+      "to": "stops",
+      "fromCardinality": "many",
+      "toCardinality": "one",
+      "fromOptional": true,
+      "identifying": false,
+      "variant": "dashed"
+    },
+    {
+      "id": "reports_patterns",
+      "from": "reports",
+      "to": "patterns",
+      "fromCardinality": "many",
+      "toCardinality": "one",
+      "fromOptional": true,
+      "identifying": false,
+      "variant": "dashed"
+    },
+    {
+      "id": "ride_sessions_patterns",
+      "from": "ride_sessions",
+      "to": "patterns",
+      "fromCardinality": "many",
+      "toCardinality": "one",
+      "fromOptional": true,
+      "toOptional": true,
+      "identifying": false,
+      "variant": "dashed"
+    },
+    {
+      "id": "pings_ride_sessions",
+      "from": "pings",
+      "to": "ride_sessions",
+      "fromCardinality": "many",
+      "toCardinality": "one",
+      "label": "sent in"
+    }
+  ],
+  "cards": [
+    {
+      "dot": "cyan",
+      "title": "Static GTFS",
+      "items": [
+        "Replaced as a whole by POST /admin/gtfs; ids are the GTFS ids (text)",
+        "dist_m = metres from the start of the pattern shape; stops.verified = false until surveyed on site",
+        "headways uses GTFS frequencies with exact_times = 0 (frequency only, no per-trip times)",
+        "segment_times.from_seq points at pattern_stops(pattern_id, seq); day_type = weekday | weekend"
+      ]
+    },
+    {
+      "dot": "rose",
+      "title": "Rider data and privacy",
+      "items": [
+        "ride_sessions.id is random per trip; no device id is stored with rides or pings",
+        "reports.device_hash = HMAC(local random id + date), changes daily, rate limiting only",
+        "pings and reports older than 30 days are deleted by the 03:00 job"
+      ]
+    },
+    {
+      "dot": "amber",
+      "title": "Indexes",
+      "items": [
+        "GIST: stops.location, patterns.shape",
+        "pings (session_id, ts) and pings (ts) for the nightly job and deletion",
+        "reports (device_hash, ts), reports (ts); alerts (starts_at, ends_at)",
+        "pattern_stops (stop_id) for arrivals per stop"
+      ]
+    },
+    {
+      "dot": "slate",
+      "title": "Computed state",
+      "items": [
+        "Live positions and arrivals live in memory (no Redis); vehicles is an optional snapshot for restarts and admin stats",
+        "Admin login uses ADMIN_PASSWORD_HASH from env, so there is no users table"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,221 @@
+{
+  "schema_version": 1,
+  "diagram_type": "dataflow",
+  "meta": {
+    "title": "Vehicle Position and ETA Pipeline (Steps 1–6)",
+    "output": "docs/diagrams/04-eta-pipeline.dataflow.html",
+    "locale": "en",
+    "quality_profile": "showcase",
+    "parentHref": "01-system-overview.html"
+  },
+  "stages": [
+    {
+      "label": "Inputs"
+    },
+    {
+      "label": "Match + check"
+    },
+    {
+      "label": "Infer vehicle"
+    },
+    {
+      "label": "Predict"
+    },
+    {
+      "label": "Deliver"
+    }
+  ],
+  "nodes": [
+    {
+      "id": "pings",
+      "type": "frontend",
+      "label": "Ride pings",
+      "sublabel": "lat, lon, accuracy",
+      "stage": 0,
+      "tag": "ride mode",
+      "row": 0
+    },
+    {
+      "id": "reports",
+      "type": "frontend",
+      "label": "Passed-stop report",
+      "sublabel": "stop + position",
+      "stage": 0,
+      "tag": "button",
+      "row": 2
+    },
+    {
+      "id": "gtfs",
+      "type": "database",
+      "label": "GTFS shapes",
+      "sublabel": "patterns, stops",
+      "stage": 0,
+      "tag": "PostGIS",
+      "row": 1
+    },
+    {
+      "id": "match",
+      "type": "backend",
+      "label": "Map matching",
+      "sublabel": "step 1",
+      "stage": 1,
+      "tag": "≤ 50 m acc, ≤ 40 m",
+      "row": 0
+    },
+    {
+      "id": "check",
+      "type": "security",
+      "label": "Report check",
+      "sublabel": "step 4",
+      "stage": 1,
+      "tag": "≤ 200 m from stop",
+      "row": 2
+    },
+    {
+      "id": "onbus",
+      "type": "backend",
+      "label": "On-bus check",
+      "sublabel": "step 2",
+      "stage": 2,
+      "tag": "3 pts, > 12 km/h",
+      "row": 0
+    },
+    {
+      "id": "tracker",
+      "type": "backend",
+      "label": "Vehicle tracker",
+      "sublabel": "step 3",
+      "stage": 2,
+      "tag": "bind ≤ 300 m",
+      "row": 1
+    },
+    {
+      "id": "segtimes",
+      "type": "database",
+      "label": "Timing tables",
+      "sublabel": "segment_times, headways",
+      "stage": 2,
+      "tag": "median, p90",
+      "row": 2
+    },
+    {
+      "id": "eta",
+      "type": "backend",
+      "label": "ETA engine",
+      "sublabel": "steps 5–6",
+      "stage": 3,
+      "tag": "every 15 s"
+    },
+    {
+      "id": "arrivals",
+      "type": "database",
+      "label": "arrivals[stop_id]",
+      "sublabel": "in memory",
+      "stage": 4,
+      "tag": "3 per direction"
+    },
+    {
+      "id": "pwa",
+      "type": "frontend",
+      "label": "Passenger PWA",
+      "sublabel": "stop + route pages",
+      "stage": 4,
+      "tag": "WS or GET"
+    }
+  ],
+  "flows": [
+    {
+      "id": "pings-to-match",
+      "from": "pings",
+      "to": "match",
+      "label": "raw positions",
+      "variant": "emphasis"
+    },
+    {
+      "id": "shapes-to-match",
+      "from": "gtfs",
+      "to": "match",
+      "label": "pattern shapes"
+    },
+    {
+      "id": "reports-to-check",
+      "from": "reports",
+      "to": "check",
+      "label": "report + position"
+    },
+    {
+      "id": "match-to-onbus",
+      "from": "match",
+      "to": "onbus",
+      "label": "dist_m, on_route",
+      "variant": "emphasis"
+    },
+    {
+      "id": "onbus-to-tracker",
+      "from": "onbus",
+      "to": "tracker",
+      "label": "confirmed rider",
+      "variant": "emphasis"
+    },
+    {
+      "id": "check-to-tracker",
+      "from": "check",
+      "to": "tracker",
+      "label": "accepted report"
+    },
+    {
+      "id": "tracker-to-eta",
+      "from": "tracker",
+      "to": "eta",
+      "label": "dist_m + source",
+      "variant": "emphasis"
+    },
+    {
+      "id": "segtimes-to-eta",
+      "from": "segtimes",
+      "to": "eta",
+      "label": "times + headways"
+    },
+    {
+      "id": "eta-to-arrivals",
+      "from": "eta",
+      "to": "arrivals",
+      "label": "eta min/max",
+      "variant": "emphasis"
+    },
+    {
+      "id": "arrivals-to-pwa",
+      "from": "arrivals",
+      "to": "pwa",
+      "label": "push / poll",
+      "variant": "emphasis"
+    }
+  ],
+  "cards": [
+    {
+      "dot": "emerald",
+      "title": "Live path",
+      "items": [
+        "Rider pings → matched to the route → confirmed on bus → bound to one vehicle → ETA",
+        "Live range = sum of median to sum of p90 segment times"
+      ]
+    },
+    {
+      "dot": "amber",
+      "title": "Fallbacks",
+      "items": [
+        "Reports and 60–300 s old data are projected forward; range widens ±1 min every 2 min",
+        "Older than 5 min: dropped, slot shows schedule 'every ~X min'",
+        "No delay_s in MVP: the timetable has frequencies only"
+      ]
+    },
+    {
+      "dot": "slate",
+      "title": "Tuning",
+      "items": [
+        "Numbers in tags are defaults in one config file",
+        "Step 7 (03:00) refreshes segment_times from pings, 14-day rolling median"
+      ]
+    }
+  ]
+}

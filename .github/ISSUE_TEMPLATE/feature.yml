@@ -1,0 +1,28 @@
+name: Feature request
+description: A new feature or change. Starts the G1 requirements step.
+title: "[Feature] "
+labels: ["enhancement", "status:needs-approval"]
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: Problem / background
+      description: What problem does this solve, and for whom?
+    validations:
+      required: true
+  - type: textarea
+    id: outcome
+    attributes:
+      label: Expected outcome
+    validations:
+      required: true
+  - type: input
+    id: feature
+    attributes:
+      label: Affected feature(s)
+      placeholder: <feature_slug>, <feature_slug>
+  - type: textarea
+    id: references
+    attributes:
+      label: References
+      description: Backend API docs, designs, screenshots, related issues

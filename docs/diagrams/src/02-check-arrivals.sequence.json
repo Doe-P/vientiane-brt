@@ -1,0 +1,250 @@
+{
+  "schema_version": 1,
+  "diagram_type": "sequence",
+  "meta": {
+    "title": "Check Arrivals at a Stop",
+    "output": "docs/diagrams/02-check-arrivals.sequence.html",
+    "locale": "en",
+    "quality_profile": "showcase",
+    "parentHref": "01-system-overview.html"
+  },
+  "participants": [
+    {
+      "id": "passenger",
+      "type": "external",
+      "label": "Passenger",
+      "sublabel": "first visit"
+    },
+    {
+      "id": "pwa",
+      "type": "frontend",
+      "label": "Passenger PWA",
+      "sublabel": "React + Vite"
+    },
+    {
+      "id": "sw",
+      "type": "frontend",
+      "label": "Service Worker",
+      "sublabel": "offline cache"
+    },
+    {
+      "id": "api",
+      "type": "backend",
+      "label": "Elysia API",
+      "sublabel": "/api/v1 + /ws"
+    },
+    {
+      "id": "memory",
+      "type": "database",
+      "label": "In-memory state",
+      "sublabel": "arrivals[stop_id]"
+    },
+    {
+      "id": "db",
+      "type": "database",
+      "label": "PostGIS",
+      "sublabel": "stops"
+    }
+  ],
+  "segments": [
+    {
+      "from": 150,
+      "to": 372,
+      "label": "Find a stop"
+    },
+    {
+      "from": 378,
+      "to": 544,
+      "label": "Load arrivals"
+    },
+    {
+      "from": 550,
+      "to": 650,
+      "label": "Live updates"
+    }
+  ],
+  "messages": [
+    {
+      "id": "open-app",
+      "from": "passenger",
+      "to": "pwa",
+      "y": 160,
+      "label": "open app"
+    },
+    {
+      "id": "read-cache",
+      "from": "pwa",
+      "to": "sw",
+      "y": 188,
+      "label": "cached routes + stops"
+    },
+    {
+      "id": "cache-hit",
+      "from": "sw",
+      "to": "pwa",
+      "y": 216,
+      "label": "route diagram data",
+      "variant": "return"
+    },
+    {
+      "id": "nearby",
+      "from": "pwa",
+      "to": "api",
+      "y": 244,
+      "label": "GET /stops/nearby",
+      "variant": "emphasis",
+      "note": "Only if location allowed; otherwise last-used stop or manual pick"
+    },
+    {
+      "id": "nearest-query",
+      "from": "api",
+      "to": "db",
+      "y": 302,
+      "label": "nearest 5 stops"
+    },
+    {
+      "id": "nearest-rows",
+      "from": "db",
+      "to": "api",
+      "y": 330,
+      "label": "stops",
+      "variant": "return"
+    },
+    {
+      "id": "nearby-result",
+      "from": "api",
+      "to": "pwa",
+      "y": 358,
+      "label": "5 stops",
+      "variant": "return"
+    },
+    {
+      "id": "arrivals",
+      "from": "pwa",
+      "to": "api",
+      "y": 388,
+      "label": "GET /stops/:id/arrivals",
+      "variant": "emphasis"
+    },
+    {
+      "id": "read-arrivals",
+      "from": "api",
+      "to": "memory",
+      "y": 416,
+      "label": "read arrivals"
+    },
+    {
+      "id": "arrivals-rows",
+      "from": "memory",
+      "to": "api",
+      "y": 444,
+      "label": "3 per direction",
+      "variant": "return"
+    },
+    {
+      "id": "arrivals-result",
+      "from": "api",
+      "to": "pwa",
+      "y": 472,
+      "label": "eta range + source",
+      "variant": "return",
+      "note": "Schedule slot (every ~X min) when no live bus"
+    },
+    {
+      "id": "render",
+      "from": "pwa",
+      "to": "passenger",
+      "y": 534,
+      "label": "big minutes + Live/Estimated",
+      "variant": "return"
+    },
+    {
+      "id": "subscribe",
+      "from": "pwa",
+      "to": "api",
+      "y": 566,
+      "label": "WS sub stop:<id>",
+      "variant": "dashed"
+    },
+    {
+      "id": "push",
+      "from": "api",
+      "to": "pwa",
+      "y": 594,
+      "label": "push arrivals on change",
+      "variant": "dashed",
+      "note": "If the socket drops: GET every 20 s"
+    }
+  ],
+  "activations": [
+    {
+      "participant": "pwa",
+      "from": 156,
+      "to": 610,
+      "type": "frontend"
+    },
+    {
+      "participant": "sw",
+      "from": 184,
+      "to": 222,
+      "type": "frontend"
+    },
+    {
+      "participant": "api",
+      "from": 240,
+      "to": 364,
+      "type": "backend"
+    },
+    {
+      "participant": "db",
+      "from": 298,
+      "to": 336,
+      "type": "database"
+    },
+    {
+      "participant": "api",
+      "from": 384,
+      "to": 478,
+      "type": "backend"
+    },
+    {
+      "participant": "memory",
+      "from": 412,
+      "to": 450,
+      "type": "database"
+    },
+    {
+      "participant": "api",
+      "from": 562,
+      "to": 600,
+      "type": "backend"
+    }
+  ],
+  "cards": [
+    {
+      "dot": "emerald",
+      "title": "Goal",
+      "items": [
+        "A new passenger sees the next bus at their stop within 30 seconds",
+        "No sign-up; location is asked only when needed"
+      ]
+    },
+    {
+      "dot": "amber",
+      "title": "Data source badge",
+      "items": [
+        "Live: rider data ≤ 60 s old",
+        "Recent report: button report or ageing live data",
+        "Schedule: frequency only, shown as 'every ~X min'"
+      ]
+    },
+    {
+      "dot": "slate",
+      "title": "Offline",
+      "items": [
+        "Route diagram and stops come from the Service Worker cache",
+        "No network: banner 'No signal, showing schedule times'"
+      ]
+    }
+  ]
+}

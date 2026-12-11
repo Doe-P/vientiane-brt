@@ -1,0 +1,50 @@
+name: Task
+description: One implementation task from an approved task breakdown (G3)
+title: "[<KEY>-T-NN] "
+labels: ["type:task", "status:ready"]
+body:
+  - type: input
+    id: task_id
+    attributes:
+      label: Task ID
+      placeholder: <KEY>-T-02
+    validations:
+      required: true
+  - type: input
+    id: requirements
+    attributes:
+      label: Covers requirements
+      placeholder: <KEY>-REQ-01/AC-1, <KEY>-REQ-03/AC-2
+    validations:
+      required: true
+  - type: input
+    id: task_doc
+    attributes:
+      label: Task breakdown section
+      placeholder: docs/implementation/<feature>/task-breakdown.md#<key>-t-02
+    validations:
+      required: true
+  - type: textarea
+    id: goal
+    attributes:
+      label: Goal
+    validations:
+      required: true
+  - type: textarea
+    id: acceptance
+    attributes:
+      label: Acceptance criteria
+      value: |
+        - [ ] <KEY>-REQ-NN/AC-N — <criterion, copied from requirements.md>
+    validations:
+      required: true
+  - type: input
+    id: handoff
+    attributes:
+      label: "Implementer handoff (TODO(doe-init): implementer to be assigned)"
+      placeholder: docs/implementation/<feature>/handoffs/<issue#>-<KEY>-T-NN.md (local)
+  - type: input
+    id: depends_on
+    attributes:
+      label: Depends on
+      placeholder: "#123"

@@ -1,0 +1,37 @@
+{
+  "schema_version": 3,
+  "diagram_type": "lifecycle",
+  "meta": {
+    "title": "Vehicle Data Freshness",
+    "output": "docs/diagrams/05-vehicle-freshness.lifecycle.html",
+    "locale": "en",
+    "quality_profile": "showcase",
+    "parentHref": "01-system-overview.html"
+  },
+  "mainPath": ["detected", "live", "ageing", "dropped"],
+  "states": [
+    { "id": "detected", "type": "start", "label": "Rider detected", "sublabel": "on-bus check passed", "tag": "step 2", "step": "01" },
+    { "id": "live", "type": "active", "label": "Live", "sublabel": "data ≤ 60 s old", "tag": "median–p90", "step": "02" },
+    { "id": "ageing", "type": "waiting", "label": "Ageing", "sublabel": "60–300 s, projected", "tag": "range widens", "step": "03" },
+    { "id": "dropped", "type": "neutral", "label": "Dropped", "sublabel": "older than 5 min", "tag": "removed", "step": "04" },
+    { "id": "reported", "type": "start", "label": "Report-based", "sublabel": "passed-stop button", "tag": "source = report" },
+    { "id": "schedule", "type": "external", "label": "Schedule slot", "sublabel": "every ~X min", "tag": "0 – headway" },
+    { "id": "terminus", "type": "success", "label": "Reached terminus", "sublabel": "trip finished", "tag": "end" }
+  ],
+  "transitions": [
+    { "id": "detected-live", "from": "detected", "to": "live", "label": "bind vehicle" },
+    { "id": "live-ageing", "from": "live", "to": "ageing", "label": "no ping 60 s", "variant": "dashed" },
+    { "id": "ageing-live", "from": "ageing", "to": "live", "label": "new ping" },
+    { "id": "ageing-dropped", "from": "ageing", "to": "dropped", "label": "no ping 5 min", "variant": "dashed" },
+    { "id": "dropped-schedule", "from": "dropped", "to": "schedule", "label": "fill slot" },
+    { "id": "reported-ageing", "from": "reported", "to": "ageing", "label": "project forward" },
+    { "id": "reported-live", "from": "reported", "to": "live", "label": "rider pings" },
+    { "id": "schedule-live", "from": "schedule", "to": "live", "label": "live bus earlier", "variant": "emphasis" },
+    { "id": "live-terminus", "from": "live", "to": "terminus", "label": "end of route" }
+  ],
+  "cards": [
+    { "dot": "emerald", "title": "Live", "items": ["Shown with the 'Live' badge", "ETA range = sum of median to sum of p90"] },
+    { "dot": "amber", "title": "Ageing and reports", "items": ["Vehicle moves forward at median speed", "Range widens ±1 min for every 2 min without data"] },
+    { "dot": "slate", "title": "Schedule slot", "items": ["Not a real bus and never drawn on the route map", "First slot ETA 0 to headway; next slots shift by one headway"] }
+  ]
+}
