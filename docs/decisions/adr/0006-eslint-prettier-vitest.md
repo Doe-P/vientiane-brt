@@ -1,6 +1,7 @@
 # ADR-0006: ESLint + Prettier for lint/format, Vitest for web tests
 
-- **Status:** Proposed (Proposed until the G3 docs PR of `arrivals` is approved)
+- **Status:** Accepted
+- **Accepted in:** https://github.com/Doe-P/vientiane-brt/pull/3 (G3 approved 2026-12-11)
 - **Date:** 2026-12-11
 - **Deciders:** Doe-P, Claude Code (author)
 - **Related:** ARR-T-01, ARR-T-02; AGENTS.md → Quality gates

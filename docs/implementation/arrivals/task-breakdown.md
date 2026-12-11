@@ -3,10 +3,10 @@ title: Task Breakdown — Arrivals at a stop
 feature: arrivals
 key: ARR
 doc_type: task-breakdown
-status: In Review            # Draft | In Review | Approved | Superseded
+status: Approved            # Draft | In Review | Approved | Superseded
 owner: Claude Code
 approver: Doe-P
-approved_in:             # PR link
+approved_in: https://github.com/Doe-P/vientiane-brt/pull/3             # PR link
 updated: 2026-12-11
 related: [implementation-plan.md, testing-strategy.md, architecture.md, api-mapping.md, ui-ux-spec.md, ADR-0001, ADR-0002, ADR-0003, ADR-0004, ADR-0005, ADR-0006]
 ---
@@ -392,3 +392,4 @@ desktop ≥ 1024 px as the v2 left panel + map (ARR-D-15). The task's frames inc
 - **Tests required:** InstallCard rules (not before arrivals; dismiss persists).
 - **Manual check:** airplane-mode reload on Android and iOS; install on both (production URL, HTTPS).
 - **Out of scope:** push notifications.
+- 2026-12-11 — Approved at G3 (PR #3)

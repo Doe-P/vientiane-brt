@@ -3,10 +3,10 @@ title: Testing Strategy — Arrivals at a stop
 feature: arrivals
 key: ARR
 doc_type: testing-strategy
-status: In Review            # Draft | In Review | Approved | Superseded
+status: Approved            # Draft | In Review | Approved | Superseded
 owner: Claude Code
 approver: Doe-P
-approved_in:             # PR link
+approved_in: https://github.com/Doe-P/vientiane-brt/pull/3             # PR link
 updated: 2026-12-11
 related: [task-breakdown.md, qa-test-cases.md, api-mapping.md, ADR-0006]
 ---
@@ -153,3 +153,4 @@ From ADR-0006, set by ARR-T-01:
 
 ## Changelog
 - 2026-12-11 — Draft created; In Review (G3)
+- 2026-12-11 — Approved at G3 (PR #3)
