@@ -12,7 +12,7 @@ Developer = approver · GitHub = source of truth for tasks and status).
 | `implementation/_templates/` | Reusable templates for feature documents |
 | `implementation/<feature_slug>/` | One folder per feature; slug matches `TODO(doe-init): API feature module root<feature_slug>`. `shared/` holds cross-feature work |
 | `implementation/<feature_slug>/api/` | Backend API documents, kept verbatim |
-| `implementation/<feature_slug>/design/` | HTML design files, only when FigCraft was unavailable and the developer approved the HTML fallback. Never PNG/JPG |
+| `implementation/<feature_slug>/design/` | The feature's FigCraft file (`<feature_slug>.figcraft`), or HTML design files when FigCraft was unavailable and the developer approved the HTML fallback. Never PNG/JPG |
 | `implementation/<feature_slug>/handoffs/` | TODO(doe-init): implementer (to be assigned) handoffs, one per GitHub Issue: `<issue#>-<KEY>-T-NN.md` |
 | `implementation/<feature_slug>/reviews/` | Code review reports, one per review round: `<issue#>-<KEY>-T-NN-r<N>.md` (see Code review) |
 | `implementation/<feature_slug>/test-results/` | One file per PR (`<YYYY-MM-DD>-pr<N>.md`) or per QA round before the feature PR exists (`<YYYY-MM-DD>-qa-r<N>.md`) |

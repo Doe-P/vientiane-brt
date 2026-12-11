@@ -3,10 +3,10 @@ title: UI/UX Specification — Arrivals at a stop
 feature: arrivals
 key: ARR
 doc_type: ui-ux-spec
-status: In Review            # Draft | In Review | Approved | Superseded
+status: Approved            # Draft | In Review | Approved | Superseded
 owner: Claude Code
 approver: Doe-P
-approved_in:             # PR link
+approved_in: https://github.com/Doe-P/vientiane-brt/pull/1             # PR link
 updated: 2026-12-11
 related: [requirements.md, user-flow.md, api-spec.md]
 ---
@@ -14,26 +14,28 @@ related: [requirements.md, user-flow.md, api-spec.md]
 # UI/UX Specification — Arrivals at a stop
 
 ## Design source
-- **Design tool:** FigCraft, file `arrivals` (saved as `design/arrivals.figcraft`, where it is kept is
-  ARR-Q-11).
-  - Page **"v2 — map first"** is the current proposal for Home (ARR-D-09), see [v2 — map first](#v2--map-first).
+- **Design tool:** FigCraft, file `arrivals`, committed at
+  [`design/arrivals.figcraft`](design/arrivals.figcraft) (ARR-D-14).
+  - Page **"v2 — map first"** is the approved Home, on mobile and desktop (ARR-D-09, ARR-D-15). See
+    [v2 — map first](#v2--map-first).
   - Pages **"Arrivals — screens"** (mobile) and **"Arrivals — desktop"** are v1. Their Stop, Route,
-    picker and error frames still apply; their list-based Home frames are superseded by v2. Page **"Foundations"** has the `Badge` and
-  `Button` components, icons, colour tokens and text styles. Frames are named `Screen / state`.
+    picker and error frames still apply. Their list-based Home frames and the whole v1 desktop page are
+    superseded by v2 (reference only).
+  - Page **"Foundations"** has the `Badge` and `Button` components, icons, colour tokens and text styles.
+  - Frames are named `Screen / state`.
 - **Format:** designs live in FigCraft only (ARR-D-07). No PNG/JPG exports.
-- **Viewports (proposed, ARR-Q-13):**
-  - Mobile, under 768 px: page **"Arrivals — screens"**, 390 × 844 frames.
+- **Viewports:**
+  - Mobile, under 768 px: 390 × 844 frames (v2 page, plus the v1 Stop/Route/state frames).
   - Tablet, 768–1023 px: the mobile layout in a centred column, max width 560 px, on `color/bg`.
-  - Desktop, 1024 px and up: page **"Arrivals — desktop"**, 1440 × 900 frames, as a split view. The stop
-    list is on the left and the selected stop on the right. The route page shows the diagram and the map
-    side by side.
+  - Desktop, 1024 px and up: the v2 left panel + map, 1440 × 900 frames (ARR-D-15).
 - **Prototype:** both pages are clickable prototypes. See [Prototype](#prototype).
 - **Font:** Noto Sans Lao (Lao and Latin), weights Regular 400 / SemiBold 600 / Bold 700. Loaded as a web font.
-  It is proposed until the theme exists (ARR-Q-08).
+  Approved for the theme (ARR-D-13).
 - **Placeholders:** stop names, their order, times and the alert text in the frames are examples only.
   Real stops come with ARR-Q-01. The route colour is a placeholder for `routes.color`.
-- **Ready for dev:** not yet. Frames are marked after G1 approval. If a design changes later, this spec goes
-  back to In Review.
+- **Ready for dev:** approved at G1 ([PR #1](https://github.com/Doe-P/vientiane-brt/pull/1)). This covers
+  the v2 frames and the v1 Stop, Stop picker, Route and state frames. The v1 Home and v1 desktop frames are
+  superseded. If a design changes later, this spec goes back to In Review.
 
 ## Screens
 Page files and component folders are set at G2 (scaffold not done yet: `TODO(doe-init)`). Components
@@ -78,7 +80,8 @@ Frame ids from FigCraft. A blank cell means the state does not apply to that scr
   "Find stops near me" button is hidden, because the browser will not ask again (ARR-REQ-07/AC-3).
 - **Home / stop selected:** the stop card (tap → `/stop/:id`) shows the next bus per direction. The minutes
   value uses `display` (56 px), the largest text on screen (ARR-REQ-02/AC-1). "Arriving" on Home also uses
-  `display`, so it stays the largest text. "My stops" is below it, each row with its next-bus time (ARR-Q-10),
+  `display`, so it stays the largest text. "My stops" is below it. (v1 frames show a next-bus time per row;
+  ARR-D-17 drops it, so names only),
   and "Change stop" is at the bottom (opens the Stop picker).
 - **Home / install prompt:** shown only after arrivals were on screen once (ARR-REQ-12/AC-2). It uses
   `beforeinstallprompt` on Chrome Android. On Safari iPhone the card's action opens short "Share → Add to
@@ -88,12 +91,13 @@ Frame ids from FigCraft. A blank cell means the state does not apply to that scr
   green dot. "Save stop" is at the bottom and turns to "Saved" (filled star) after the tap. Tapping
   "Saved" again removes the stop from "My stops" (ARR-REQ-13/AC-1, AC-2). The "Saved" look is frame 3746:
   the same button with `arrivals.stop.saved` and the filled star icon.
-- **Arrival row text** (proposed, ARR-Q-12):
+- **Arrival row text** (ARR-D-12):
   - live or report under 1 minute: `ກຳລັງມາຮອດ` / "Arriving" (ARR-REQ-03/AC-2)
   - live or report: `{min}–{max} ນາທີ`
   - first schedule slot: `ພາຍໃນ {headway} ນາທີ` / "Within {headway} min"
   - later schedule slots: `{min}–{max} ນາທີ`
-  - every schedule row also shows `ຕາມຕາຕະລາງ — ທຸກໆ ~{n} ນາທີ` (ARR-REQ-05/AC-1, ARR-D-02)
+  - a direction card with schedule slots shows `ຕາມຕາຕະລາງ — ທຸກໆ ~{n} ນາທີ` **once**, under the headsign
+    (ARR-REQ-05/AC-1, ARR-D-12)
   - schedule slots never show a clock time (ARR-D-02)
 - **Stop / data older than 2 min:** "Updated" becomes a warning pill ("· may be delayed"). It appears only
   after 2 minutes without new data (ARR-REQ-06/AC-2).
@@ -116,7 +120,7 @@ Frame ids from FigCraft. A blank cell means the state does not apply to that scr
   frame is a placeholder for the real map.
 - **Live updates:** values change in place with no animation or toast (ARR-REQ-06/AC-1).
 
-### Desktop (1024 px and up, proposed: ARR-Q-13)
+### Desktop v1 (superseded by v2, ARR-D-15; kept for reference)
 - **Top bar** (64 px): the brand on the left (link to `/`), stop search in the middle (440 px wide), and the
   language switch on the right.
 - **Home and Stop share one split view.** The left panel (400 px) holds "Find stops near me", "My stops" and
@@ -223,11 +227,18 @@ Still used from v1:
 - **"Where to?" result:** the panel shows From, the next bus, the total, and the three steps as cards. The
   map highlights the ride.
 
+### Saved stops and walking time (v2)
+- **"My stops"** (ARR-REQ-13, ARR-D-17): starred chips with the stop name, in the Home sheet below "See all
+  times", and in the desktop panel. Tapping a chip selects that stop on the map. No arrival times are shown
+  on the chips. First-time users have no chips.
+- **Walking time** (ARR-D-16): straight-line distance × 1.3 ÷ 80 m/min, rounded up, shown as
+  `ຍ່າງ ~{min} ນາທີ · {m} ມ.`.
+
 ### Data the v2 design uses (added to api-spec.md, ARR-Q-14/15 answered)
 - **Map labels and bus taps (ARR-Q-14):** `GET /patterns/:id/arrivals` and its `pattern_arrivals`
   message give the stop labels. `vehicles[].next_stops[]` gives the bus sheet.
 - **"Where to?" (ARR-Q-15, ARR-Q-16):** ride minutes come from `stops[].typical_s` in `GET /patterns/:id`.
-  Walking minutes are still open (ARR-Q-16).
+  Walking minutes are computed on the device (ARR-D-16).
   The search itself runs on the device from the cached `GET /patterns/:id` stop lists: a destination is
   reachable when one pattern has the start stop before it.
 
@@ -262,9 +273,9 @@ Title per route. This is a client-only SPA: link previews (Open Graph) come only
 | not found | `ບໍ່ພົບປ້າຍນີ້ — BRT ວຽງຈັນ` | |
 
 ## Design values → existing theme
-There is no theme tokens file yet (`TODO(doe-init): theme tokens file`), so no existing token matches. Every
-value below is **proposed**. They live as FigCraft variables in collection "Proposed tokens" (page
-Foundations). Whether they become the theme is ARR-Q-08, which blocks G1.
+There is no theme tokens file yet (`TODO(doe-init): theme tokens file`). The values below are
+**approved as the theme** (ARR-D-13) and are created in the theme file at the scaffold. In FigCraft they
+are variables in collection "Proposed tokens" (page Foundations).
 
 | Design value | Used for | Token (proposed) |
 |---|---|---|
@@ -377,7 +388,7 @@ not from these files. The translation file path is set at G2 (`TODO(doe-init): t
 | `arrivals.map.myLocation` | ຕຳແໜ່ງຂອງຂ້ອຍ | My location |
 | `arrivals.map.allLines` | ເບິ່ງແຜນທີ່ສາຍທັງໝົດ | View all lines |
 | `arrivals.chip.every` | ທຸກໆ ~{n} ນາທີ | every ~{n} min |
-| `arrivals.walk` | ຍ່າງ {min} ນາທີ · {m} ມ. | {min} min walk · {m} m |
+| `arrivals.walk` | ຍ່າງ ~{min} ນາທີ · {m} ມ. | ~{min} min walk · {m} m |
 | `arrivals.sheet.more` | ເບິ່ງເວລາທັງໝົດ | See all times |
 | `arrivals.vehicle.age` | ຂໍ້ມູນຈາກຜູ້ໂດຍສານ {s} ວິນາທີກ່ອນ | From riders {s} s ago |
 | `arrivals.vehicle.nextStops` | ປ້າຍຕໍ່ໄປຂອງລົດຄັນນີ້ | Next stops of this bus |
@@ -426,3 +437,4 @@ not from these files. The translation file path is set at G2 (`TODO(doe-init): t
 - 2026-12-11 — Draft created from FigCraft design (23 frames); In Review
 - 2026-12-11 — Clickable prototype (15 flows), desktop split-view layout (6 frames), "Stop / saved" frame; frame ids renumbered
 - 2026-12-11 — v2 map-first proposal: 9 mobile + 2 desktop frames, 5 flows, "Where to?" direct-line finder, new copy keys
+- 2026-12-11 — G1 answers applied: schedule note once per card, "My stops" chips, "~" walking time, file moved to `design/`; Approved at G1 (PR #1)

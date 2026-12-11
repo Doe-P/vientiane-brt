@@ -19,10 +19,10 @@ updated: 2026-12-11
 ## Documents
 | Document | Status | Approved in |
 |---|---|---|
-| [Requirements](requirements.md) | In Review | — |
-| [API Spec](api-spec.md) | In Review | — |
-| [User Flow](user-flow.md) | In Review | — |
-| [UI/UX Spec](ui-ux-spec.md) | In Review (FigCraft file `arrivals`: v2 map-first proposal + v1 frames, clickable prototypes) | — |
+| [Requirements](requirements.md) | Approved | [PR #1](https://github.com/Doe-P/vientiane-brt/pull/1) |
+| [API Spec](api-spec.md) | Approved | [PR #1](https://github.com/Doe-P/vientiane-brt/pull/1) |
+| [User Flow](user-flow.md) | Approved | [PR #1](https://github.com/Doe-P/vientiane-brt/pull/1) |
+| [UI/UX Spec](ui-ux-spec.md) | Approved (FigCraft file [`design/arrivals.figcraft`](design/arrivals.figcraft): v2 map-first + v1 Stop/Route frames, clickable prototypes) | [PR #1](https://github.com/Doe-P/vientiane-brt/pull/1) |
 | [Architecture](architecture.md) | — | — |
 | [Implementation Plan](implementation-plan.md) | — | — |
 | [Task Breakdown](task-breakdown.md) | — | — |
@@ -38,3 +38,4 @@ updated: 2026-12-11
 - 2026-12-11 — Folder created
 - 2026-12-11 — UI/UX spec and FigCraft design added
 - 2026-12-11 — Map-first redesign (v2) and "Where to?"
+- 2026-12-11 — G1 approved (PR #1)

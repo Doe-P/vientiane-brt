@@ -3,10 +3,10 @@ title: Requirements — Arrivals at a stop
 feature: arrivals
 key: ARR
 doc_type: requirements
-status: In Review            # Draft | In Review | Approved | Superseded
+status: Approved            # Draft | In Review | Approved | Superseded
 owner: Claude Code
 approver: Doe-P
-approved_in:             # PR link
+approved_in: https://github.com/Doe-P/vientiane-brt/pull/1             # PR link
 updated: 2026-12-11
 related: [user-flow.md, api-spec.md, ui-ux-spec.md, docs/diagrams/02-check-arrivals.sequence.html, docs/diagrams/05-vehicle-freshness.lifecycle.html]
 ---
@@ -99,8 +99,10 @@ decision · **Could** = done if time allows.
 - AC-4: Each badge combines a colour, an icon and a word, so it is understood without colour.
 
 ### ARR-REQ-05 — Schedule arrivals and service hours
-- AC-1: Given no live or report vehicle covers an arrival slot, When the stop is shown, Then the slot reads
-  "Schedule — every ~X min" using the headway of the current time window, never one exact time (ARR-D-02).
+- AC-1: Given no live or report vehicle covers an arrival slot, When the stop is shown, Then the slot shows
+  its range ("Within X min" for the first slot, "min–max min" after it) with the Schedule badge, and the
+  direction card says "Schedule — every ~X min" once, using the headway of the current time window; never
+  one exact time (ARR-D-02, ARR-D-12).
 - AC-2: Given the time is outside service hours (before 06:00 or after 22:00), When a stop is shown, Then
   it says no buses are running and when service starts (ARR-Q-04).
 - AC-3: Given a live or report vehicle reaches the stop before the first schedule slot, When arrivals are
@@ -259,6 +261,12 @@ Feature scope and behaviour only. A technical decision that departs from `docs/p
 | ARR-D-09 | Home becomes a full-screen live map with a bottom sheet; the sheet keeps the "next bus" answer (ARR-REQ-15). The v1 list Home is superseded | Passengers see buses without choosing a stop; fewer steps for first-time users | Developer (chat) | 2026-12-11 |
 | ARR-D-10 | With no live data the map shows stop labels with "every ~X min", never estimated bus positions | No fake buses; keeps the Schedule slot rule in `CONTEXT.md` | Developer (chat) | 2026-12-11 |
 | ARR-D-11 | "Where to?" covers direct lines only (one pattern, no transfers) | Fits the MVP; transfers need a planner | Developer (chat) | 2026-12-11 |
+| ARR-D-12 | Arrival row text: "Arriving" under 1 min; live/report "min–max min"; first schedule slot "Within X min", later slots "min–max min"; a direction card with schedule slots shows "Schedule — every ~X min" once, under the headsign | Same information as before without repeating it on every row | Developer (chat, ARR-Q-12) | 2026-12-11 |
+| ARR-D-13 | The proposed colours, text styles, spacing, radii and the Noto Sans Lao font in ui-ux-spec.md become the theme created at the scaffold | Checked for WCAG AA; free font covering Lao and Latin | Developer (chat, ARR-Q-08) | 2026-12-11 |
+| ARR-D-14 | The FigCraft file is committed at `docs/implementation/arrivals/design/arrivals.figcraft` (one per feature) | Implementer and reviewers open the design from the repo | Developer (chat, ARR-Q-11) | 2026-12-11 |
+| ARR-D-15 | Desktop (≥ 1024 px) uses the v2 layout: left panel + map. The v1 split list view is superseded | Same model as mobile v2; learn once | Developer (chat, ARR-Q-13, ARR-Q-17) | 2026-12-11 |
+| ARR-D-16 | Walking time = straight-line distance × 1.3 ÷ 80 m/min, shown as "~N min" | No routing service needed; works on the device | Developer (chat, ARR-Q-16) | 2026-12-11 |
+| ARR-D-17 | "My stops" shows saved stop names only (chips in the Home sheet and the desktop panel); keep the "Not now", no-results and install-card additions | No extra subscriptions; the map already shows times | Developer (chat, ARR-Q-10) | 2026-12-11 |
 
 ## 8. Open questions
 `Blocks` = the earliest gate that cannot be approved while the question is unanswered (G1 / G2 / G3 / —).
@@ -272,13 +280,13 @@ Feature scope and behaviour only. A technical decision that departs from `docs/p
 | ARR-Q-05 | Should the stop page also show the alighting countdown entry ("I'm on the bus") now, disabled until feature `ride` ships, or hide it? | Developer | G1 | 2026-12-11, this doc | 2026-12-11, chat: hide it (ARR-D-06) |
 | ARR-Q-06 | FigCraft is not connected in the current Claude Code session. Install the FigCraft MCP, or approve the HTML design fallback for G1? | Developer | G1 | 2026-12-11, chat | 2026-12-11, chat: HTML fallback first, then FigCraft once connected (ARR-D-07) |
 | ARR-Q-07 | Error response body shape (`{ error: { code, message } }` proposed in api-spec.md) is a project-wide convention still marked TODO in `docs/project/`. Accept it here and record it as an ADR at G2? | Developer | G2 | 2026-12-11, this doc | |
-| ARR-Q-08 | There is no theme tokens file or app font yet. Accept the proposed colours, text styles, spacing and Noto Sans Lao in ui-ux-spec.md (FigCraft collection "Proposed tokens") as the theme for the scaffold? | Developer | G1 | 2026-12-11, ui-ux-spec.md | |
+| ARR-Q-08 | There is no theme tokens file or app font yet. Accept the proposed colours, text styles, spacing and Noto Sans Lao in ui-ux-spec.md (FigCraft collection "Proposed tokens") as the theme for the scaffold? | Developer | G1 | 2026-12-11, ui-ux-spec.md || 2026-12-11, chat: accepted (ARR-D-13) |
 | ARR-Q-09 | Who reviews the Lao UI copy (ui-ux-spec.md → Copy) as a native speaker, and before which gate? | Developer | G4 | 2026-12-11, ui-ux-spec.md | |
-| ARR-Q-10 | The design adds things no requirement asks for: "Not now" on the location sheet, the stop search "no results" state, the install card (with iPhone "Add to Home Screen" instructions), and the next-bus time on each "My stops" row (needs arrivals for every saved stop; the WebSocket allows 10 subscriptions per connection). Keep them? | Developer | G1 | 2026-12-11, ui-ux-spec.md | |
-| ARR-Q-11 | Where should the FigCraft file live: commit `design/arrivals.figcraft` (binary zip) to the repo, or keep it outside git? | Developer | G1 | 2026-12-11, chat | |
-| ARR-Q-12 | Approve the arrival row text proposed in ui-ux-spec.md → "Arrival row text": "Arriving" under 1 min, live/report "min–max min", first schedule slot "Within X min", later slots "min–max min", every schedule row also reads "Schedule — every ~X min"? | Developer | G1 | 2026-12-11, ui-ux-spec.md | |
-| ARR-Q-13 | Approve the desktop layout in ui-ux-spec.md → "Desktop": split view (stop list left, stop right) for `/` and `/stop/:id`, diagram and map side by side on `/route/:id`, dialogs instead of sheets. On desktop the stop name (32 px) is the largest text, not the minutes. Is that acceptable for ARR-REQ-02/AC-1, or should the minutes grow on desktop too? | Developer | G1 | 2026-12-11, ui-ux-spec.md | |
+| ARR-Q-10 | The design adds things no requirement asks for: "Not now" on the location sheet, the stop search "no results" state, the install card (with iPhone "Add to Home Screen" instructions), and the next-bus time on each "My stops" row (needs arrivals for every saved stop; the WebSocket allows 10 subscriptions per connection). Keep them? | Developer | G1 | 2026-12-11, ui-ux-spec.md || 2026-12-11, chat: keep "Not now", no-results and install card; "My stops" shows names only, no ETAs (ARR-D-17) |
+| ARR-Q-11 | Where should the FigCraft file live: commit `design/arrivals.figcraft` (binary zip) to the repo, or keep it outside git? | Developer | G1 | 2026-12-11, chat || 2026-12-11, chat: commit it at `docs/implementation/arrivals/design/arrivals.figcraft` (ARR-D-14) |
+| ARR-Q-12 | Approve the arrival row text proposed in ui-ux-spec.md → "Arrival row text": "Arriving" under 1 min, live/report "min–max min", first schedule slot "Within X min", later slots "min–max min", every schedule row also reads "Schedule — every ~X min"? | Developer | G1 | 2026-12-11, ui-ux-spec.md || 2026-12-11, chat: accepted, with the schedule note shown once per direction card (ARR-D-12) |
+| ARR-Q-13 | Approve the desktop layout in ui-ux-spec.md → "Desktop": split view (stop list left, stop right) for `/` and `/stop/:id`, diagram and map side by side on `/route/:id`, dialogs instead of sheets. On desktop the stop name (32 px) is the largest text, not the minutes. Is that acceptable for ARR-REQ-02/AC-1, or should the minutes grow on desktop too? | Developer | G1 | 2026-12-11, ui-ux-spec.md || 2026-12-11, chat: superseded by the v2 desktop (ARR-Q-17, ARR-D-15) |
 | ARR-Q-14 | Map labels need the soonest arrival at every stop, and a tapped bus needs ETAs to its next stops. The API gives arrivals per stop only (WebSocket limit 10). Add `GET /patterns/:id/arrivals` (next arrival per stop along the pattern, also pushed as `pattern:<id>`) and `next_stops[]` on vehicles to api-spec.md? | Backend | G1 | 2026-12-11, ui-ux-spec.md || 2026-12-11, chat: yes, added to api-spec.md |
 | ARR-Q-15 | "Where to?" needs ride minutes between two stops. Expose typical segment times (e.g. `typical_s` per stop in `GET /patterns/:id`, cached for offline)? | Backend | G1 | 2026-12-11, ui-ux-spec.md || 2026-12-11, chat: yes, `typical_s` added to api-spec.md |
-| ARR-Q-16 | Walking minutes in "Where to?" and the stop sheet: straight-line distance × walking speed (proposed, 80 m/min), or no walking time at all? | Developer | G1 | 2026-12-11, ui-ux-spec.md | |
-| ARR-Q-17 | ARR-Q-13 (desktop) now applies to the v2 map-first desktop (left panel + map). Approve that instead of the v1 split list view? | Developer | G1 | 2026-12-11, ui-ux-spec.md | |
+| ARR-Q-16 | Walking minutes in "Where to?" and the stop sheet: straight-line distance × walking speed (proposed, 80 m/min), or no walking time at all? | Developer | G1 | 2026-12-11, ui-ux-spec.md || 2026-12-11, chat: approximate, straight line × 1.3 ÷ 80 m/min, shown with "~" (ARR-D-16) |
+| ARR-Q-17 | ARR-Q-13 (desktop) now applies to the v2 map-first desktop (left panel + map). Approve that instead of the v1 split list view? | Developer | G1 | 2026-12-11, ui-ux-spec.md || 2026-12-11, chat: yes, v2 desktop (left panel + map) (ARR-D-15) |

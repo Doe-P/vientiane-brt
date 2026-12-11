@@ -3,10 +3,10 @@ title: User Flow — Arrivals at a stop
 feature: arrivals
 key: ARR
 doc_type: user-flow
-status: In Review            # Draft | In Review | Approved | Superseded
+status: Approved            # Draft | In Review | Approved | Superseded
 owner: Claude Code
 approver: Doe-P
-approved_in:             # PR link
+approved_in: https://github.com/Doe-P/vientiane-brt/pull/1             # PR link
 updated: 2026-12-11
 related: [requirements.md, api-spec.md, docs/diagrams/02-check-arrivals.sequence.html]
 ---
@@ -99,3 +99,4 @@ Detailed request sequence: `docs/diagrams/02-check-arrivals.sequence.html`.
 - 2026-12-11 — Draft created
 - 2026-12-11 — In Review
 - 2026-12-11 — Map-first (v2) and "Where to?" flows added
+- 2026-12-11 — Approved at G1 (PR #1)
