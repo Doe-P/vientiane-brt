@@ -6,7 +6,7 @@ doc_type: requirements
 status: Approved            # Draft | In Review | Approved | Superseded
 owner: Claude Code
 approver: Doe-P
-approved_in: https://github.com/Doe-P/vientiane-brt/pull/2             # PR link
+approved_in: https://github.com/Doe-P/vientiane-brt/pull/3             # PR link
 updated: 2026-12-11
 related: [user-flow.md, api-spec.md, ui-ux-spec.md, docs/diagrams/02-check-arrivals.sequence.html, docs/diagrams/05-vehicle-freshness.lifecycle.html]
 ---
@@ -267,6 +267,10 @@ Feature scope and behaviour only. A technical decision that departs from `docs/p
 | ARR-D-15 | Desktop (≥ 1024 px) uses the v2 layout: left panel + map. The v1 split list view is superseded | Same model as mobile v2; learn once | Developer (chat, ARR-Q-13, ARR-Q-17) | 2026-12-11 |
 | ARR-D-16 | Walking time = straight-line distance × 1.3 ÷ 80 m/min, shown as "~N min" | No routing service needed; works on the device | Developer (chat, ARR-Q-16) | 2026-12-11 |
 | ARR-D-17 | "My stops" shows saved stop names only (chips in the Home sheet and the desktop panel); keep the "Not now", no-results and install-card additions | No extra subscriptions; the map already shows times | Developer (chat, ARR-Q-10) | 2026-12-11 |
+| ARR-D-18 | The MVP serves Line 1 only. Line 2 and the Talat Sao – Chao Anouvong segment come later as data, with no code change | Line 2 stop list unknown | Developer (chat, ARR-Q-02) | 2026-12-11 |
+| ARR-D-19 | Service hours ("no buses running", "service starts at") come only from the `headways` data; 06:00–22:00 are the initial values in the import | Real times can change without a code change | Developer (chat, ARR-Q-04) | 2026-12-11 |
+| ARR-D-20 | The monorepo scaffold is task ARR-T-01 of this feature; the first migration is ARR-T-03 | One feature branch, one G4 | Developer (chat, ARR-Q-18) | 2026-12-11 |
+| ARR-D-21 | Network data is loaded with `bun run import:gtfs <folder>` (GTFS + `segment_times.csv`); feature `admin` reuses the importer | Data before the admin UI exists | Developer (chat, ARR-Q-19) | 2026-12-11 |
 
 ## 8. Open questions
 `Blocks` = the earliest gate that cannot be approved while the question is unanswered (G1 / G2 / G3 / —).
@@ -274,9 +278,9 @@ Feature scope and behaviour only. A technical decision that departs from `docs/p
 | ID | Question | For (Developer / Backend / Product) | Blocks | Asked (date, channel) | Answer (date, channel) |
 |---|---|---|---|---|---|
 | ARR-Q-01 | Real stop coordinates and Lao names are still placeholders (field survey, spec day 2). Who collects them and when? | Developer | G4 | 2026-12-11, this doc | |
-| ARR-Q-02 | Does the MVP include Line 2 (Setthathirat Rd) and the Talat Sao – Chao Anouvong segment, whose stop lists are unknown? | Developer | G3 | 2026-12-11, this doc | |
+| ARR-Q-02 | Does the MVP include Line 2 (Setthathirat Rd) and the Talat Sao – Chao Anouvong segment, whose stop lists are unknown? | Developer | G3 | 2026-12-11, this doc || 2026-12-11, chat: Line 1 only in the MVP; Line 2 added later as data (ARR-D-18) |
 | ARR-Q-03 | Offline: should the browser compute schedule slots itself from cached headways (proposed), or show only "No signal" without arrivals? | Developer | G1 | 2026-12-11, this doc | 2026-12-11, chat: compute on the device (ARR-D-05) |
-| ARR-Q-04 | Are first and last departures exactly 06:00 and 22:00 at both termini, or should "service starts at" use other times? | Developer | G3 | 2026-12-11, this doc | |
+| ARR-Q-04 | Are first and last departures exactly 06:00 and 22:00 at both termini, or should "service starts at" use other times? | Developer | G3 | 2026-12-11, this doc || 2026-12-11, chat: service hours come from the headways data, 06:00–22:00 as initial values (ARR-D-19) |
 | ARR-Q-05 | Should the stop page also show the alighting countdown entry ("I'm on the bus") now, disabled until feature `ride` ships, or hide it? | Developer | G1 | 2026-12-11, this doc | 2026-12-11, chat: hide it (ARR-D-06) |
 | ARR-Q-06 | FigCraft is not connected in the current Claude Code session. Install the FigCraft MCP, or approve the HTML design fallback for G1? | Developer | G1 | 2026-12-11, chat | 2026-12-11, chat: HTML fallback first, then FigCraft once connected (ARR-D-07) |
 | ARR-Q-07 | Error response body shape (`{ error: { code, message } }` proposed in api-spec.md) is a project-wide convention still marked TODO in `docs/project/`. Accept it here and record it as an ADR at G2? | Developer | G2 | 2026-12-11, this doc || 2026-12-11, chat: yes, project-wide, ADR-0003 |
@@ -290,12 +294,12 @@ Feature scope and behaviour only. A technical decision that departs from `docs/p
 | ARR-Q-15 | "Where to?" needs ride minutes between two stops. Expose typical segment times (e.g. `typical_s` per stop in `GET /patterns/:id`, cached for offline)? | Backend | G1 | 2026-12-11, ui-ux-spec.md || 2026-12-11, chat: yes, `typical_s` added to api-spec.md |
 | ARR-Q-16 | Walking minutes in "Where to?" and the stop sheet: straight-line distance × walking speed (proposed, 80 m/min), or no walking time at all? | Developer | G1 | 2026-12-11, ui-ux-spec.md || 2026-12-11, chat: approximate, straight line × 1.3 ÷ 80 m/min, shown with "~" (ARR-D-16) |
 | ARR-Q-17 | ARR-Q-13 (desktop) now applies to the v2 map-first desktop (left panel + map). Approve that instead of the v1 split list view? | Developer | G1 | 2026-12-11, ui-ux-spec.md || 2026-12-11, chat: yes, v2 desktop (left panel + map) (ARR-D-15) |
-| ARR-Q-18 | Which task owns the first migration (PostGIS extension and the 7 network tables of the ERD) — an arrivals task, or a separate project scaffold issue? Proposed: the scaffold issue creates the empty apps; an arrivals task adds the migration (architecture.md §4) | Developer | G3 | 2026-12-11, architecture.md | |
-| ARR-Q-19 | How does data get into the tables before feature `admin` has GTFS upload? Proposed: `apps/api/scripts/import-gtfs.ts` loads a GTFS folder plus `segment_times.csv` (run by the developer); `admin` reuses it later | Developer | G3 | 2026-12-11, architecture.md | |
+| ARR-Q-18 | Which task owns the first migration (PostGIS extension and the 7 network tables of the ERD) — an arrivals task, or a separate project scaffold issue? Proposed: the scaffold issue creates the empty apps; an arrivals task adds the migration (architecture.md §4) | Developer | G3 | 2026-12-11, architecture.md || 2026-12-11, chat: ARR-T-01 scaffold in this feature, migration in ARR-T-03 (ARR-D-20) |
+| ARR-Q-19 | How does data get into the tables before feature `admin` has GTFS upload? Proposed: `apps/api/scripts/import-gtfs.ts` loads a GTFS folder plus `segment_times.csv` (run by the developer); `admin` reuses it later | Developer | G3 | 2026-12-11, architecture.md || 2026-12-11, chat: GTFS import script (ARR-D-21) |
 
 ## Changelog
 - 2026-12-11 — Draft created; map-first additions ARR-REQ-15..18; G1 answers ARR-D-12..17; Approved at G1 (PR #1)
 - 2026-12-11 — ARR-Q-07 answered (ADR-0003); ARR-Q-18, ARR-Q-19 added at G2; back to In Review
 - 2026-12-11 — Approved at G2 (PR #2)
-
-
+- 2026-12-11 — ARR-Q-02, 04, 18, 19 answered (ARR-D-18..21) at G3; back to In Review
+- 2026-12-11 — Approved at G3 (PR #3)

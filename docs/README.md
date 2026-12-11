@@ -1,7 +1,7 @@
 # Documentation
 
 How this project documents work for the AI development workflow
-(Claude Code = research, planning and docs · TODO(doe-init): implementer (to be assigned) = implements approved Issues ·
+(Claude Code = research, planning and docs · the implementer (Cursor or OpenCode CLI, chosen per Issue) = implements approved Issues ·
 Developer = approver · GitHub = source of truth for tasks and status).
 
 ## Layout
@@ -13,7 +13,7 @@ Developer = approver · GitHub = source of truth for tasks and status).
 | `implementation/<feature_slug>/` | One folder per feature; slug matches `TODO(doe-init): API feature module root<feature_slug>`. `shared/` holds cross-feature work |
 | `implementation/<feature_slug>/api/` | Backend API documents, kept verbatim |
 | `implementation/<feature_slug>/design/` | The feature's FigCraft file (`<feature_slug>.figcraft`), or HTML design files when FigCraft was unavailable and the developer approved the HTML fallback. Never PNG/JPG |
-| `implementation/<feature_slug>/handoffs/` | TODO(doe-init): implementer (to be assigned) handoffs, one per GitHub Issue: `<issue#>-<KEY>-T-NN.md` |
+| `implementation/<feature_slug>/handoffs/` | the implementer (Cursor or OpenCode CLI) handoffs, one per GitHub Issue: `<issue#>-<KEY>-T-NN.md` |
 | `implementation/<feature_slug>/reviews/` | Code review reports, one per review round: `<issue#>-<KEY>-T-NN-r<N>.md` (see Code review) |
 | `implementation/<feature_slug>/test-results/` | One file per PR (`<YYYY-MM-DD>-pr<N>.md`) or per QA round before the feature PR exists (`<YYYY-MM-DD>-qa-r<N>.md`) |
 | `implementation/<feature_slug>/legacy/` | Docs written before this structure. Kept unchanged for reference |
@@ -41,9 +41,9 @@ Rules:
 | Architecture, API Mapping, ADR | Claude | Developer | G2 |
 | Implementation Plan, Task Breakdown, Testing Strategy | Claude | Developer | G3 |
 | QA Test Cases | Claude | Developer, after QA agrees (relayed by the developer; see Sharing with QA) | G3 |
-| Handoff | Claude (brief), TODO(doe-init): implementer (to be assigned) (completion report) | — | Derived from approved docs |
+| Handoff | Claude (brief), the implementer (Cursor or OpenCode CLI) (completion report) | — | Derived from approved docs |
 | Code Review report | Claude (`/doe-review`) | — | Before the issue PR is opened |
-| Test Results | TODO(doe-init): implementer (to be assigned) (automated), Claude (review; copies QA results from the shared sheet), QA (manual) | — | Reviewed in the PR (G4) |
+| Test Results | the implementer (Cursor or OpenCode CLI) (automated), Claude (review; copies QA results from the shared sheet), QA (manual) | — | Reviewed in the PR (G4) |
 
 ## Status and approval
 
@@ -143,12 +143,12 @@ Every implemented issue gets an independent review **before its PR is opened**. 
 outside a feature (standalone `<prefix>/<issue#>-<slug>` PRs into `main`); its report goes in the
 feature folder of the code it changes, or `implementation/shared/reviews/` when it spans features.
 
-1. TODO(doe-init): implementer (to be assigned) finishes the handoff and fills in its completion report.
+1. the implementer (Cursor or OpenCode CLI) finishes the handoff and fills in its completion report.
 2. Claude runs `/doe-review <issue#>`. The review does not modify code; its only output is the report
    `implementation/<feature_slug>/reviews/<issue#>-<KEY>-T-NN-r<N>.md` (from the `code-review.md` template).
 3. Status:
    - **CHANGES REQUESTED** (any Critical or Major) → fix handoff `handoffs/<issue#>-<KEY>-T-NN-fix<N>.md`
-     with the Critical/Major items → TODO(doe-init): implementer (to be assigned) fixes → next round `r<N+1>`.
+     with the Critical/Major items → the implementer (Cursor or OpenCode CLI) fixes → next round `r<N+1>`.
    - **BLOCKED** → the developer resolves what the report names (missing requirement, gate cannot run, …),
      then Claude re-runs `/doe-review` as round `r<N+1>`. No PR without an APPROVED round.
    - **APPROVED** (0 Critical, 0 Major, all gates pass, every acceptance criterion verified) → open the
@@ -176,7 +176,8 @@ QA has no GitHub access. `qa-test-cases.md` in the repo is the only source; any 
   updates a Google Sheet: one row per test case (ID, Covers, Title, Preconditions, Steps, Expected, Env, Platform)
   plus columns for QA to fill in (Result: Pass / Fail / Blocked, Device / OS, Tester, Date, Notes). The sheet names
   the commit it was made from. Without a Google Drive connector, Claude writes a CSV with the same columns
-  for the developer to upload.
+  for the developer to upload. When the developer asks for Markdown, Claude instead writes a Markdown snapshot
+  (one section per test case, with the same fill-in fields) outside the repo, for the developer to send.
 - **Results:** when QA is done, Claude copies the results from the sheet into `test-results/<YYYY-MM-DD>-pr<N>.md`.
   The test results file is the record, not the sheet.
 - A test case changed after sharing is changed in the repo first (update rule 1), then shared again on request.
@@ -205,7 +206,7 @@ QA has no GitHub access. `qa-test-cases.md` in the repo is the only source; any 
 | Test case | `<KEY>-TC-NN` | `BILL-TC-07` |
 | ADR (technical decision that departs from `project/`, or a new dependency or pattern) | `ADR-NNNN` | `ADR-0001` |
 
-- **Issue:** title `[BILL-T-02] <title>`; body links requirement IDs, the task section and the handoff path; labels `type:task`, `agent:cursor`, `status:*`.
+- **Issue:** title `[BILL-T-02] <title>`; body links requirement IDs, the task section and the handoff path; labels `type:task`, `agent:cursor` or `agent:opencode` (the implementer of that Issue), `status:*`.
 - **Branch:** `<feature|bugfix|refactor|chore>/<issue#>-<slug>` from the feature branch `feature/impl-<feature-slug>` (see Branches)
 - **Handoff:** `handoffs/<issue#>-<KEY>-T-NN.md`; fix handoff after review round N: `handoffs/<issue#>-<KEY>-T-NN-fix<N>.md`
 - **Code review:** `reviews/<issue#>-<KEY>-T-NN-r<N>.md` (local); full text in the PR comments. The feature README
