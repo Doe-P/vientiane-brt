@@ -8,7 +8,7 @@ owner: Claude Code
 approver: Doe-P
 approved_in:             # PR link
 qa_agreed:               # <date>, <channel> - QA agreement relayed by the developer
-shared_sheet:            # Google Sheet link (or CSV), commit it was made from
+shared_sheet: Markdown snapshot sent by the developer (made 2026-12-11 from commit cb9c1a2)            # Google Sheet link (or CSV), commit it was made from
 updated: 2026-12-11
 related: [testing-strategy.md, requirements.md, ui-ux-spec.md]
 ---
@@ -84,3 +84,4 @@ Common setup:
 
 ## Changelog
 - 2026-12-11 — Draft created; In Review (G3)
+- 2026-12-11 — Markdown snapshot made for QA review (commit cb9c1a2)

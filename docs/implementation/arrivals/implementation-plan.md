@@ -66,7 +66,7 @@ Parallel work is possible: after ARR-T-05, the API phase and ARR-T-10 can go sid
 | Risk | Impact | Mitigation |
 |---|---|---|
 | ARR-T-01 and ARR-T-02 are larger than M (config files) | Long first PRs to review | Accepted at G3 (task-breakdown.md note); the reviewer checks config against ADR-0006 and ADR-0004 |
-| Implementer not chosen yet (docs/README.md: `TODO(doe-init): implementer`) | Handoffs cannot start | Developer names the implementer before the first issue is created |
+| Two implementers (Cursor, OpenCode CLI) | Style drift between PRs | Each Issue names one implementer (label); the handoff and `/doe-review` hold both to the same AGENTS.md rules |
 | No live data until feature `ride` | Live paths only tested with fake vehicles | `DEV_FAKE_VEHICLES` (local only) plus unit tests; ride's own G4 re-tests the live TCs |
 | Real stops and Lao review late (ARR-Q-01, ARR-Q-09, Blocks G4) | G4 blocked | Track both as issues outside the code tasks; placeholder data keeps development moving |
 | Deploy chore not done before G4 | Production TCs cannot run | Plan the deploy chore in parallel with phase 3 |
