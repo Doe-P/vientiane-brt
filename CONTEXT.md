@@ -85,7 +85,7 @@ _Avoid_: opening hours, operating time
 
 ## Vehicles, positions and arrivals
 
-Behaviour notes: TODO — feature folder not created yet. Diagrams: `docs/diagrams/04-eta-pipeline.dataflow.html`, `05-vehicle-freshness.lifecycle.html`.
+Behaviour notes: docs/implementation/arrivals/README.md. Diagrams: `docs/diagrams/04-eta-pipeline.dataflow.html`, `05-vehicle-freshness.lifecycle.html`.
 
 **Vehicle**:
 A bus the system believes is on a pattern, inferred from riders or reports. Not linked to a real bus
