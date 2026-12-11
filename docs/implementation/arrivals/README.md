@@ -34,7 +34,7 @@ updated: 2026-12-11
 ## Traceability
 | Requirement | Design (Arch / ADR) | Task | Issue | Handoff | PR | Test cases | Result |
 |---|---|---|---|---|---|---|---|
-| ARR-REQ-01 … ARR-REQ-18 | architecture.md §2, api-mapping.md; ADR-0001 … 0006 | ARR-T-01 … T-19 (per AC: testing-strategy.md §4) | — | — | — | ARR-TC-01 … 58 | — |
+| ARR-REQ-01 … ARR-REQ-18 | architecture.md §2, api-mapping.md; ADR-0001 … 0006 | ARR-T-01 … T-19 (per AC: testing-strategy.md §4) | #4 … #22 (ARR-T-NN = #NN+3) | — | — | ARR-TC-01 … 58 | — |
 
 ## Changelog
 - 2026-12-11 — Folder created
@@ -45,3 +45,4 @@ updated: 2026-12-11
 - 2026-12-11 — G2 approved (PR #2)
 - 2026-12-11 — G3 started: implementation plan, 19 tasks, testing strategy, QA test cases (ARR-TC-01 … 58), ADR-0006
 - 2026-12-11 — G3 approved (PR #3), QA agreed
+- 2026-12-11 — Issues #4 … #22 created for ARR-T-01 … T-19

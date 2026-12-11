@@ -22,25 +22,25 @@ Paths follow ADR-0004. Frame ids are from ui-ux-spec.md (FigCraft file `design/a
 
 | Task | Title | Covers | Depends on | Size | Issue |
 |---|---|---|---|---|---|
-| ARR-T-01 | Monorepo + API skeleton, tooling and gates | (enables all) | — | M* | #— |
-| ARR-T-02 | Web skeleton: router, theme, i18n, query client, Eden client | (enables web) | ARR-T-01 | M* | #— |
-| ARR-T-03 | DB schema and first migrations | (enables API) | ARR-T-01 | M | #— |
-| ARR-T-04 | GTFS import script + Line 1 placeholder fixtures | ARR-REQ-05/AC-2 (hours from data) | ARR-T-03 | M | #— |
-| ARR-T-05 | Shared: time, schedule slots, merge, route geometry | ARR-REQ-05/AC-1, AC-2, AC-3, ARR-REQ-18/AC-2, AC-4 | ARR-T-01 | M | #— |
-| ARR-T-06 | API network module (routes, patterns, stops, nearby) | ARR-REQ-07/AC-2, ARR-REQ-11/AC-2 | ARR-T-03, ARR-T-05 | M | #— |
-| ARR-T-07 | API live state, 5 s tick and arrivals endpoints | ARR-REQ-03/AC-1, ARR-REQ-05/AC-3, ARR-REQ-11/AC-3, ARR-REQ-15/AC-2, ARR-REQ-17/AC-1 | ARR-T-06 | M | #— |
-| ARR-T-08 | API alerts module | ARR-REQ-14/AC-1, AC-2 | ARR-T-03 | S | #— |
-| ARR-T-09 | API WebSocket hub | ARR-REQ-06/AC-1, ARR-REQ-15/AC-5 | ARR-T-07 | S | #— |
-| ARR-T-10 | Web shared components, language switch, storage | ARR-REQ-04/AC-1…4, ARR-REQ-10/AC-1…3 | ARR-T-02 | M | #— |
-| ARR-T-11 | Web data layer: queries, live socket with fallback, offline slots | ARR-REQ-06/AC-1…3, ARR-REQ-09/AC-2 | ARR-T-02, ARR-T-05, ARR-T-09 | M | #— |
-| ARR-T-12 | Web stop page and all its states | ARR-REQ-03/AC-1…3, ARR-REQ-05/AC-1, AC-2, ARR-REQ-09/AC-2, AC-3, ARR-REQ-11/AC-1…3, ARR-REQ-13/AC-1, AC-2 | ARR-T-10, ARR-T-11 | M | #— |
-| ARR-T-13 | Web live map (lines, stops, labels, buses, legend, offline) | ARR-REQ-15/AC-1, AC-2, AC-3, AC-5, AC-6, ARR-REQ-17/AC-2 | ARR-T-11 | M | #— |
-| ARR-T-14 | Web Home sheet: stop selection, nearby, picker, My stops | ARR-REQ-01/AC-1…4, ARR-REQ-02/AC-1, AC-2, ARR-REQ-07/AC-1…4, ARR-REQ-09/AC-3, ARR-REQ-13/AC-1, AC-2, ARR-REQ-15/AC-4, ARR-REQ-16/AC-1…3 | ARR-T-12, ARR-T-13 | M | #— |
-| ARR-T-15 | Web bus sheet | ARR-REQ-17/AC-1 | ARR-T-13 | S | #— |
-| ARR-T-16 | Web "Where to?" | ARR-REQ-18/AC-1…5 | ARR-T-13, ARR-T-14 | M | #— |
-| ARR-T-17 | Web route page (diagram + map tab) | ARR-REQ-08/AC-1…4, ARR-REQ-11/AC-2 | ARR-T-11, ARR-T-13 | M | #— |
-| ARR-T-18 | Web alert banner and dialog | ARR-REQ-14/AC-1, AC-2 | ARR-T-08, ARR-T-12 | S | #— |
-| ARR-T-19 | PWA: offline caching, manifest, install card | ARR-REQ-09/AC-1, ARR-REQ-12/AC-1, AC-2, ARR-REQ-15/AC-6 | ARR-T-14 | M | #— |
+| ARR-T-01 | Monorepo + API skeleton, tooling and gates | (enables all) | — | M* | #4 |
+| ARR-T-02 | Web skeleton: router, theme, i18n, query client, Eden client | (enables web) | ARR-T-01 | M* | #5 |
+| ARR-T-03 | DB schema and first migrations | (enables API) | ARR-T-01 | M | #6 |
+| ARR-T-04 | GTFS import script + Line 1 placeholder fixtures | ARR-REQ-05/AC-2 (hours from data) | ARR-T-03 | M | #7 |
+| ARR-T-05 | Shared: time, schedule slots, merge, route geometry | ARR-REQ-05/AC-1, AC-2, AC-3, ARR-REQ-18/AC-2, AC-4 | ARR-T-01 | M | #8 |
+| ARR-T-06 | API network module (routes, patterns, stops, nearby) | ARR-REQ-07/AC-2, ARR-REQ-11/AC-2 | ARR-T-03, ARR-T-05 | M | #9 |
+| ARR-T-07 | API live state, 5 s tick and arrivals endpoints | ARR-REQ-03/AC-1, ARR-REQ-05/AC-3, ARR-REQ-11/AC-3, ARR-REQ-15/AC-2, ARR-REQ-17/AC-1 | ARR-T-06 | M | #10 |
+| ARR-T-08 | API alerts module | ARR-REQ-14/AC-1, AC-2 | ARR-T-03 | S | #11 |
+| ARR-T-09 | API WebSocket hub | ARR-REQ-06/AC-1, ARR-REQ-15/AC-5 | ARR-T-07 | S | #12 |
+| ARR-T-10 | Web shared components, language switch, storage | ARR-REQ-04/AC-1…4, ARR-REQ-10/AC-1…3 | ARR-T-02 | M | #13 |
+| ARR-T-11 | Web data layer: queries, live socket with fallback, offline slots | ARR-REQ-06/AC-1…3, ARR-REQ-09/AC-2 | ARR-T-02, ARR-T-05, ARR-T-09 | M | #14 |
+| ARR-T-12 | Web stop page and all its states | ARR-REQ-03/AC-1…3, ARR-REQ-05/AC-1, AC-2, ARR-REQ-09/AC-2, AC-3, ARR-REQ-11/AC-1…3, ARR-REQ-13/AC-1, AC-2 | ARR-T-10, ARR-T-11 | M | #15 |
+| ARR-T-13 | Web live map (lines, stops, labels, buses, legend, offline) | ARR-REQ-15/AC-1, AC-2, AC-3, AC-5, AC-6, ARR-REQ-17/AC-2 | ARR-T-11 | M | #16 |
+| ARR-T-14 | Web Home sheet: stop selection, nearby, picker, My stops | ARR-REQ-01/AC-1…4, ARR-REQ-02/AC-1, AC-2, ARR-REQ-07/AC-1…4, ARR-REQ-09/AC-3, ARR-REQ-13/AC-1, AC-2, ARR-REQ-15/AC-4, ARR-REQ-16/AC-1…3 | ARR-T-12, ARR-T-13 | M | #17 |
+| ARR-T-15 | Web bus sheet | ARR-REQ-17/AC-1 | ARR-T-13 | S | #18 |
+| ARR-T-16 | Web "Where to?" | ARR-REQ-18/AC-1…5 | ARR-T-13, ARR-T-14 | M | #19 |
+| ARR-T-17 | Web route page (diagram + map tab) | ARR-REQ-08/AC-1…4, ARR-REQ-11/AC-2 | ARR-T-11, ARR-T-13 | M | #20 |
+| ARR-T-18 | Web alert banner and dialog | ARR-REQ-14/AC-1, AC-2 | ARR-T-08, ARR-T-12 | S | #21 |
+| ARR-T-19 | PWA: offline caching, manifest, install card | ARR-REQ-09/AC-1, ARR-REQ-12/AC-1, AC-2, ARR-REQ-15/AC-6 | ARR-T-14 | M | #22 |
 
 \* ARR-T-01 and ARR-T-02 create more than 8 files. Most of them are config files with no logic: workspace
 `package.json` files, `tsconfig`, ESLint and Prettier config, Docker Compose. Splitting them further would
