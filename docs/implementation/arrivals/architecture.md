@@ -34,8 +34,8 @@ It writes nothing to the database. Live and report vehicles come later from feat
 arrival is a schedule slot, and the design works fully in that state (requirements §6).
 
 Three ideas shape the design:
-1. **The transit network is small and static** (2 routes, about 40 stops, 4 patterns, one table of segment
-   times). The API loads it from PostgreSQL into memory at start and on reload. Every passenger read is
+1. **The transit network is small and static**: 1–2 routes depending on ARR-Q-02, a few dozen stops, 2 patterns
+   per route, and one table of segment times. The API loads it from PostgreSQL into memory at start and on reload. Every passenger read is
    answered from memory: no DB query per request (technical spec: "live state in process memory").
 2. **Arrivals are recomputed on a timer, not on events.** Schedule slots move as the clock and the headway
    windows move. A 5 s tick (`config.tuning.liveTickMs`) rebuilds all arrivals, compares them with the last
@@ -111,7 +111,7 @@ jobs). Live: WebSocket `/ws` topics `stop:<id>` and `pattern:<id>`, falling back
 | Endpoint | Read from | DB? |
 |---|---|---|
 | `GET /routes`, `/stops`, `/stops/:id`, `/patterns/:id` | network in memory | no |
-| `GET /stops/nearby` | `haversineM` over all stops in memory, sorted, `limit` | no (about 40 stops; a PostGIS KNN query is not needed at this size) |
+| `GET /stops/nearby` | `haversineM` over all stops in memory, sorted, `limit` | no (a few dozen stops; a PostGIS KNN query is not needed at this size) |
 | `GET /stops/:id/arrivals`, `/patterns/:id/arrivals`, `/patterns/:id/vehicles` | live state | no |
 | `GET /alerts` | `alerts` table, `starts_at ≤ now AND (ends_at IS NULL OR ends_at > now)`, cached 60 s in memory | at most 1 query / 60 s |
 
@@ -120,7 +120,8 @@ jobs). Live: WebSocket `/ws` topics `stop:<id>` and `pattern:<id>`, falling back
 - `ws.data.topics` is a set with at most 10 entries. An 11th `sub` gets `TOO_MANY_SUBSCRIPTIONS`.
 - On `sub`, the current snapshot is sent at once (api-spec.md).
 - The server pings every 30 s.
-- The map home subscribes to `pattern:<id>` for every pattern (4 today). The selected stop adds one `stop:` topic.
+- The map home subscribes to `pattern:<id>` for every pattern (2–4, ARR-Q-02). The selected stop adds one `stop:` topic,
+  which stays under the limit of 10.
 
 **Offline (web, ARR-REQ-09, ARR-D-05)**
 - The Workbox runtime cache in vite-plugin-pwa is **NetworkFirst** (3 s timeout) for `/routes`, `/stops`
@@ -131,18 +132,22 @@ jobs). Live: WebSocket `/ws` topics `stop:<id>` and `pattern:<id>`, falling back
 - No new package: Workbox comes with vite-plugin-pwa, which is already planned.
 
 ## 4. Data model
-Tables come from the ERD (`docs/diagrams/06-database.erd.html`). Arrivals **reads** the 7 tables below and
-writes none. `vehicles`, `reports`, `ride_sessions` and `pings` belong to feature `ride`.
+Tables, columns, primary keys and foreign keys come from the ERD (`docs/diagrams/06-database.erd.html`).
+Arrivals **reads** the 7 tables below and writes none.
+
+The constraints marked *(added at G2)* are not in the ERD yet. The task that writes the migration adds them
+to the ERD source `docs/diagrams/src/06-database.erd.json` and re-renders the diagram (the HTML is never
+edited by hand). `vehicles`, `reports`, `ride_sessions` and `pings` belong to feature `ride`.
 
 | Table / entity | Field | Type | Null | Index / constraint | REQ |
 |---|---|---|---|---|---|
 | routes | id, short_name, name_lo, name_en, color | text, varchar(16), text, text, char(6) | no | PK id | ARR-REQ-07, 08 |
-| patterns | id, route_id, direction, headsign_lo/en, shape, length_m | text, text, smallint, text, geometry(LineString,4326), real | no | PK id; FK route_id; CHECK direction IN (0,1) | ARR-REQ-08, 15 |
-| stops | id, name_lo, name_en, location, verified | text, text, text, geometry(Point,4326), boolean | no | PK id; GIST(location) for `ride` | ARR-REQ-07 |
-| pattern_stops | pattern_id, seq, stop_id, dist_m | text, smallint, text, real | no | PK (pattern_id, seq); UNIQUE (pattern_id, stop_id); FKs | ARR-REQ-03, 08 |
-| headways | pattern_id, start_time, end_time, headway_s | text, time, time, integer | no | PK (pattern_id, start_time); CHECK headway_s > 0, end_time > start_time | ARR-REQ-05 |
-| segment_times | pattern_id, from_seq, hour_band, day_type, median_s, p90_s, sample_count, updated_at | text, smallint, smallint, text, integer ×3, timestamptz | no | PK (pattern_id, from_seq, hour_band, day_type); CHECK day_type IN ('weekday','weekend'), p90_s ≥ median_s | ARR-REQ-03, 18 |
-| alerts | id, route_id, title_lo/en, body_lo/en, starts_at, ends_at, created_at | bigserial, text, text ×4, timestamptz ×3 | route_id, ends_at yes | PK id; INDEX (starts_at, ends_at) | ARR-REQ-14 |
+| patterns | id, route_id, direction, headsign_lo/en, shape, length_m | text, text, smallint, text, geometry(LineString,4326), real | no | PK id; FK route_id → routes; CHECK direction IN (0,1) *(added at G2)* | ARR-REQ-08, 15 |
+| stops | id, name_lo, name_en, location, verified | text, text, text, geometry(Point,4326), boolean | no | PK id; GIST(location) for `ride` *(added at G2)* | ARR-REQ-07 |
+| pattern_stops | pattern_id, seq, stop_id, dist_m | text, smallint, text, real | no | PK (pattern_id, seq); FK pattern_id → patterns, stop_id → stops | ARR-REQ-03, 08 |
+| headways | pattern_id, start_time, end_time, headway_s | text, time, time, integer | no | PK (pattern_id, start_time); FK pattern_id → patterns; CHECK headway_s > 0, end_time > start_time *(added at G2)* | ARR-REQ-05 |
+| segment_times | pattern_id, from_seq, hour_band, day_type, median_s, p90_s, sample_count, updated_at | text, smallint, smallint, text, integer ×3, timestamptz | no | PK (pattern_id, from_seq, hour_band, day_type); FK pattern_id → patterns; CHECK day_type IN ('weekday','weekend'), p90_s ≥ median_s *(added at G2)* | ARR-REQ-03, 18 |
+| alerts | id, route_id, title_lo/en, body_lo/en, starts_at, ends_at, created_at | bigserial, text, text ×4, timestamptz ×3 | route_id, ends_at yes | PK id; FK route_id → routes; INDEX (starts_at, ends_at) *(added at G2)* | ARR-REQ-14 |
 
 **Migrations** (ADR-0001):
 - `0000_postgis.sql` (custom) runs `CREATE EXTENSION IF NOT EXISTS postgis`.
@@ -206,7 +211,7 @@ Router, MapLibre, Tailwind, react-i18next and vite-plugin-pwa. The scaffold task
   - No DB query per passenger request.
   - Payloads stay small: `/patterns/:id` with its shape is about 10–20 KB, `/stops` is about 6 KB, and
     `pattern_arrivals` is under 2 KB.
-  - The tick does about 40 stops × 2 directions of arithmetic, well under 5 ms.
+  - Each tick is a few dozen stops × 2 directions of arithmetic, well under 5 ms.
   - "New data on screen within 5 s": the 5 s tick plus the socket push.
   - Home within 3 s on 4G: the app shell is precached by the SW, the network JSON is cached, and tiles
     are vector tiles.
