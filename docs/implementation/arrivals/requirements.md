@@ -3,10 +3,10 @@ title: Requirements — Arrivals at a stop
 feature: arrivals
 key: ARR
 doc_type: requirements
-status: In Review            # Draft | In Review | Approved | Superseded
+status: Approved            # Draft | In Review | Approved | Superseded
 owner: Claude Code
 approver: Doe-P
-approved_in: https://github.com/Doe-P/vientiane-brt/pull/1             # PR link
+approved_in: https://github.com/Doe-P/vientiane-brt/pull/2             # PR link
 updated: 2026-12-11
 related: [user-flow.md, api-spec.md, ui-ux-spec.md, docs/diagrams/02-check-arrivals.sequence.html, docs/diagrams/05-vehicle-freshness.lifecycle.html]
 ---
@@ -296,4 +296,6 @@ Feature scope and behaviour only. A technical decision that departs from `docs/p
 ## Changelog
 - 2026-12-11 — Draft created; map-first additions ARR-REQ-15..18; G1 answers ARR-D-12..17; Approved at G1 (PR #1)
 - 2026-12-11 — ARR-Q-07 answered (ADR-0003); ARR-Q-18, ARR-Q-19 added at G2; back to In Review
+- 2026-12-11 — Approved at G2 (PR #2)
+
 

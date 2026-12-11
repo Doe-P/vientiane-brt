@@ -3,10 +3,10 @@ title: API Mapping — Arrivals at a stop
 feature: arrivals
 key: ARR
 doc_type: api-mapping
-status: In Review            # Draft | In Review | Approved | Superseded
+status: Approved            # Draft | In Review | Approved | Superseded
 owner: Claude Code
 approver: Doe-P
-approved_in:             # PR link
+approved_in: https://github.com/Doe-P/vientiane-brt/pull/2             # PR link
 updated: 2026-12-11
 related: [api-spec.md, architecture.md, ui-ux-spec.md, ADR-0001, ADR-0002, ADR-0003]
 ---
@@ -93,3 +93,5 @@ Error body and classes are defined in ADR-0003. The web helper `lib/api.ts → e
 
 ## Changelog
 - 2026-12-11 — Draft created; In Review (G2)
+- 2026-12-11 — Approved at G2 (PR #2)
+

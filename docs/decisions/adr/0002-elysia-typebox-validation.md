@@ -1,8 +1,9 @@
 # ADR-0002: Validate API input with Elysia `t` (TypeBox)
 
-- **Status:** Proposed (Proposed until G2 is approved)
+- **Status:** Accepted
 - **Date:** 2026-12-11
 - **Deciders:** Doe-P, Claude Code (author)
+- **Accepted in:** https://github.com/Doe-P/vientiane-brt/pull/2 (G2 approved 2026-12-11)
 - **Related:** feature `arrivals` (G2), ARR-REQ-07/AC-3, ARR-REQ-11/AC-2; ADR-0003
 
 ## Context

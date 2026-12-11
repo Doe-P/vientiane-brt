@@ -19,13 +19,13 @@ updated: 2026-12-11
 ## Documents
 | Document | Status | Approved in |
 |---|---|---|
-| [Requirements](requirements.md) | In Review (G2 edits; G1 approved) | [PR #1](https://github.com/Doe-P/vientiane-brt/pull/1) |
-| [API Spec](api-spec.md) | In Review (G2 edits; G1 approved) | [PR #1](https://github.com/Doe-P/vientiane-brt/pull/1) |
+| [Requirements](requirements.md) | Approved | [PR #1](https://github.com/Doe-P/vientiane-brt/pull/1), [PR #2](https://github.com/Doe-P/vientiane-brt/pull/2) |
+| [API Spec](api-spec.md) | Approved | [PR #1](https://github.com/Doe-P/vientiane-brt/pull/1), [PR #2](https://github.com/Doe-P/vientiane-brt/pull/2) |
 | [User Flow](user-flow.md) | Approved | [PR #1](https://github.com/Doe-P/vientiane-brt/pull/1) |
-| [UI/UX Spec](ui-ux-spec.md) | In Review (G2 edits; G1 approved. FigCraft file [`design/arrivals.figcraft`](design/arrivals.figcraft): v2 map-first + v1 Stop/Route frames, clickable prototypes) | [PR #1](https://github.com/Doe-P/vientiane-brt/pull/1) |
-| [Architecture](architecture.md) | In Review | — |
-| [API Mapping](api-mapping.md) | In Review | — |
-| ADRs: [0001](../../decisions/adr/0001-drizzle-orm-for-postgres.md), [0002](../../decisions/adr/0002-elysia-typebox-validation.md), [0003](../../decisions/adr/0003-error-body-and-handler.md), [0004](../../decisions/adr/0004-module-and-folder-layout.md), [0005](../../decisions/adr/0005-config-module.md) | Proposed | — |
+| [UI/UX Spec](ui-ux-spec.md) | Approved (FigCraft file [`design/arrivals.figcraft`](design/arrivals.figcraft): v2 map-first + v1 Stop/Route frames, clickable prototypes) | [PR #1](https://github.com/Doe-P/vientiane-brt/pull/1), [PR #2](https://github.com/Doe-P/vientiane-brt/pull/2) |
+| [Architecture](architecture.md) | Approved | [PR #2](https://github.com/Doe-P/vientiane-brt/pull/2) |
+| [API Mapping](api-mapping.md) | Approved | [PR #2](https://github.com/Doe-P/vientiane-brt/pull/2) |
+| ADRs: [0001](../../decisions/adr/0001-drizzle-orm-for-postgres.md), [0002](../../decisions/adr/0002-elysia-typebox-validation.md), [0003](../../decisions/adr/0003-error-body-and-handler.md), [0004](../../decisions/adr/0004-module-and-folder-layout.md), [0005](../../decisions/adr/0005-config-module.md) | Accepted | [PR #2](https://github.com/Doe-P/vientiane-brt/pull/2) |
 | [Implementation Plan](implementation-plan.md) | — | — |
 | [Task Breakdown](task-breakdown.md) | — | — |
 | [Testing Strategy](testing-strategy.md) | — | — |
@@ -42,3 +42,4 @@ updated: 2026-12-11
 - 2026-12-11 — Map-first redesign (v2) and "Where to?"
 - 2026-12-11 — G1 approved (PR #1)
 - 2026-12-11 — G2 started: architecture, API mapping, ADR-0001 … 0005
+- 2026-12-11 — G2 approved (PR #2)

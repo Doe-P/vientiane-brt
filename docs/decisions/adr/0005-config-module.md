@@ -1,8 +1,9 @@
 # ADR-0005: Config modules (`apps/api/src/config.ts`, `apps/web/src/config.ts`)
 
-- **Status:** Proposed (Proposed until G2 is approved)
+- **Status:** Accepted
 - **Date:** 2026-12-11
 - **Deciders:** Doe-P, Claude Code (author)
+- **Accepted in:** https://github.com/Doe-P/vientiane-brt/pull/2 (G2 approved 2026-12-11)
 - **Related:** feature `arrivals` (G2); ADR-0004
 
 ## Context

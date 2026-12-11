@@ -3,10 +3,10 @@ title: UI/UX Specification — Arrivals at a stop
 feature: arrivals
 key: ARR
 doc_type: ui-ux-spec
-status: In Review            # Draft | In Review | Approved | Superseded
+status: Approved            # Draft | In Review | Approved | Superseded
 owner: Claude Code
 approver: Doe-P
-approved_in: https://github.com/Doe-P/vientiane-brt/pull/1             # PR link
+approved_in: https://github.com/Doe-P/vientiane-brt/pull/2             # PR link
 updated: 2026-12-11
 related: [requirements.md, user-flow.md, api-spec.md]
 ---
@@ -441,4 +441,6 @@ not from these files. The translation file path is set at G2 (`TODO(doe-init): t
 - 2026-12-11 — v2 map-first proposal: 9 mobile + 2 desktop frames, 5 flows, "Where to?" direct-line finder, new copy keys
 - 2026-12-11 — G1 answers applied: schedule note once per card, "My stops" chips, "~" walking time, file moved to `design/`; Approved at G1 (PR #1)
 - 2026-12-11 — G2: page files filled (ADR-0004); `arrivals.route.notFound.*` copy keys added (api-mapping.md); back to In Review
+- 2026-12-11 — Approved at G2 (PR #2)
+
 

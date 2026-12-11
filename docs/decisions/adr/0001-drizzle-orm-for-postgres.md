@@ -1,8 +1,9 @@
 # ADR-0001: Drizzle ORM on Bun.sql for PostgreSQL + PostGIS
 
-- **Status:** Proposed (Proposed until G2 is approved)
+- **Status:** Accepted
 - **Date:** 2026-12-11
 - **Deciders:** Doe-P, Claude Code (author)
+- **Accepted in:** https://github.com/Doe-P/vientiane-brt/pull/2 (G2 approved 2026-12-11)
 - **Related:** feature `arrivals` (G2), ARR-REQ-08, ARR-REQ-15, ARR-REQ-18; `docs/diagrams/06-database.erd.html`
 
 ## Context
