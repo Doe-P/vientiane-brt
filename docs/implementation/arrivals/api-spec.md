@@ -6,7 +6,7 @@ doc_type: api-spec
 status: Approved            # Draft | In Review | Approved | Superseded
 owner: Claude Code
 approver: Doe-P
-approved_in: https://github.com/Doe-P/vientiane-brt/pull/1             # PR link
+approved_in: https://github.com/Doe-P/vientiane-brt/pull/2             # PR link
 updated: 2026-12-11
 related: [requirements.md, user-flow.md, ui-ux-spec.md, docs/diagrams/02-check-arrivals.sequence.html, docs/diagrams/06-database.erd.html]
 ---
@@ -21,7 +21,7 @@ related: [requirements.md, user-flow.md, ui-ux-spec.md, docs/diagrams/02-check-a
 
 Conventions: prefix `/api/v1` · JSON · times ISO 8601 with offset, time zone Asia/Vientiane (`+07:00`) ·
 durations in whole seconds (`_s`), distances in whole metres (`_m`) · coordinates WGS84 `lat`/`lon` ·
-every passenger route here is **public** (no auth) · error body (proposed, ARR-Q-07):
+every passenger route here is **public** (no auth) · error body (ADR-0003):
 
 ```json
 { "error": { "code": "NOT_FOUND", "message": "Stop not found" } }
@@ -371,3 +371,7 @@ The server pings every 30 s; the web treats 2 missed pings or a close as a drop 
 - 2026-12-11 — Offline headways confirmed (ARR-D-05); In Review
 - 2026-12-11 — Map-first additions: `GET /patterns/:id/arrivals` + `pattern_arrivals` message, `vehicles[].next_stops[]`, `stops[].typical_s` (ARR-Q-14, ARR-Q-15)
 - 2026-12-11 — Approved at G1 (PR #1)
+- 2026-12-11 — Error body accepted (ARR-Q-07 → ADR-0003); back to In Review
+- 2026-12-11 — Approved at G2 (PR #2)
+
+

@@ -6,7 +6,7 @@ doc_type: ui-ux-spec
 status: Approved            # Draft | In Review | Approved | Superseded
 owner: Claude Code
 approver: Doe-P
-approved_in: https://github.com/Doe-P/vientiane-brt/pull/1             # PR link
+approved_in: https://github.com/Doe-P/vientiane-brt/pull/2             # PR link
 updated: 2026-12-11
 related: [requirements.md, user-flow.md, api-spec.md]
 ---
@@ -38,15 +38,15 @@ related: [requirements.md, user-flow.md, api-spec.md]
   superseded. If a design changes later, this spec goes back to In Review.
 
 ## Screens
-Page files and component folders are set at G2 (scaffold not done yet: `TODO(doe-init)`). Components
-named below are the design components; the code names follow at G2.
+Page files are under `apps/web/src/` (ADR-0004); component paths are in architecture.md §2. Components
+named below are the design components.
 
 | Screen | Route (URL) | Page file (`apps/web`) | Design (frame id) | Reused components | Needs sign-in | REQ |
 |---|---|---|---|---|---|---|
-| Home | `/` | TODO(G2) | 2385, 2448, 2525, 2586, 2680, 2719, 2793, 2867 | Badge, Button, Top bar, Stop card, Stop row, Banner | No | ARR-REQ-01, 02, 07, 12, 13 |
-| Stop picker (full-screen sheet over Home, no own URL) | `/` (overlay) | TODO(G2) | 2949, 3011, 3045 | Search field, Stop row, Button | No | ARR-REQ-07/AC-4 |
-| Stop | `/stop/:id` | TODO(G2) | 3075, 3109, 3211, 3316, 3428, 3456, 3486, 3512, 3622, 3746, 3848 | Badge, Button, Top bar, Direction card, Arrival row, Banner, Message card | No | ARR-REQ-03 … 06, 09, 11, 13, 14 |
-| Route | `/route/:id` | TODO(G2) | 3873, 3934 | Top bar, Tabs, Direction toggle, Badge | No | ARR-REQ-08 |
+| Home | `/` | `pages/HomePage.tsx` | 2385, 2448, 2525, 2586, 2680, 2719, 2793, 2867 | Badge, Button, Top bar, Stop card, Stop row, Banner | No | ARR-REQ-01, 02, 07, 12, 13 |
+| Stop picker (full-screen sheet over Home, no own URL) | `/` (overlay) | `features/arrivals/StopPicker.tsx` | 2949, 3011, 3045 | Search field, Stop row, Button | No | ARR-REQ-07/AC-4 |
+| Stop | `/stop/:id` | `pages/StopPage.tsx` | 3075, 3109, 3211, 3316, 3428, 3456, 3486, 3512, 3622, 3746, 3848 | Badge, Button, Top bar, Direction card, Arrival row, Banner, Message card | No | ARR-REQ-03 … 06, 09, 11, 13, 14 |
+| Route | `/route/:id` | `pages/RoutePage.tsx` | 3873, 3934 | Top bar, Tabs, Direction toggle, Badge | No | ARR-REQ-08 |
 | Desktop: Home and Stop (split view) | `/`, `/stop/:id` | same pages, wide layout | 3995, 4069, 4250, 4441, 4630 | Badge, Button, Top bar (wide, search in the bar), Side panel, Direction card, Banner, Dialog | No | ARR-REQ-01 … 07, 09, 13, 14 |
 | Desktop: Route | `/route/:id` | same page, wide layout | 4941 | Side panel, Direction toggle, Badge, Map | No | ARR-REQ-08 |
 
@@ -370,6 +370,8 @@ not from these files. The translation file path is set at G2 (`TODO(doe-init): t
 | `arrivals.stop.noRoute` | ຕອນນີ້ບໍ່ມີສາຍ BRT ຜ່ານປ້າຍນີ້ | No BRT route serves this stop at the moment |
 | `arrivals.stop.notFound.title` | ບໍ່ພົບປ້າຍນີ້ | Stop not found |
 | `arrivals.stop.notFound.body` | ລິ້ງນີ້ອາດຜິດ ຫຼື ປ້າຍຖືກຍ້າຍແລ້ວ | This link may be wrong, or the stop has moved |
+| `arrivals.route.notFound.title` | ບໍ່ພົບສາຍນີ້ | Route not found |
+| `arrivals.route.notFound.body` | ລິ້ງນີ້ອາດຜິດ ລອງເລືອກປ້າຍຈາກລາຍການ | This link may be wrong. Pick a stop from the list |
 | `arrivals.stop.seeAll` | ເບິ່ງປ້າຍທັງໝົດ | See all stops |
 | `arrivals.stop.save` | ບັນທຶກປ້າຍ | Save stop |
 | `arrivals.stop.saved` | ບັນທຶກແລ້ວ | Saved |
@@ -438,3 +440,7 @@ not from these files. The translation file path is set at G2 (`TODO(doe-init): t
 - 2026-12-11 — Clickable prototype (15 flows), desktop split-view layout (6 frames), "Stop / saved" frame; frame ids renumbered
 - 2026-12-11 — v2 map-first proposal: 9 mobile + 2 desktop frames, 5 flows, "Where to?" direct-line finder, new copy keys
 - 2026-12-11 — G1 answers applied: schedule note once per card, "My stops" chips, "~" walking time, file moved to `design/`; Approved at G1 (PR #1)
+- 2026-12-11 — G2: page files filled (ADR-0004); `arrivals.route.notFound.*` copy keys added (api-mapping.md); back to In Review
+- 2026-12-11 — Approved at G2 (PR #2)
+
+

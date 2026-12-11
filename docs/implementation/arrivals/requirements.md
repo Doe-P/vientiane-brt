@@ -6,7 +6,7 @@ doc_type: requirements
 status: Approved            # Draft | In Review | Approved | Superseded
 owner: Claude Code
 approver: Doe-P
-approved_in: https://github.com/Doe-P/vientiane-brt/pull/1             # PR link
+approved_in: https://github.com/Doe-P/vientiane-brt/pull/2             # PR link
 updated: 2026-12-11
 related: [user-flow.md, api-spec.md, ui-ux-spec.md, docs/diagrams/02-check-arrivals.sequence.html, docs/diagrams/05-vehicle-freshness.lifecycle.html]
 ---
@@ -279,7 +279,7 @@ Feature scope and behaviour only. A technical decision that departs from `docs/p
 | ARR-Q-04 | Are first and last departures exactly 06:00 and 22:00 at both termini, or should "service starts at" use other times? | Developer | G3 | 2026-12-11, this doc | |
 | ARR-Q-05 | Should the stop page also show the alighting countdown entry ("I'm on the bus") now, disabled until feature `ride` ships, or hide it? | Developer | G1 | 2026-12-11, this doc | 2026-12-11, chat: hide it (ARR-D-06) |
 | ARR-Q-06 | FigCraft is not connected in the current Claude Code session. Install the FigCraft MCP, or approve the HTML design fallback for G1? | Developer | G1 | 2026-12-11, chat | 2026-12-11, chat: HTML fallback first, then FigCraft once connected (ARR-D-07) |
-| ARR-Q-07 | Error response body shape (`{ error: { code, message } }` proposed in api-spec.md) is a project-wide convention still marked TODO in `docs/project/`. Accept it here and record it as an ADR at G2? | Developer | G2 | 2026-12-11, this doc | |
+| ARR-Q-07 | Error response body shape (`{ error: { code, message } }` proposed in api-spec.md) is a project-wide convention still marked TODO in `docs/project/`. Accept it here and record it as an ADR at G2? | Developer | G2 | 2026-12-11, this doc || 2026-12-11, chat: yes, project-wide, ADR-0003 |
 | ARR-Q-08 | There is no theme tokens file or app font yet. Accept the proposed colours, text styles, spacing and Noto Sans Lao in ui-ux-spec.md (FigCraft collection "Proposed tokens") as the theme for the scaffold? | Developer | G1 | 2026-12-11, ui-ux-spec.md || 2026-12-11, chat: accepted (ARR-D-13) |
 | ARR-Q-09 | Who reviews the Lao UI copy (ui-ux-spec.md → Copy) as a native speaker, and before which gate? | Developer | G4 | 2026-12-11, ui-ux-spec.md | |
 | ARR-Q-10 | The design adds things no requirement asks for: "Not now" on the location sheet, the stop search "no results" state, the install card (with iPhone "Add to Home Screen" instructions), and the next-bus time on each "My stops" row (needs arrivals for every saved stop; the WebSocket allows 10 subscriptions per connection). Keep them? | Developer | G1 | 2026-12-11, ui-ux-spec.md || 2026-12-11, chat: keep "Not now", no-results and install card; "My stops" shows names only, no ETAs (ARR-D-17) |
@@ -290,3 +290,12 @@ Feature scope and behaviour only. A technical decision that departs from `docs/p
 | ARR-Q-15 | "Where to?" needs ride minutes between two stops. Expose typical segment times (e.g. `typical_s` per stop in `GET /patterns/:id`, cached for offline)? | Backend | G1 | 2026-12-11, ui-ux-spec.md || 2026-12-11, chat: yes, `typical_s` added to api-spec.md |
 | ARR-Q-16 | Walking minutes in "Where to?" and the stop sheet: straight-line distance × walking speed (proposed, 80 m/min), or no walking time at all? | Developer | G1 | 2026-12-11, ui-ux-spec.md || 2026-12-11, chat: approximate, straight line × 1.3 ÷ 80 m/min, shown with "~" (ARR-D-16) |
 | ARR-Q-17 | ARR-Q-13 (desktop) now applies to the v2 map-first desktop (left panel + map). Approve that instead of the v1 split list view? | Developer | G1 | 2026-12-11, ui-ux-spec.md || 2026-12-11, chat: yes, v2 desktop (left panel + map) (ARR-D-15) |
+| ARR-Q-18 | Which task owns the first migration (PostGIS extension and the 7 network tables of the ERD) — an arrivals task, or a separate project scaffold issue? Proposed: the scaffold issue creates the empty apps; an arrivals task adds the migration (architecture.md §4) | Developer | G3 | 2026-12-11, architecture.md | |
+| ARR-Q-19 | How does data get into the tables before feature `admin` has GTFS upload? Proposed: `apps/api/scripts/import-gtfs.ts` loads a GTFS folder plus `segment_times.csv` (run by the developer); `admin` reuses it later | Developer | G3 | 2026-12-11, architecture.md | |
+
+## Changelog
+- 2026-12-11 — Draft created; map-first additions ARR-REQ-15..18; G1 answers ARR-D-12..17; Approved at G1 (PR #1)
+- 2026-12-11 — ARR-Q-07 answered (ADR-0003); ARR-Q-18, ARR-Q-19 added at G2; back to In Review
+- 2026-12-11 — Approved at G2 (PR #2)
+
+
