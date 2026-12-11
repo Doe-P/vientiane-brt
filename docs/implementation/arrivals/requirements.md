@@ -8,7 +8,7 @@ owner: Claude Code
 approver: Doe-P
 approved_in:             # PR link
 updated: 2026-12-11
-related: [user-flow.md, api-spec.md, docs/diagrams/02-check-arrivals.sequence.html, docs/diagrams/05-vehicle-freshness.lifecycle.html]
+related: [user-flow.md, api-spec.md, ui-ux-spec.md, docs/diagrams/02-check-arrivals.sequence.html, docs/diagrams/05-vehicle-freshness.lifecycle.html]
 ---
 
 # Requirements — Arrivals at a stop
@@ -33,7 +33,8 @@ Terms follow `CONTEXT.md`.
 - Non-goal: ride mode, location sharing and the "bus just passed this stop" report (feature `ride`, ARR-D-01).
 - Non-goal: push notifications when a bus is near (post-MVP).
 - Non-goal: admin pages, GTFS upload and alert authoring (feature `admin`). This feature only shows alerts.
-- Non-goal: trip planning between two stops, fares, non-BRT buses.
+- Non-goal: trip planning with transfers between lines, fares, non-BRT buses. (Finding the one direct
+  line to a destination stop is in scope: ARR-REQ-18, ARR-D-11.)
 
 ## 3. Users & entry points
 - **Passenger**, no account and no login, on a phone browser (Chrome on Android, Safari on iPhone) or the
@@ -61,6 +62,10 @@ decision · **Could** = done if time allows.
 | ARR-REQ-12 | Installable as an app | Must |
 | ARR-REQ-13 | Saved stops | Should |
 | ARR-REQ-14 | Service alerts on stop and route pages | Should |
+| ARR-REQ-15 | Home is a live map of all buses and stops | Must |
+| ARR-REQ-16 | Tap a stop on the map to see its information | Must |
+| ARR-REQ-17 | Tap a bus on the map to see where it goes next | Should |
+| ARR-REQ-18 | "Where to?" tells which bus to take to a destination stop | Must |
 
 ### ARR-REQ-01 — Open without sign-up; home shows a stop immediately
 - AC-1: Given a first visit, When the home page opens, Then no sign-up, login or tutorial screen is shown
@@ -166,6 +171,52 @@ decision · **Could** = done if time allows.
   shown, Then a banner shows the alert title in the current language and opens the full text on tap.
 - AC-2: Given an alert has ended, When pages refresh, Then its banner is gone.
 
+### ARR-REQ-15 — Home is a live map of all buses and stops
+Added 2026-12-11 (ARR-D-09). It changes how Home looks, not ARR-REQ-01/02: the answer to "when is the next
+bus" is in the bottom sheet over the map.
+- AC-1: Given Home opens, When the map loads, Then it shows every BRT line in its colour, every stop, and
+  every live or report bus at its position, without the passenger choosing a stop.
+- AC-2: Given a stop on the map, When it is shown, Then a label next to it gives its name and the soonest
+  arrival there. A live or report arrival shows as "3–5 min" in its source colour; a schedule-only stop shows
+  "every ~8 min" in grey. Schedule slots are never drawn as buses (ARR-D-10).
+- AC-3: Given the map, When it is shown, Then a legend explains the three source colours with the same
+  badges as the arrival rows (ARR-REQ-04).
+- AC-4: Given a last-used stop or allowed location, When Home opens, Then that stop (or the nearest one) is
+  selected and the sheet shows its next bus per direction, minutes as the largest text (ARR-REQ-02/AC-1).
+  Otherwise the sheet shows "Tap a stop on the map to see bus times", "Find stops near me" and
+  "See all stops" (ARR-REQ-01/AC-3, ARR-REQ-07/AC-4).
+- AC-5: Given bus positions change, When new data arrives, Then the buses and labels move without a
+  reload (ARR-REQ-06/AC-1).
+- AC-6: Given the device is offline, When Home opens, Then the line and stops still show from cached data on
+  a plain background, with the "No signal" banner and schedule labels (ARR-REQ-09).
+
+### ARR-REQ-16 — Tap a stop on the map to see its information
+- AC-1: Given the map, When the passenger taps a stop or its label, Then the stop is highlighted and the
+  sheet shows its name, lines, walking distance (when location is on), and the next bus per direction.
+- AC-2: Given that sheet, When the passenger drags it up or taps "See all times", Then it expands to the full
+  stop information (ARR-REQ-03, ARR-REQ-14, Save stop); the URL becomes `/stop/:id`.
+- AC-3: Given the sheet, When the passenger taps close, Then the previous selection (nearest or last-used
+  stop) returns.
+
+### ARR-REQ-17 — Tap a bus on the map to see where it goes next
+- AC-1: Given a live or report bus on the map, When tapped, Then the sheet shows its line, headsign, source
+  badge with the age of the data, and its next stops with an ETA range each.
+- AC-2: Schedule slots cannot be tapped because they are not drawn.
+
+### ARR-REQ-18 — "Where to?" tells which bus to take to a destination stop
+Added 2026-12-11 (ARR-D-11). Direct lines only, no transfers.
+- AC-1: Given Home, When the passenger taps "Where to?" and types, Then matching stops (Lao or English name)
+  are listed with their line.
+- AC-2: Given a destination stop and a start (the nearest stop by default, or a chosen stop), When a single
+  pattern serves the start before the destination, Then the app shows three steps: walk to the start stop
+  (distance, minutes), board the line whose bus sign shows the headsign (with a picture of the sign and the
+  next bus ETA and badge), get off at the destination (number of stops, ride minutes), plus a total.
+- AC-3: Given that result, When it is shown, Then the map highlights the ride part of the line and the walk to
+  the start stop.
+- AC-4: Given no single pattern connects them, When searched, Then it says no single BRT line goes there and
+  offers the map of all lines; it never suggests a transfer.
+- AC-5: Given location is off, When "Where to?" opens, Then the start is "Choose a stop" until one is picked.
+
 ## 5. Non-functional requirements
 - Localization: all copy in Lao (default) and English; Lao text must fit at 200% browser text size.
 - Environments affected: local, production
@@ -191,7 +242,7 @@ decision · **Could** = done if time allows.
   slot; this feature must work fully in that state.
 - Alerts are written in feature `admin`.
 - Device permission: location, only for ARR-REQ-07.
-- UI design in FigCraft (ARR-Q-06).
+- UI design in FigCraft (ARR-D-07; [ui-ux-spec.md](ui-ux-spec.md)).
 
 ## 7. Decisions
 Feature scope and behaviour only. A technical decision that departs from `docs/project/` is an ADR.
@@ -204,7 +255,10 @@ Feature scope and behaviour only. A technical decision that departs from `docs/p
 | ARR-D-04 | Badge words: "Live", "Recent report", "Schedule" (Lao equivalents in the UI/UX spec) | Glossary `CONTEXT.md` → Source | Developer (chat) | 2026-12-11 |
 | ARR-D-05 | Offline, the web builds schedule slots itself from the cached `headways` of `GET /patterns/:id` (answers ARR-Q-03) | Passengers still get a useful answer with no signal | Developer (chat) | 2026-12-11 |
 | ARR-D-06 | The stop page does not show the "I'm on the bus" entry until feature `ride` ships (answers ARR-Q-05) | No dead buttons in the MVP UI | Developer (chat) | 2026-12-11 |
-| ARR-D-07 | G1 screens use the HTML design fallback in `design/`; move to FigCraft once its MCP is connected (answers ARR-Q-06) | FigCraft is not connected in this session | Developer (chat) | 2026-12-11 |
+| ARR-D-07 | G1 screens are designed in FigCraft (file `arrivals`). Earlier the same day the HTML fallback in `design/` was chosen while FigCraft was not connected; updated 2026-12-11 once the MCP worked (answers ARR-Q-06) | The developer asked to continue the UI/UX spec in FigCraft | Developer (chat) | 2026-12-11 |
+| ARR-D-09 | Home becomes a full-screen live map with a bottom sheet; the sheet keeps the "next bus" answer (ARR-REQ-15). The v1 list Home is superseded | Passengers see buses without choosing a stop; fewer steps for first-time users | Developer (chat) | 2026-12-11 |
+| ARR-D-10 | With no live data the map shows stop labels with "every ~X min", never estimated bus positions | No fake buses; keeps the Schedule slot rule in `CONTEXT.md` | Developer (chat) | 2026-12-11 |
+| ARR-D-11 | "Where to?" covers direct lines only (one pattern, no transfers) | Fits the MVP; transfers need a planner | Developer (chat) | 2026-12-11 |
 
 ## 8. Open questions
 `Blocks` = the earliest gate that cannot be approved while the question is unanswered (G1 / G2 / G3 / —).
@@ -216,9 +270,15 @@ Feature scope and behaviour only. A technical decision that departs from `docs/p
 | ARR-Q-03 | Offline: should the browser compute schedule slots itself from cached headways (proposed), or show only "No signal" without arrivals? | Developer | G1 | 2026-12-11, this doc | 2026-12-11, chat: compute on the device (ARR-D-05) |
 | ARR-Q-04 | Are first and last departures exactly 06:00 and 22:00 at both termini, or should "service starts at" use other times? | Developer | G3 | 2026-12-11, this doc | |
 | ARR-Q-05 | Should the stop page also show the alighting countdown entry ("I'm on the bus") now, disabled until feature `ride` ships, or hide it? | Developer | G1 | 2026-12-11, this doc | 2026-12-11, chat: hide it (ARR-D-06) |
-| ARR-Q-06 | FigCraft is not connected in the current Claude Code session. Install the FigCraft MCP, or approve the HTML design fallback for G1? | Developer | G1 | 2026-12-11, chat | 2026-12-11, chat: HTML fallback for now (ARR-D-07) |
+| ARR-Q-06 | FigCraft is not connected in the current Claude Code session. Install the FigCraft MCP, or approve the HTML design fallback for G1? | Developer | G1 | 2026-12-11, chat | 2026-12-11, chat: HTML fallback first, then FigCraft once connected (ARR-D-07) |
 | ARR-Q-07 | Error response body shape (`{ error: { code, message } }` proposed in api-spec.md) is a project-wide convention still marked TODO in `docs/project/`. Accept it here and record it as an ADR at G2? | Developer | G2 | 2026-12-11, this doc | |
-
-## Changelog
-- 2026-12-11 — Draft created
-- 2026-12-11 — ARR-Q-03, Q-05, Q-06 answered (ARR-D-05..07), ARR-D-04 confirmed; In Review
+| ARR-Q-08 | There is no theme tokens file or app font yet. Accept the proposed colours, text styles, spacing and Noto Sans Lao in ui-ux-spec.md (FigCraft collection "Proposed tokens") as the theme for the scaffold? | Developer | G1 | 2026-12-11, ui-ux-spec.md | |
+| ARR-Q-09 | Who reviews the Lao UI copy (ui-ux-spec.md → Copy) as a native speaker, and before which gate? | Developer | G4 | 2026-12-11, ui-ux-spec.md | |
+| ARR-Q-10 | The design adds things no requirement asks for: "Not now" on the location sheet, the stop search "no results" state, the install card (with iPhone "Add to Home Screen" instructions), and the next-bus time on each "My stops" row (needs arrivals for every saved stop; the WebSocket allows 10 subscriptions per connection). Keep them? | Developer | G1 | 2026-12-11, ui-ux-spec.md | |
+| ARR-Q-11 | Where should the FigCraft file live: commit `design/arrivals.figcraft` (binary zip) to the repo, or keep it outside git? | Developer | G1 | 2026-12-11, chat | |
+| ARR-Q-12 | Approve the arrival row text proposed in ui-ux-spec.md → "Arrival row text": "Arriving" under 1 min, live/report "min–max min", first schedule slot "Within X min", later slots "min–max min", every schedule row also reads "Schedule — every ~X min"? | Developer | G1 | 2026-12-11, ui-ux-spec.md | |
+| ARR-Q-13 | Approve the desktop layout in ui-ux-spec.md → "Desktop": split view (stop list left, stop right) for `/` and `/stop/:id`, diagram and map side by side on `/route/:id`, dialogs instead of sheets. On desktop the stop name (32 px) is the largest text, not the minutes. Is that acceptable for ARR-REQ-02/AC-1, or should the minutes grow on desktop too? | Developer | G1 | 2026-12-11, ui-ux-spec.md | |
+| ARR-Q-14 | Map labels need the soonest arrival at every stop, and a tapped bus needs ETAs to its next stops. The API gives arrivals per stop only (WebSocket limit 10). Add `GET /patterns/:id/arrivals` (next arrival per stop along the pattern, also pushed as `pattern:<id>`) and `next_stops[]` on vehicles to api-spec.md? | Backend | G1 | 2026-12-11, ui-ux-spec.md | |
+| ARR-Q-15 | "Where to?" needs ride minutes between two stops. Expose typical segment times (e.g. `typical_s` per stop in `GET /patterns/:id`, cached for offline)? | Backend | G1 | 2026-12-11, ui-ux-spec.md | |
+| ARR-Q-16 | Walking minutes in "Where to?" and the stop sheet: straight-line distance × walking speed (proposed, 80 m/min), or no walking time at all? | Developer | G1 | 2026-12-11, ui-ux-spec.md | |
+| ARR-Q-17 | ARR-Q-13 (desktop) now applies to the v2 map-first desktop (left panel + map). Approve that instead of the v1 split list view? | Developer | G1 | 2026-12-11, ui-ux-spec.md | |

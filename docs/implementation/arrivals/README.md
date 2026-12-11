@@ -22,7 +22,7 @@ updated: 2026-12-11
 | [Requirements](requirements.md) | In Review | — |
 | [API Spec](api-spec.md) | In Review | — |
 | [User Flow](user-flow.md) | In Review | — |
-| [UI/UX Spec](ui-ux-spec.md) | — (next; HTML fallback, ARR-D-07) | — |
+| [UI/UX Spec](ui-ux-spec.md) | In Review (FigCraft file `arrivals`: v2 map-first proposal + v1 frames, clickable prototypes) | — |
 | [Architecture](architecture.md) | — | — |
 | [Implementation Plan](implementation-plan.md) | — | — |
 | [Task Breakdown](task-breakdown.md) | — | — |
@@ -32,7 +32,9 @@ updated: 2026-12-11
 ## Traceability
 | Requirement | Design (Arch / ADR) | Task | Issue | Handoff | PR | Test cases | Result |
 |---|---|---|---|---|---|---|---|
-| ARR-REQ-01 … ARR-REQ-14 | — | — | — | — | — | — | — |
+| ARR-REQ-01 … ARR-REQ-18 | — | — | — | — | — | — | — |
 
 ## Changelog
 - 2026-12-11 — Folder created
+- 2026-12-11 — UI/UX spec and FigCraft design added
+- 2026-12-11 — Map-first redesign (v2) and "Where to?"

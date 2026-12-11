@@ -38,6 +38,24 @@ related: [requirements.md, api-spec.md, docs/diagrams/02-check-arrivals.sequence
 | 3 | Route (`/route/:id`) | Opens the "Map" tab | Map with shape, stops and the same buses | ARR-REQ-08/AC-3 |
 | 4 | Stop (`/stop/:id`) | Taps a stop on the diagram or map | Opens that stop page | ARR-REQ-08/AC-4 |
 
+## Main flow — map first (v2, ARR-D-09)
+Supersedes the Home steps above; the Stop and Route pages stay.
+
+| Step | Screen (route path) | User action | System response | REQ |
+|---|---|---|---|---|
+| 1 | Home map (`/`) | Opens the app | Live map with lines, stops (name + soonest arrival) and buses; legend; sheet: "Tap a stop…", "Find stops near me", "See all stops" | ARR-REQ-15/AC-1…4, ARR-REQ-01/AC-1 |
+| 2 | Home map (`/`) | Taps "Find stops near me" (or returns with location on) | Nearest stop selected; sheet shows next bus per direction, minutes largest | ARR-REQ-07, ARR-REQ-15/AC-4, ARR-REQ-02/AC-1 |
+| 3 | Home map (`/`) | Taps another stop on the map | Stop highlighted; sheet shows its name, lines, walking distance, next bus per direction | ARR-REQ-16/AC-1 |
+| 4 | Stop (`/stop/:id`) | Drags the sheet up / "See all times" | Full stop information: 3 arrivals per direction, alerts, Save | ARR-REQ-16/AC-2, ARR-REQ-03 |
+| 5 | Home map (`/`) | Taps a bus | Sheet: line, headsign, source + data age, next stops with ETAs | ARR-REQ-17/AC-1 |
+
+## Main flow — "Where to?" (v2, ARR-D-11)
+| Step | Screen (route path) | User action | System response | REQ |
+|---|---|---|---|---|
+| 1 | Where to (overlay on `/`) | Taps "Where to?" and types | Matching destination stops with their line; "From: stop near me" | ARR-REQ-18/AC-1, AC-5 |
+| 2 | Where to result (overlay on `/`) | Picks a destination | Walk → board (line + bus sign + next bus) → get off; total; map highlights the ride | ARR-REQ-18/AC-2, AC-3 |
+| 3 | Where to result | Destination not on a direct line | "No single BRT line goes to …" + "View all lines" | ARR-REQ-18/AC-4 |
+
 ## Alternative & error flows
 | Trigger | Behaviour | REQ |
 |---|---|---|
@@ -80,3 +98,4 @@ Detailed request sequence: `docs/diagrams/02-check-arrivals.sequence.html`.
 ## Changelog
 - 2026-12-11 — Draft created
 - 2026-12-11 — In Review
+- 2026-12-11 — Map-first (v2) and "Where to?" flows added
