@@ -223,10 +223,11 @@ Still used from v1:
 - **"Where to?" result:** the panel shows From, the next bus, the total, and the three steps as cards. The
   map highlights the ride.
 
-### Data the v2 design needs (not in api-spec.md yet)
-- **Map labels and bus taps (ARR-Q-14):** the soonest arrival at every stop of a pattern, and ETAs from a bus
-  to its next stops.
-- **"Where to?" (ARR-Q-15, ARR-Q-16):** ride minutes between two stops (segment times) and walking minutes.
+### Data the v2 design uses (added to api-spec.md, ARR-Q-14/15 answered)
+- **Map labels and bus taps (ARR-Q-14):** `GET /patterns/:id/arrivals` and its `pattern_arrivals`
+  message give the stop labels. `vehicles[].next_stops[]` gives the bus sheet.
+- **"Where to?" (ARR-Q-15, ARR-Q-16):** ride minutes come from `stops[].typical_s` in `GET /patterns/:id`.
+  Walking minutes are still open (ARR-Q-16).
   The search itself runs on the device from the cached `GET /patterns/:id` stop lists: a destination is
   reachable when one pattern has the start stop before it.
 

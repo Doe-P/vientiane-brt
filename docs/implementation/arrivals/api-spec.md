@@ -8,7 +8,7 @@ owner: Claude Code
 approver: Doe-P
 approved_in:             # PR link
 updated: 2026-12-11
-related: [requirements.md, user-flow.md, docs/diagrams/02-check-arrivals.sequence.html, docs/diagrams/06-database.erd.html]
+related: [requirements.md, user-flow.md, ui-ux-spec.md, docs/diagrams/02-check-arrivals.sequence.html, docs/diagrams/06-database.erd.html]
 ---
 
 # API Specification — Arrivals at a stop
@@ -30,8 +30,13 @@ every passenger route here is **public** (no auth) · error body (proposed, ARR-
 `message` is English for logs only; the web shows its own translated text per `code`.
 Bilingual names come as `name_lo` / `name_en`; the web picks by language (ARR-REQ-10).
 
-Differences from the technical spec's API table: `GET /stops` and `GET /stops/:id` are added (stop list
-and stop page header, ARR-REQ-07/AC-4, ARR-REQ-11/AC-2); everything else matches it.
+Differences from the technical spec's API table:
+- `GET /stops` and `GET /stops/:id` are added, for the stop list and the stop page header
+  (ARR-REQ-07/AC-4, ARR-REQ-11/AC-2).
+- For the map-first design (ARR-D-09): `GET /patterns/:id/arrivals` and its `pattern_arrivals` WebSocket
+  message are added (ARR-Q-14), `vehicles[].next_stops[]` is added (ARR-Q-14), and
+  `stops[].typical_s` is added to `GET /patterns/:id` (ARR-Q-15).
+- Everything else matches the technical spec.
 
 Shared object — **Arrival**
 
@@ -76,7 +81,7 @@ No parameters.
 | 500 | INTERNAL | Unexpected failure | Use cached copy; if none, "could not load" + Try again | ARR-REQ-11/AC-1 |
 
 ## GET /patterns/:id
-- **Purpose:** shape and ordered stops of one direction, for the route diagram and map · **REQ:** ARR-REQ-08/AC-1, ARR-REQ-08/AC-3
+- **Purpose:** shape and ordered stops of one direction, for the route diagram, the map and "Where to?" · **REQ:** ARR-REQ-08/AC-1, ARR-REQ-08/AC-3, ARR-REQ-15/AC-6, ARR-REQ-18/AC-2
 - **Access:** public
 - **Rate limit:** none (cacheable, max-age 3600; kept offline)
 - **Idempotent:** yes
@@ -96,13 +101,16 @@ No parameters.
 | stops[].seq | integer | no | 1-based order |
 | stops[].dist_m | integer | no | Distance along route |
 | stops[].lat / lon | number | no | |
+| stops[].typical_s | integer ≥ 0 | no | Typical driving time in seconds from the first stop to this stop: the sum of the median segment times for the hour band and day type in `typical_at`. Ride time between two stops = the difference. Used by "Where to?" (ARR-REQ-18/AC-2, ARR-Q-15). The first stop is 0 |
+| typical_at | `{ hour_band: 0–23, day_type: "weekday" \| "weekend" }` | no | Which segment times `typical_s` uses. The web uses the cached values offline and when the hour has changed since the fetch |
 | service.first / last | string `HH:MM` | no | Service window of this pattern (ARR-Q-04), e.g. "06:00" / "22:00" |
 | headways[] | `{ start_time: "HH:MM", end_time: "HH:MM", headway_s }` | no | From GTFS frequencies. Lets the web build schedule slots offline (ARR-REQ-09/AC-2, ARR-D-05) |
 
 ```json
 { "id": "L1-0", "route_id": "L1", "direction": 0, "headsign_lo": "…", "headsign_en": "Talat Sao", "length_m": 12850,
   "shape": { "type": "LineString", "coordinates": [[102.65, 18.03], [102.61, 17.97]] },
-  "stops": [ { "id": "S01", "seq": 1, "dist_m": 0, "name_lo": "…", "name_en": "Dongdok", "lat": 18.03, "lon": 102.65 } ],
+  "stops": [ { "id": "S01", "seq": 1, "dist_m": 0, "name_lo": "…", "name_en": "Dongdok", "lat": 18.03, "lon": 102.65, "typical_s": 0 } ],
+  "typical_at": { "hour_band": 10, "day_type": "weekday" },
   "service": { "first": "06:00", "last": "22:00" },
   "headways": [ { "start_time": "06:00", "end_time": "09:00", "headway_s": 360 } ] }
 ```
@@ -233,8 +241,46 @@ Rules the web relies on (technical spec, step 6.2; ARR-REQ-05/AC-3):
 | 404 | NOT_FOUND | Unknown stop id | "Stop not found" + link to stop list | ARR-REQ-11/AC-2 |
 | 500 | INTERNAL | Unexpected failure | Last data + "Updated hh:mm"; if none, "could not load" + Try again | ARR-REQ-11/AC-1 |
 
+## GET /patterns/:id/arrivals
+- **Purpose:** the soonest arrival at every stop of one pattern, for the stop labels on the map
+  (one request per pattern instead of one per stop) · **REQ:** ARR-REQ-15/AC-2, ARR-REQ-15/AC-5, ARR-Q-14
+- **Access:** public
+- **Rate limit:** none in MVP (built from the same in-memory arrivals as `GET /stops/:id/arrivals`).
+  `Cache-Control: no-store`.
+- **Idempotent:** yes
+
+### Request
+| In | Field | Type | Required | Validation | Notes |
+|---|---|---|---|---|---|
+| path | id | string | yes | 1–64 chars | pattern id |
+
+### Response — 200
+| Field | Type | Nullable | Notes |
+|---|---|---|---|
+| pattern_id | string | no | |
+| updated_at | string (ISO 8601) | no | |
+| in_service | boolean | no | false outside service hours; then every `next` is null |
+| stops[].stop_id | string | no | Every stop of the pattern, in `seq` order |
+| stops[].seq | integer | no | |
+| stops[].next | Arrival | yes | The first item of that stop's arrivals for this pattern (same rules as `GET /stops/:id/arrivals`). UI label: "3–5 min" for `live` / `report`, "every ~X min" for `schedule` (ARR-D-10). null after the last departure |
+
+```json
+{ "pattern_id": "L1-0", "updated_at": "2026-12-11T10:42:05+07:00", "in_service": true,
+  "stops": [
+    { "stop_id": "S01", "seq": 1, "next": { "source": "schedule", "eta_s": 240, "eta_min_s": 0, "eta_max_s": 480, "headway_s": 480, "vehicle_id": null, "data_age_s": null } },
+    { "stop_id": "S03", "seq": 3, "next": { "source": "live", "eta_s": 240, "eta_min_s": 180, "eta_max_s": 300, "headway_s": null, "vehicle_id": "v-81f2", "data_age_s": 12 } } ] }
+```
+
+Offline the web builds the same labels itself from the cached `headways` (ARR-D-05).
+
+### Errors
+| HTTP status | Error code | When | Web behaviour | REQ |
+|---|---|---|---|---|
+| 404 | NOT_FOUND | Unknown pattern id | Drop that pattern's labels; map still shows the line | ARR-REQ-11 |
+| 500 | INTERNAL | Unexpected failure | Keep the last labels with "Updated hh:mm"; schedule labels from cached headways if none | ARR-REQ-11/AC-1 |
+
 ## GET /patterns/:id/vehicles
-- **Purpose:** positions of live and report vehicles on one pattern, for the route diagram and map · **REQ:** ARR-REQ-08/AC-2, ARR-REQ-08/AC-3
+- **Purpose:** positions of live and report vehicles on one pattern, for the route diagram and maps · **REQ:** ARR-REQ-08/AC-2, ARR-REQ-08/AC-3, ARR-REQ-15/AC-1, ARR-REQ-17/AC-1
 - **Access:** public
 - **Rate limit:** none in MVP (from memory, `vehicles[pattern_id]`). `Cache-Control: no-store`.
 - **Idempotent:** yes
@@ -254,11 +300,13 @@ Rules the web relies on (technical spec, step 6.2; ARR-REQ-05/AC-3):
 | vehicles[].dist_m | integer | no | Distance along route; the web places it between stops |
 | vehicles[].lat / lon | number | no | Point on the shape at `dist_m`, for the map |
 | vehicles[].next_stop_seq | integer | yes | null after the last stop |
-| vehicles[].data_age_s | integer | no | |
+| vehicles[].data_age_s | integer | no | UI: "From riders N s ago" (ARR-REQ-17/AC-1) |
+| vehicles[].next_stops[] | `{ stop_id, seq, eta_min_s, eta_max_s }` | no | The vehicle's next stops in order, at most 6, with the same ETA range the arrivals use. Empty after the last stop (ARR-REQ-17/AC-1, ARR-Q-14) |
 
 ```json
 { "pattern_id": "L1-0", "updated_at": "2026-12-11T10:42:05+07:00",
-  "vehicles": [ { "id": "v-81f2", "source": "live", "dist_m": 4310, "lat": 17.99, "lon": 102.62, "next_stop_seq": 5, "data_age_s": 12 } ] }
+  "vehicles": [ { "id": "v-81f2", "source": "live", "dist_m": 4310, "lat": 17.99, "lon": 102.62, "next_stop_seq": 5, "data_age_s": 12,
+      "next_stops": [ { "stop_id": "S05", "seq": 5, "eta_min_s": 180, "eta_max_s": 300 } ] } ] }
 ```
 
 ### Errors
@@ -296,7 +344,7 @@ Rules the web relies on (technical spec, step 6.2; ARR-REQ-05/AC-3):
 | 500 | INTERNAL | Unexpected failure | Hide the banner; no error shown | ARR-REQ-14 |
 
 ## WebSocket /ws
-- **Purpose:** push arrivals and vehicle positions without reloading · **REQ:** ARR-REQ-06/AC-1, ARR-REQ-08/AC-2
+- **Purpose:** push arrivals and vehicle positions without reloading · **REQ:** ARR-REQ-06/AC-1, ARR-REQ-08/AC-2, ARR-REQ-15/AC-5
 - **Access:** public · **Rate limit:** at most 10 subscriptions per connection; extra `sub` messages get an `error`
 - **URL:** `VITE_WS_URL` (e.g. `wss://api.<domain>/ws`), not under `/api/v1`
 
@@ -304,7 +352,7 @@ Rules the web relies on (technical spec, step 6.2; ARR-REQ-05/AC-3):
 | Message | Meaning |
 |---|---|
 | `{ "sub": "stop:<id>" }` | Receive `arrivals` for that stop |
-| `{ "sub": "pattern:<id>" }` | Receive `vehicles` for that pattern |
+| `{ "sub": "pattern:<id>" }` | Receive `vehicles` and `pattern_arrivals` for that pattern. The map home subscribes to every pattern (2 per route), the selected stop adds one `stop:` topic |
 | `{ "unsub": "stop:<id>" }` / `{ "unsub": "pattern:<id>" }` | Stop receiving |
 
 ### Server → client
@@ -312,6 +360,7 @@ Rules the web relies on (technical spec, step 6.2; ARR-REQ-05/AC-3):
 |---|---|---|
 | `{ "type": "arrivals", "data": <GET /stops/:id/arrivals body> }` | Right after `sub`, then whenever that stop's arrivals change | as REST |
 | `{ "type": "vehicles", "data": <GET /patterns/:id/vehicles body> }` | Right after `sub`, then whenever a vehicle on the pattern moves | as REST |
+| `{ "type": "pattern_arrivals", "data": <GET /patterns/:id/arrivals body> }` | Right after `sub`, then whenever any stop label of the pattern changes (at most once every 5 s) | as REST |
 | `{ "type": "error", "code": "NOT_FOUND" \| "VALIDATION_FAILED" \| "TOO_MANY_SUBSCRIPTIONS", "topic": "…" }` | Bad or unknown topic, or over the limit | |
 
 The server pings every 30 s; the web treats 2 missed pings or a close as a drop and switches to
@@ -320,3 +369,4 @@ The server pings every 30 s; the web treats 2 missed pings or a close as a drop 
 ## Changelog
 - 2026-12-11 — Draft created
 - 2026-12-11 — Offline headways confirmed (ARR-D-05); In Review
+- 2026-12-11 — Map-first additions: `GET /patterns/:id/arrivals` + `pattern_arrivals` message, `vehicles[].next_stops[]`, `stops[].typical_s` (ARR-Q-14, ARR-Q-15)
