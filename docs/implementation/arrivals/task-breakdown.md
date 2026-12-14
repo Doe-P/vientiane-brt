@@ -3,11 +3,11 @@ title: Task Breakdown — Arrivals at a stop
 feature: arrivals
 key: ARR
 doc_type: task-breakdown
-status: Approved            # Draft | In Review | Approved | Superseded
+status: In Review           # Draft | In Review | Approved | Superseded
 owner: Claude Code
 approver: Doe-P
 approved_in: https://github.com/Doe-P/vientiane-brt/pull/3             # PR link
-updated: 2026-12-11
+updated: 2026-12-14
 related: [implementation-plan.md, testing-strategy.md, architecture.md, api-mapping.md, ui-ux-spec.md, ADR-0001, ADR-0002, ADR-0003, ADR-0004, ADR-0005, ADR-0006]
 ---
 
@@ -119,7 +119,8 @@ desktop ≥ 1024 px as the v2 left panel + map (ARR-D-15). The task's frames inc
 - **Allowed by this issue:** add drizzle-orm and drizzle-kit; create the migrations; edit the ERD source.
 - **Patterns to copy:** ADR-0001.
 - **Acceptance criteria:**
-  - `bunx drizzle-kit migrate` on an empty local DB creates the PostGIS extension and the 7 tables with the
+  - `bun run --filter '@vientiane-brt/api' db:migrate` (the Bun.sql migrator; `drizzle-kit migrate` needs a
+    driver ADR-0001 rules out) on an empty local DB creates the PostGIS extension and the 7 tables with the
     PKs, FKs, CHECKs and indexes in architecture.md §4.
   - Running it a second time does nothing.
 - **Tests required:** the LineString custom type round-trips GeoJSON ↔ WKT; migration smoke test against
@@ -393,3 +394,4 @@ desktop ≥ 1024 px as the v2 left panel + map (ARR-D-15). The task's frames inc
 - **Manual check:** airplane-mode reload on Android and iOS; install on both (production URL, HTTPS).
 - **Out of scope:** push notifications.
 - 2026-12-11 — Approved at G3 (PR #3)
+- 2026-12-14 — ARR-T-03 acceptance criterion: migrations are applied with `db:migrate` (Bun.sql migrator), not `drizzle-kit migrate` (review of #6, R1-04); In Review

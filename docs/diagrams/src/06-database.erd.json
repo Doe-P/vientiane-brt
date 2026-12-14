@@ -157,7 +157,7 @@
         },
         {
           "name": "shape",
-          "type": "geometry(LineString,4326)"
+          "type": "geometry(LineString,4326)  -- GIST index"
         },
         {
           "name": "length_m",
@@ -243,7 +243,7 @@
         },
         {
           "name": "stop_id",
-          "type": "text",
+          "type": "text  -- INDEX (stop_id)",
           "key": "fk",
           "references": "stops.id"
         },

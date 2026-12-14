@@ -48,3 +48,8 @@
   - The scaffold PR fills `TODO(doe-init)` for the schema file and the migrations folder in AGENTS.md and
     `docs/project/`.
   - Drizzle's `geometry` support for LineString is partial, so the custom type needs a unit test.
+  - *Note (2026-12-14, #6):* `drizzle-kit migrate` refuses to run without a `pg`/`postgres` driver. Migrations are
+    therefore applied with the `drizzle-orm/bun-sql` migrator (`bun run --filter '@vientiane-brt/api' db:migrate`,
+    `apps/api/src/db/migrate.ts`), and drizzle-kit only generates them. `drizzle-kit generate` also drops the type and
+    SRID of `geometry()` point columns, so `0001_network.sql` carries `geometry(Point,4326)` as a reviewed hand edit.
+    The decision itself is unchanged.
