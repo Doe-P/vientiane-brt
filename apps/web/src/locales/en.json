@@ -1,0 +1,159 @@
+{
+  "arrivals": {
+    "app": {
+      "name": "Vientiane BRT"
+    },
+    "lang": {
+      "lo": "ລາວ",
+      "en": "EN"
+    },
+    "home": {
+      "firstVisit": {
+        "title": "When does the next BRT bus come?",
+        "subtitle": "Choose your stop"
+      },
+      "findNearMe": "Find stops near me",
+      "changeStop": "Change stop",
+      "myStops": "My stops",
+      "nearby": {
+        "title": "Stops near you",
+        "nearest": "Nearest"
+      },
+      "nextBus": "Next bus"
+    },
+    "distance": {
+      "m": "{m} m"
+    },
+    "location": {
+      "reason": {
+        "title": "Use your location?",
+        "body": "To show the stops closest to you",
+        "continue": "Continue"
+      },
+      "off": "Location is off — pick your stop from the list below"
+    },
+    "common": {
+      "notNow": "Not now",
+      "retry": "Try again",
+      "close": "Close",
+      "loading": "Loading…",
+      "back": "Back"
+    },
+    "stops": {
+      "title": "Choose a stop",
+      "search": {
+        "placeholder": "Search stops (Lao or English)"
+      },
+      "noResults": "No stop matches “{q}”",
+      "noResults.hint": "Try another name or browse the full list"
+    },
+    "route": {
+      "name": "Line {n}",
+      "notFound": {
+        "title": "Route not found",
+        "body": "This link may be wrong. Pick a stop from the list"
+      },
+      "tab": {
+        "diagram": "Diagram",
+        "map": "Map"
+      },
+      "switchDirection": "Switch direction",
+      "view": "View diagram and map"
+    },
+    "headsign": "To {name}",
+    "eta": {
+      "range": "{min}–{max} min",
+      "within": "Within {max} min",
+      "arriving": "Arriving",
+      "unit": "min"
+    },
+    "source": {
+      "live": "Live",
+      "report": "Recent report",
+      "schedule": "Schedule"
+    },
+    "schedule": {
+      "every": "Schedule — every ~{n} min"
+    },
+    "updated": "Updated {time}",
+    "updated.stale": "Updated {time} · may be delayed",
+    "offline": {
+      "banner": "No signal — showing schedule times"
+    },
+    "error": {
+      "load": {
+        "title": "Arrivals could not load",
+        "body": "Check your connection and try again"
+      }
+    },
+    "service": {
+      "closed": {
+        "title": "No buses running now",
+        "body": "Service starts at {time}"
+      }
+    },
+    "stop": {
+      "noRoute": "No BRT route serves this stop at the moment",
+      "notFound": {
+        "title": "Stop not found",
+        "body": "This link may be wrong, or the stop has moved"
+      },
+      "seeAll": "See all stops",
+      "save": "Save stop",
+      "saved": "Saved"
+    },
+    "alert": {
+      "label": "Notice"
+    },
+    "install": {
+      "title": "Add to home screen",
+      "body": "Opens faster and works without internet",
+      "action": "Install"
+    },
+    "desktop": {
+      "empty": {
+        "body": "Pick a stop from the list or find stops near you"
+      }
+    },
+    "whereTo": {
+      "placeholder": "Where to? Search a destination stop"
+    },
+    "map": {
+      "hint": {
+        "title": "Tap a stop on the map to see bus times",
+        "body": "Or let us find the stop closest to you"
+      },
+      "legend": "Colours show where times come from",
+      "myLocation": "My location",
+      "allLines": "View all lines"
+    },
+    "chip": {
+      "every": "every ~{n} min"
+    },
+    "walk": "~{min} min walk · {m} m",
+    "sheet": {
+      "more": "See all times"
+    },
+    "vehicle": {
+      "age": "From riders {s} s ago",
+      "nextStops": "Next stops of this bus"
+    },
+    "trip": {
+      "from": "From",
+      "fromNearest": "Stop near me · {stop}",
+      "change": "Change",
+      "total": "About {min} min in total",
+      "step": {
+        "walk": "Walk to {stop}",
+        "board": "Board {route} showing “{headsign}”",
+        "alight": "Get off at {stop}"
+      },
+      "ride": "{n} stops · ~{min} min",
+      "destinations": "Destination stops",
+      "noDirect": {
+        "title": "No single BRT line goes to {stop}",
+        "body": "The app does not plan transfers yet. Check the line map to plan your trip."
+      }
+    }
+  }
+}

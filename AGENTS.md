@@ -2,51 +2,52 @@
 
 ## Project
 TypeScript monorepo `vientiane-brt` (PWA that shows Vientiane BRT passengers where buses are and when they arrive, from the timetable plus locations shared by riders (no on-bus GPS), Web (mobile and desktop browsers), installable PWA (planned, from docs)). Bun 1.4.5 workspaces (pinned in `.bun-version` and `packageManager`).
-- `apps/web` — React TODO(doe-init): React version + Vite TODO(doe-init): Vite version single-page web app (`TODO(doe-init): web package name`).
+- `apps/web` — React 19.3.1 + Vite 8.4.2 single-page web app (`@vientiane-brt/web`).
 - `apps/api` — Elysia 1.4.32 API on Bun: REST + WebSocket (`@vientiane-brt/api`).
 - Other workspaces: `packages/shared` (`@vientiane-brt/shared`) — types, constants, distance-along-route helpers (planned, from docs).
 Languages: lo,en. Environments: local, production (env vars `DATABASE_URL`, `CORS_ORIGIN`, `ADMIN_PASSWORD_HASH`, `JWT_SECRET`, `R2_*` (API) and `VITE_API_URL`, `VITE_WS_URL` (web) (planned, from docs); no `.env*` files yet). Deploy: web on Cloudflare Pages; API + PostgreSQL/PostGIS on a VPS in Singapore (provider not chosen) with Docker Compose + Caddy; nightly backups to Cloudflare R2 (planned, from docs).
-Status: scaffolded — Bun workspaces, the Elysia API skeleton (`GET /api/v1/health`) and the four gates exist; the web app is next (#5). Values still marked "(planned, from docs)" come from `docs/` and must be confirmed when the code exists.
+Status: scaffolded — Bun workspaces, the Elysia API skeleton (`GET /api/v1/health`), the web skeleton (router, theme, i18n, query client, Eden client; #5) and the four gates exist; feature tasks #6–#22 follow. Values still marked "(planned, from docs)" come from `docs/` and must be confirmed when the code exists.
 Follow the existing code. Never invent new architecture, packages, or folder conventions.
 Domain terms: `CONTEXT.md`. Details: `docs/project/` (start at `docs/README.md`).
 
 ## Architecture (as-is)
-- Web: SPA, React Router (planned, from docs). TODO(doe-init): folders under apps/web/src after scaffold. Pages in `TODO(doe-init): pages folder`, shared UI in `TODO(doe-init): shared components folder`.
+- Web: SPA, React Router. Folders under `apps/web/src` (ADR-0004): `main.tsx`, `App.tsx`, `config.ts`, `pages/`, `components/`, `features/<feature>/`, `lib/`, `locales/`, `styles/`. Pages in `apps/web/src/pages/`, shared UI in `apps/web/src/components/` (created in ARR-T-10).
 - API: one Elysia plugin per feature in `apps/api/src/modules/<feature>/` (`index.ts` routes, `service.ts` logic, `schemas.ts`, `*.test.ts`; ADR-0004), mounted in
   `apps/api/src/index.ts`. Prefix `/api/v1`. WebSocket: WebSocket `/ws` pushes `arrivals` and `vehicles` (planned, from docs). Jobs: 03:00 refresh `segment_times` and delete data older than 30 days; 02:00 `pg_dump` to R2 (planned, from docs).
 - The web talks to the API over HTTP/WebSocket only. It may import the API's exported `App` **type** for
   Eden Treaty, never API runtime code; the API never imports from `apps/web`. Shared types: Eden Treaty (`typeof app`) plus `packages/shared` (planned, from docs).
 
 ## Required patterns
-- Web data: TanStack Query (planned, from docs) through Eden Treaty client (planned, from docs). Live updates: WebSocket `/ws` (`stop:<id>`, `pattern:<id>`), falling back to GET every 20 s (planned, from docs).
+- Web data: TanStack Query through the Eden Treaty client. Live updates: WebSocket `/ws` (`stop:<id>`, `pattern:<id>`), falling back to GET every 20 s (planned, from docs).
 - API validation: Elysia `t` (TypeBox) schemas (ADR-0002). Every body, query and param declares a schema on the route.
 - API errors: error classes and the global `onError` handler in `apps/api/src/lib/errors.ts`, body `{ "error": { "code", "message" } }` (ADR-0003). Never return stack traces or internal messages.
 - Auth: passenger routes are public; `/admin` routes need a JWT from a single admin password (planned, from docs). A new route states whether it is public. Rate limits: in memory: pings 1 request / 10 s per ride session, reports 10 / hour per daily device hash (planned, from docs).
 - Config: `apps/api/src/config.ts` (API) and `apps/web/src/config.ts` (web, #5) are the config modules (ADR-0005). Never read `Bun.env` / `process.env` / `import.meta.env` outside the config layer;
   never hard-code secrets or URLs.
 - Database: PostgreSQL 16 + PostGIS (planned, from docs); database access library not chosen (G2 decision). Schema in the ERD `docs/diagrams/06-database.erd.html`; schema changes only with a migration and only when the issue says so (TODO(doe-init): migrations folder).
-- Styling: Tailwind CSS (planned, from docs); tokens from `TODO(doe-init): theme tokens file`. No hard-coded colours or font sizes outside it.
-- i18n: every user-facing string in TODO(doe-init): translation files path for ALL of lo,en. No hard-coded UI strings.
+- Styling: Tailwind CSS; tokens from `apps/web/src/styles/theme.css`. No hard-coded colours or font sizes outside it.
+- i18n: every user-facing string in `apps/web/src/locales/{lo,en}.json` for ALL of lo,en. No hard-coded UI strings.
 - Never edit generated output by hand: `dist/`, `dev-dist/` (vite-plugin-pwa), `docs/diagrams/*.html` (rendered by Archify from `docs/diagrams/src/`), the lockfile `bun.lock` (edited only by Bun).
-- Reuse before writing: check `TODO(doe-init): shared components folder`, shared workspaces and existing API modules.
+- Reuse before writing: check `apps/web/src/components/` (created in ARR-T-10), shared workspaces and existing API modules.
 
 ## Tests
-- Web: Vitest + Testing Library (set up in #5). API: `bun test`; tests next to the file (`*.test.ts`).
+- Web: Vitest + Testing Library. API: `bun test`; tests next to the file (`*.test.ts`).
 - New or changed service logic, guards, schemas, calculations and mappers need unit tests.
   A new endpoint needs a route test (`app.handle(new Request(...))`) for success and each documented error.
 - A bug fix ships with a test that fails before the fix.
 
 ## Quality gates (must pass before a task is "done")
-Baseline at `4bc1de8` (scaffold, #4).
+Baseline at `e919eda` (lint 0 errors / 0 warnings, typecheck 0, api 20 pass / 0 fail). Web test and build counts below are from #5.
 1. `bun run lint` — 0 errors and no NEW warnings vs baseline (baseline: 0 errors, 0 warnings).
 2. `bun run typecheck` — 0 errors (baseline: 0).
-3. `bun run test` — 0 failures (baseline: api 19 pass / 0 fail). Judge from the runner's summary per workspace (`N pass` / `N fail`), not the last log line.
-4. `bun run build` — every workspace builds (baseline: api builds; shared has no build script).
+3. `bun run test` — 0 failures (baseline: api 20 pass / 0 fail, web 19 pass / 0 fail). Judge from the runner's summary per workspace (`N pass` / `N fail`), not the last log line.
+4. `bun run build` — every workspace builds (baseline: api and web build; shared has no build script).
 
 ## Commands
 - `bun install --frozen-lockfile` (root only; never inside a workspace; never a plain install that rewrites the lockfile)
 - Run: `docker compose up -d db` for the local database, then e.g.
   `DATABASE_URL=postgres://brt:brt@localhost:5432/brt CORS_ORIGIN=http://localhost:5173 bun run dev` (API, watch mode).
+  Web: `VITE_API_URL=http://localhost:3000 VITE_WS_URL=ws://localhost:3000/ws bun run dev:web`.
   There are no `.env*` files: pass env vars in the shell.
 
 ## Forbidden

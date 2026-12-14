@@ -8,6 +8,7 @@
   "packageManager": "bun@1.4.5",
   "scripts": {
     "dev": "bun run --filter '@vientiane-brt/api' dev",
+    "dev:web": "bun run --filter '@vientiane-brt/web' dev",
     "lint": "eslint .",
     "format": "prettier --write .",
     "format:check": "prettier --check .",
