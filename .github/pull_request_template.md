@@ -11,7 +11,7 @@
 - [ ] `bun run typecheck` — 0 errors
 - [ ] `bun run test` — 0 failures
 - [ ] `bun run build` — every workspace builds
-- [ ] Translations added for all locales (lo,en) in TODO(doe-init): translation files path
+- [ ] Translations added for all locales (lo,en) in `apps/web/src/locales/{lo,en}.json`
 - [ ] API changes match `api-spec.md` (routes, request/response fields, error codes); migration included if the schema changed
 - [ ] Code review (`/doe-review`) APPROVED — round <N>, summary posted as a PR comment
 - [ ]

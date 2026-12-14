@@ -11,16 +11,23 @@ Describes the code as it is. Change this file only when a PR changes project-wid
 
 ## Web
 
-SPA, React Router (planned, from docs).
+SPA, React Router.
 
 | Folder | Contents |
 |---|---|
-| TODO(doe-init): folders after scaffold | |
+| `main.tsx`, `App.tsx` | Entry, router, providers |
+| `config.ts` | The only place that reads `import.meta.env` (ADR-0005) |
+| `pages/` | One file per route (`apps/web/src/pages/`) |
+| `components/` | Shared UI (created in ARR-T-10) |
+| `features/<feature>/` | Feature-only components and hooks |
+| `lib/` | `api.ts` (Eden Treaty client) and `i18n.ts`. `ws.ts` and `storage.ts` are later tasks |
+| `locales/lo.json`, `locales/en.json` | Translations (`apps/web/src/locales/{lo,en}.json`) |
+| `styles/theme.css` | Tailwind theme tokens (`apps/web/src/styles/theme.css`) |
 
-- Data: TanStack Query (planned, from docs); API client Eden Treaty client (planned, from docs); live updates WebSocket `/ws` (`stop:<id>`, `pattern:<id>`), falling back to GET every 20 s (planned, from docs).
-- Styling: Tailwind CSS (planned, from docs); tokens in `TODO(doe-init): theme tokens file`; font TODO(doe-init): app font.
-- Localization: react-i18next (planned, from docs); messages in TODO(doe-init): translation files path.
-- PWA: vite-plugin-pwa, offline cache of routes and stops (planned, from docs).
+- Data: TanStack Query; API client Eden Treaty; live updates WebSocket `/ws` (`stop:<id>`, `pattern:<id>`), falling back to GET every 20 s (planned, from docs).
+- Styling: Tailwind CSS; tokens in `apps/web/src/styles/theme.css`; font Noto Sans Lao.
+- Localization: react-i18next; messages in `apps/web/src/locales/{lo,en}.json`.
+- PWA: vite-plugin-pwa (manifest only); offline cache of routes and stops (planned, from docs).
 - Maps: MapLibre GL + OpenFreeMap tiles (planned, from docs).
 
 ## API
@@ -43,5 +50,5 @@ Planned request path (from docs): HTTPS → Cloudflare → Caddy → Elysia app 
 - Errors: classes in `apps/api/src/lib/errors.ts` plus one global `onError` handler (ADR-0003). Body: `{ "error": { "code", "message" } }`.
 - Auth: passenger routes are public; `/admin` routes need a JWT from a single admin password (planned, from docs). Rate limits: in memory: pings 1 request / 10 s per ride session, reports 10 / hour per daily device hash (planned, from docs).
 - WebSocket: WebSocket `/ws` pushes `arrivals` and `vehicles` (planned, from docs). Jobs: 03:00 refresh `segment_times` and delete data older than 30 days; 02:00 `pg_dump` to R2 (planned, from docs).
-- Config: `apps/api/src/config.ts` is the only API module that reads `Bun.env`; it validates the environment at start and exposes `env` plus `tuning` (ADR-0005). The web gets its own `apps/web/src/config.ts` in #5.
+- Config: `apps/api/src/config.ts` is the only API module that reads `Bun.env`; it validates the environment at start and exposes `env` plus `tuning` (ADR-0005). The web config module is `apps/web/src/config.ts`; it is the only web file that reads `import.meta.env`.
 - Data: PostgreSQL 16 + PostGIS; Drizzle ORM on Bun.sql (ADR-0001); schema `apps/api/src/db/schema.ts`, migrations `apps/api/drizzle/`.

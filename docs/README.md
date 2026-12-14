@@ -207,6 +207,17 @@ QA has no GitHub access. `qa-test-cases.md` in the repo is the only source; any 
 | ADR (technical decision that departs from `project/`, or a new dependency or pattern) | `ADR-NNNN` | `ADR-0001` |
 
 - **Issue:** title `[BILL-T-02] <title>`; body links requirement IDs, the task section and the handoff path; labels `type:task`, `agent:cursor` or `agent:opencode` (the implementer of that Issue), `status:*`.
+- **Issue status:** each Issue carries exactly one `status:*` label while it is open; Claude moves it at each step.
+
+  | Label | Set when |
+  |---|---|
+  | `status:needs-approval` | A feature or bug request waits for the developer (before G1) |
+  | `status:ready` | The Issue is created from an approved task breakdown (G3) |
+  | `status:in-progress` | Claude has written the handoff and started the implementer; it stays through review and fix rounds |
+  | `status:in-review` | The issue PR into the feature branch is open (after an APPROVED review round) |
+  | `status:merged` | The issue PR is merged into the feature branch; the Issue stays open |
+
+  The feature PR into `main` closes the Issues (`Closes #<issue>`, see below); remove the status label then.
 - **Branch:** `<feature|bugfix|refactor|chore>/<issue#>-<slug>` from the feature branch `feature/impl-<feature-slug>` (see Branches)
 - **Handoff:** `handoffs/<issue#>-<KEY>-T-NN.md`; fix handoff after review round N: `handoffs/<issue#>-<KEY>-T-NN-fix<N>.md`
 - **Code review:** `reviews/<issue#>-<KEY>-T-NN-r<N>.md` (local); full text in the PR comments. The feature README

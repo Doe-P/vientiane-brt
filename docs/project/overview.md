@@ -21,7 +21,7 @@ PWA that shows Vientiane BRT passengers where buses are and when they arrive, fr
 
 | Workspace | Package | Purpose |
 |---|---|---|
-| `apps/web` | `TODO(doe-init): web package name` | Web app |
+| `apps/web` | `@vientiane-brt/web` | Web app |
 | `apps/api` | `@vientiane-brt/api` | REST + WebSocket API |
 | `packages/shared` | `@vientiane-brt/shared` | Shared types, constants, route-distance helpers |
 

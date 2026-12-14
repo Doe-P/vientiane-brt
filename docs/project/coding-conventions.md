@@ -11,12 +11,12 @@ Follow the code around you. When modules differ, match the module you are changi
 - API: new endpoints go in the feature's plugin (route → service); schemas validate every input (Elysia `t`, ADR-0002);
   errors use the classes and the global `onError` handler in `apps/api/src/lib/errors.ts` (ADR-0003).
 - Shared request/response types: Eden Treaty (`typeof app`) plus `packages/shared` (planned, from docs).
-- Styling tokens from `TODO(doe-init): theme tokens file`. Text: every key in TODO(doe-init): translation files path for lo,en.
+- Styling tokens from `apps/web/src/styles/theme.css`. Text: every key in `apps/web/src/locales/{lo,en}.json` for lo,en.
 - Never hand-edit `dist/`, `dev-dist/` (vite-plugin-pwa), `docs/diagrams/*.html` (rendered by Archify from `docs/diagrams/src/`), the lockfile `bun.lock` (edited only by Bun).
 
 ## Tests
 
-- Web: Vitest + Testing Library (set up in #5). API: `bun test`.
+- Web: Vitest + Testing Library. API: `bun test`.
 - New logic (services, guards, schemas, calculations, mappers, web helpers) gets unit tests.
 
 ## Git

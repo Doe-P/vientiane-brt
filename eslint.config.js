@@ -1,7 +1,7 @@
 const js = require('@eslint/js')
 const tseslint = require('typescript-eslint')
 const reactHooks = require('eslint-plugin-react-hooks')
-const reactRefresh = require('eslint-plugin-react-refresh')
+const reactRefresh = require('eslint-plugin-react-refresh').default
 const prettier = require('eslint-config-prettier')
 const globals = require('globals')
 
