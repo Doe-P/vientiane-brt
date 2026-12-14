@@ -6,7 +6,7 @@ Describes the code as it is. Change this file only when a PR changes project-wid
 
 - `apps/web` (React + Vite SPA) calls `apps/api` (Elysia on Bun) over HTTP and WebSocket. The web may
   import only the API's exported `App` type (Eden Treaty); neither imports the other's runtime code.
-- Shared code: `packages/shared` (`@vientiane-brt/shared`) — types, constants, distance-along-route helpers (planned, from docs). Shared types: Eden Treaty (`typeof app`) plus `packages/shared`.
+- Shared code: `packages/shared` (`@vientiane-brt/shared`) — types, constants, time, schedule slots, arrival merge and route helpers. Shared types: Eden Treaty (`typeof app`) plus `packages/shared`.
 - Deploy: web on Cloudflare Pages; API + PostgreSQL/PostGIS on a VPS in Singapore (provider not chosen) with Docker Compose + Caddy; nightly backups to Cloudflare R2 (planned, from docs).
 
 ## Web

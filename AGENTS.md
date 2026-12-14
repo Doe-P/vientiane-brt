@@ -4,7 +4,7 @@
 TypeScript monorepo `vientiane-brt` (PWA that shows Vientiane BRT passengers where buses are and when they arrive, from the timetable plus locations shared by riders (no on-bus GPS), Web (mobile and desktop browsers), installable PWA (planned, from docs)). Bun 1.4.5 workspaces (pinned in `.bun-version` and `packageManager`).
 - `apps/web` — React 19.3.1 + Vite 8.4.2 single-page web app (`@vientiane-brt/web`).
 - `apps/api` — Elysia 1.4.32 API on Bun: REST + WebSocket (`@vientiane-brt/api`).
-- Other workspaces: `packages/shared` (`@vientiane-brt/shared`) — types, constants, distance-along-route helpers (planned, from docs).
+- Other workspaces: `packages/shared` (`@vientiane-brt/shared`) — types, constants, time, schedule slots, arrival merge and route helpers.
 Languages: lo,en. Environments: local, production (env vars `DATABASE_URL`, `CORS_ORIGIN`, `ADMIN_PASSWORD_HASH`, `JWT_SECRET`, `R2_*` (API) and `VITE_API_URL`, `VITE_WS_URL` (web) (planned, from docs); no `.env*` files yet). Deploy: web on Cloudflare Pages; API + PostgreSQL/PostGIS on a VPS in Singapore (provider not chosen) with Docker Compose + Caddy; nightly backups to Cloudflare R2 (planned, from docs).
 Status: scaffolded — Bun workspaces, the Elysia API skeleton (`GET /api/v1/health`), the web skeleton (router, theme, i18n, query client, Eden client; #5), the database schema and first migrations (#6) and the four gates exist; feature tasks #7–#22 follow. Values still marked "(planned, from docs)" come from `docs/` and must be confirmed when the code exists.
 Follow the existing code. Never invent new architecture, packages, or folder conventions.
@@ -15,7 +15,7 @@ Domain terms: `CONTEXT.md`. Details: `docs/project/` (start at `docs/README.md`)
 - API: one Elysia plugin per feature in `apps/api/src/modules/<feature>/` (`index.ts` routes, `service.ts` logic, `schemas.ts`, `*.test.ts`; ADR-0004), mounted in
   `apps/api/src/index.ts`. Prefix `/api/v1`. WebSocket: WebSocket `/ws` pushes `arrivals` and `vehicles` (planned, from docs). Jobs: 03:00 refresh `segment_times` and delete data older than 30 days; 02:00 `pg_dump` to R2 (planned, from docs).
 - The web talks to the API over HTTP/WebSocket only. It may import the API's exported `App` **type** for
-  Eden Treaty, never API runtime code; the API never imports from `apps/web`. Shared types: Eden Treaty (`typeof app`) plus `packages/shared` (planned, from docs).
+  Eden Treaty, never API runtime code; the API never imports from `apps/web`. Shared types: Eden Treaty (`typeof app`) plus `packages/shared`.
 
 ## Required patterns
 - Web data: TanStack Query through the Eden Treaty client. Live updates: WebSocket `/ws` (`stop:<id>`, `pattern:<id>`), falling back to GET every 20 s (planned, from docs).
@@ -40,7 +40,7 @@ Domain terms: `CONTEXT.md`. Details: `docs/project/` (start at `docs/README.md`)
 Baseline at `e919eda` (lint 0 errors / 0 warnings, typecheck 0, api 20 pass / 0 fail). Web test and build counts below are from #5.
 1. `bun run lint` — 0 errors and no NEW warnings vs baseline (baseline: 0 errors, 0 warnings).
 2. `bun run typecheck` — 0 errors (baseline: 0).
-3. `bun run test` — 0 failures (baseline: api 31 pass / 11 skip / 0 fail without a database, 40 pass / 0 fail with one (#6); web 19 pass / 0 fail). Judge from the runner's summary per workspace (`N pass` / `N fail`), not the last log line.
+3. `bun run test` — 0 failures (baseline: api 31 pass / 11 skip / 0 fail without a database, 40 pass / 0 fail with one (#6); web 19 pass / 0 fail; shared 37 pass / 0 fail). Judge from the runner's summary per workspace (`N pass` / `N fail`), not the last log line.
 4. `bun run build` — every workspace builds (baseline: api and web build; shared has no build script).
 
 ## Commands
