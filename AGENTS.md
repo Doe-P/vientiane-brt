@@ -24,7 +24,7 @@ Domain terms: `CONTEXT.md`. Details: `docs/project/` (start at `docs/README.md`)
 - Auth: passenger routes are public; `/admin` routes need a JWT from a single admin password (planned, from docs). A new route states whether it is public. Rate limits: in memory: pings 1 request / 10 s per ride session, reports 10 / hour per daily device hash (planned, from docs).
 - Config: `apps/api/src/config.ts` (API) and `apps/web/src/config.ts` (web, #5) are the config modules (ADR-0005). Never read `Bun.env` / `process.env` / `import.meta.env` outside the config layer;
   never hard-code secrets or URLs.
-- Database: PostgreSQL 16 + PostGIS (planned, from docs); Drizzle ORM on Bun.sql (ADR-0001). Schema in `apps/api/src/db/schema.ts` (mirrors the ERD `docs/diagrams/06-database.erd.html`), migrations in `apps/api/drizzle/`; schema changes only with a migration and only when the issue says so.
+- Database: PostgreSQL 16 + PostGIS; Drizzle ORM on Bun.sql (ADR-0001). Schema in `apps/api/src/db/schema.ts` (mirrors the ERD `docs/diagrams/06-database.erd.html`), migrations in `apps/api/drizzle/`; schema changes only with a migration and only when the issue says so.
 - Styling: Tailwind CSS (planned, from docs); tokens from `TODO(doe-init): theme tokens file`. No hard-coded colours or font sizes outside it.
 - i18n: every user-facing string in TODO(doe-init): translation files path for ALL of lo,en. No hard-coded UI strings.
 - Never edit generated output by hand: `dist/`, `dev-dist/` (vite-plugin-pwa), `docs/diagrams/*.html` (rendered by Archify from `docs/diagrams/src/`), the lockfile `bun.lock` (edited only by Bun).

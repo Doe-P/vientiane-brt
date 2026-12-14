@@ -44,4 +44,4 @@ Planned request path (from docs): HTTPS → Cloudflare → Caddy → Elysia app 
 - Auth: passenger routes are public; `/admin` routes need a JWT from a single admin password (planned, from docs). Rate limits: in memory: pings 1 request / 10 s per ride session, reports 10 / hour per daily device hash (planned, from docs).
 - WebSocket: WebSocket `/ws` pushes `arrivals` and `vehicles` (planned, from docs). Jobs: 03:00 refresh `segment_times` and delete data older than 30 days; 02:00 `pg_dump` to R2 (planned, from docs).
 - Config: `apps/api/src/config.ts` is the only API module that reads `Bun.env`; it validates the environment at start and exposes `env` plus `tuning` (ADR-0005). The web gets its own `apps/web/src/config.ts` in #5.
-- Data: PostgreSQL 16 + PostGIS (planned, from docs); Drizzle ORM on Bun.sql (ADR-0001); schema `apps/api/src/db/schema.ts`, migrations `apps/api/drizzle/`.
+- Data: PostgreSQL 16 + PostGIS; Drizzle ORM on Bun.sql (ADR-0001); schema `apps/api/src/db/schema.ts`, migrations `apps/api/drizzle/`.
