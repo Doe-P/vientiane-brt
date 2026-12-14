@@ -29,14 +29,15 @@ export function Banner({ kind, children, onClick }: BannerProps) {
 
   if (onClick) {
     return (
-      <button
-        type="button"
-        onClick={onClick}
-        role="status"
-        className={`${className} focus-visible:outline focus-visible:outline-primary`}
-      >
-        {body}
-      </button>
+      <div role="status">
+        <button
+          type="button"
+          onClick={onClick}
+          className={`${className} focus-visible:outline focus-visible:outline-primary`}
+        >
+          {body}
+        </button>
+      </div>
     )
   }
 

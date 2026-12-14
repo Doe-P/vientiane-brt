@@ -40,7 +40,7 @@ Domain terms: `CONTEXT.md`. Details: `docs/project/` (start at `docs/README.md`)
 Baseline at `e919eda` (lint 0 errors / 0 warnings, typecheck 0, api 20 pass / 0 fail). Web test and build counts below are from #5.
 1. `bun run lint` — 0 errors and no NEW warnings vs baseline (baseline: 0 errors, 0 warnings).
 2. `bun run typecheck` — 0 errors (baseline: 0).
-3. `bun run test` — 0 failures (baseline: api 31 pass / 11 skip / 0 fail without a database, 40 pass / 0 fail with one (#6); web 19 pass / 0 fail). Judge from the runner's summary per workspace (`N pass` / `N fail`), not the last log line.
+3. `bun run test` — 0 failures (baseline: api 31 pass / 11 skip / 0 fail without a database, 40 pass / 0 fail with one (#6); web 41 pass / 0 fail). Judge from the runner's summary per workspace (`N pass` / `N fail`), not the last log line.
 4. `bun run build` — every workspace builds (baseline: api and web build; shared has no build script).
 
 ## Commands
