@@ -1,0 +1,23 @@
+# Local development only. The defaults below are not secrets: they exist so that
+# `docker compose up -d db` works on a fresh machine. Set the variables to override.
+services:
+  db:
+    image: postgis/postgis:16-3.4
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER:-brt}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-brt}
+      POSTGRES_DB: ${POSTGRES_DB:-brt}
+    ports:
+      - '5432:5432'
+    volumes:
+      - db-data:/var/lib/postgresql/data
+    mem_limit: 512m
+    healthcheck:
+      test: ['CMD-SHELL', 'pg_isready -U ${POSTGRES_USER:-brt} -d ${POSTGRES_DB:-brt}']
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 10s
+
+volumes:
+  db-data:

@@ -1,0 +1,107 @@
+import { Value } from '@sinclair/typebox/value'
+import { t } from 'elysia'
+
+/**
+ * Configuration for the API (ADR-0005).
+ *
+ * This is the only module that reads `Bun.env`; every other module imports
+ * `getConfig()` or receives a `Config` from a factory.
+ */
+
+const configSchema = t.Object({
+  DATABASE_URL: t.String({ minLength: 1 }),
+  PORT: t.Integer({ minimum: 1, maximum: 65535, default: 3000 }),
+  CORS_ORIGIN: t.String({ minLength: 1 }),
+  NODE_ENV: t.Union([t.Literal('development'), t.Literal('test'), t.Literal('production')], {
+    default: 'development',
+  }),
+})
+
+export type NodeEnv = 'development' | 'test' | 'production'
+
+export interface Config {
+  readonly env: {
+    readonly DATABASE_URL: string
+    readonly PORT: number
+    readonly CORS_ORIGIN: string
+    readonly NODE_ENV: NodeEnv
+  }
+  readonly tuning: {
+    readonly liveMaxAgeS: number
+    readonly staleToScheduleS: number
+    readonly arrivalsPerDirection: number
+    readonly liveTickMs: number
+    readonly patternArrivalsThrottleMs: number
+    readonly wsMaxSubscriptions: number
+  }
+}
+
+/** Thrown when the process environment is missing a required value or has a bad one. */
+export class ConfigError extends Error {
+  constructor(message: string) {
+    super(message)
+    this.name = 'ConfigError'
+  }
+}
+
+const tuning: Config['tuning'] = Object.freeze({
+  liveMaxAgeS: 60,
+  staleToScheduleS: 300,
+  arrivalsPerDirection: 3,
+  liveTickMs: 5000,
+  patternArrivalsThrottleMs: 5000,
+  wsMaxSubscriptions: 10,
+})
+
+const ENV_KEYS = ['DATABASE_URL', 'PORT', 'CORS_ORIGIN', 'NODE_ENV'] as const
+
+function toCandidate(env: Record<string, string | undefined>): Record<string, unknown> {
+  const candidate: Record<string, unknown> = {}
+
+  for (const key of ENV_KEYS) {
+    const raw = env[key]
+    if (raw === undefined || raw === '') continue
+    candidate[key] = key === 'PORT' ? Number(raw) : raw
+  }
+
+  return candidate
+}
+
+/**
+ * Validates an environment object and returns the frozen config.
+ *
+ * The error message lists the offending variable names and never their values.
+ */
+export function loadConfig(env: Record<string, string | undefined>): Config {
+  const candidate = Value.Default(configSchema, toCandidate(env))
+  const errors = [...Value.Errors(configSchema, candidate)]
+
+  if (errors.length > 0) {
+    const names = [
+      ...new Set(
+        errors.map((error) => error.path.split('/').filter(Boolean)[0]).filter((name) => !!name),
+      ),
+    ]
+    throw new ConfigError(`Missing or invalid env: ${names.join(', ')}`)
+  }
+
+  const parsed = Value.Cast(configSchema, candidate)
+
+  return Object.freeze({
+    env: Object.freeze({
+      DATABASE_URL: parsed.DATABASE_URL,
+      PORT: parsed.PORT,
+      CORS_ORIGIN: parsed.CORS_ORIGIN,
+      NODE_ENV: parsed.NODE_ENV,
+    }),
+    tuning,
+  })
+}
+
+let cached: Config | undefined
+
+/** Loads the config from `Bun.env` once and caches it. Nothing reads env at import time. */
+export function getConfig(): Config {
+  cached ??= loadConfig(Bun.env)
+  return cached
+}

@@ -1,0 +1,11 @@
+dist
+dev-dist
+coverage
+bun.lock
+docs/diagrams/*.html
+*.md
+
+# Outside this task's scope; they keep their own compact style, and reformatting
+# them would be a drive-by change.
+.github/ISSUE_TEMPLATE/
+docs/diagrams/src/
