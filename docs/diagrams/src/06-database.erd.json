@@ -175,10 +175,7 @@
         {
           "name": "pattern_id",
           "type": "text",
-          "key": [
-            "pk",
-            "fk"
-          ],
+          "key": ["pk", "fk"],
           "references": "patterns.id"
         },
         {
@@ -236,10 +233,7 @@
         {
           "name": "pattern_id",
           "type": "text",
-          "key": [
-            "pk",
-            "fk"
-          ],
+          "key": ["pk", "fk"],
           "references": "patterns.id"
         },
         {
@@ -269,10 +263,7 @@
         {
           "name": "pattern_id",
           "type": "text",
-          "key": [
-            "pk",
-            "fk"
-          ],
+          "key": ["pk", "fk"],
           "references": "patterns.id"
         },
         {
