@@ -103,3 +103,16 @@ export function getConfig(): Config {
   cached ??= loadConfig(Bun.env)
   return cached
 }
+
+/**
+ * Reads `DATABASE_URL` for tooling that must not require the rest of the config
+ * (`drizzle.config.ts`, the migration smoke test). Returns `undefined` when it is
+ * unset or empty.
+ *
+ * `process.env` is used because drizzle-kit runs the config under Node, where
+ * `Bun.env` does not exist. Bun exposes the same variable through `process.env`.
+ */
+export function databaseUrlFromEnv(): string | undefined {
+  const url = process.env.DATABASE_URL
+  return url === undefined || url === '' ? undefined : url
+}

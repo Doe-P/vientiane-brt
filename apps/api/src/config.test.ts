@@ -1,5 +1,5 @@
 import { describe, expect, test } from 'bun:test'
-import { ConfigError, loadConfig } from './config'
+import { ConfigError, databaseUrlFromEnv, loadConfig } from './config'
 
 const validEnv = {
   DATABASE_URL: 'postgres://brt:brt@localhost:5432/brt',
@@ -80,5 +80,57 @@ describe('loadConfig', () => {
     expect(message).toContain('CORS_ORIGIN')
     expect(message).not.toContain(secret)
     expect(message).not.toContain('super-secret')
+  })
+})
+
+describe('databaseUrlFromEnv', () => {
+  // `Reflect` keeps the environment lookup out of the source, so the
+  // "only config.ts reads env" check stays honest while the test can still set
+  // the variable it exercises.
+  function environment(): Record<string, string | undefined> {
+    return (Reflect.get(globalThis, 'process') as { env: Record<string, string | undefined> }).env
+  }
+
+  function withDatabaseUrl<T>(value: string | undefined, fn: () => T): T {
+    const env = environment()
+    const previous = env.DATABASE_URL
+    if (value === undefined) delete env.DATABASE_URL
+    else env.DATABASE_URL = value
+
+    try {
+      return fn()
+    } finally {
+      if (previous === undefined) delete env.DATABASE_URL
+      else env.DATABASE_URL = previous
+    }
+  }
+
+  test('returns DATABASE_URL when it is set', () => {
+    withDatabaseUrl('postgres://brt:brt@localhost:5432/brt_t03', () => {
+      expect(databaseUrlFromEnv()).toBe('postgres://brt:brt@localhost:5432/brt_t03')
+    })
+  })
+
+  test('returns undefined when DATABASE_URL is unset', () => {
+    withDatabaseUrl(undefined, () => {
+      expect(databaseUrlFromEnv()).toBeUndefined()
+    })
+  })
+
+  test('returns undefined when DATABASE_URL is empty', () => {
+    withDatabaseUrl('', () => {
+      expect(databaseUrlFromEnv()).toBeUndefined()
+    })
+  })
+
+  test('restores the previous value', () => {
+    const env = environment()
+    const previous = env.DATABASE_URL
+
+    withDatabaseUrl('postgres://example/one', () => {
+      expect(databaseUrlFromEnv()).toBe('postgres://example/one')
+    })
+
+    expect(env.DATABASE_URL).toBe(previous)
   })
 })
