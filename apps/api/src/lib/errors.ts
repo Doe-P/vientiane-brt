@@ -49,14 +49,15 @@ export function errorBody(code: string, message: string) {
  */
 export const errorHandler = new Elysia({ name: 'error-handler' }).onError(
   { as: 'global' },
-  ({ code, error, set }) => {
+  ({ code, error, set, request }) => {
     if (error instanceof AppError) {
       set.status = error.status
       return errorBody(error.code, error.message)
     }
 
     if (code === 'VALIDATION') {
-      console.warn(error)
+      const pathname = new URL(request.url).pathname
+      console.warn('validation failed', request.method, pathname)
       set.status = 400
       return errorBody('VALIDATION_FAILED', 'Invalid request')
     }
