@@ -1,27 +1,6 @@
-import { SCHEDULE_SLOTS, SERVICE_TZ_OFFSET_MIN } from './constants'
-import { localParts, parseHHMM } from './time'
+import { SCHEDULE_SLOTS } from './constants'
+import { atLocalMinutes, localParts, parseHHMM, secondsAfterLocalMidnight } from './time'
 import type { Arrival, Headway } from './types'
-
-const OFFSET_MS = SERVICE_TZ_OFFSET_MIN * 60_000
-
-function secondsAfterLocalMidnight(now: Date): number {
-  const local = new Date(now.getTime() + OFFSET_MS)
-  return (
-    local.getUTCHours() * 3600 +
-    local.getUTCMinutes() * 60 +
-    local.getUTCSeconds() +
-    local.getUTCMilliseconds() / 1000
-  )
-}
-
-function atLocalMinutes(
-  parts: { y: number; mo: number; d: number },
-  minutes: number,
-  dayOffset: number,
-): Date {
-  const midnightUtc = Date.UTC(parts.y, parts.mo - 1, parts.d) - OFFSET_MS
-  return new Date(midnightUtc + dayOffset * 86_400_000 + minutes * 60_000)
-}
 
 /** Headway of the half-open window that contains `at`, or null when none does. */
 function headwaySecondsAt(headways: Headway[], at: Date): number | null {

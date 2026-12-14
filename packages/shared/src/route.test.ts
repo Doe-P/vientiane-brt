@@ -68,6 +68,12 @@ describe('route geometry', () => {
     expect(walkMinutes(1)).toBe(1)
   })
 
+  test('walkMinutes throws when the distance is negative or not finite', () => {
+    expect(() => walkMinutes(-1)).toThrow('walking distance is invalid')
+    expect(() => walkMinutes(NaN)).toThrow('walking distance is invalid')
+    expect(() => walkMinutes(Infinity)).toThrow('walking distance is invalid')
+  })
+
   test('rideSeconds is to − from and throws when that is negative (ARR-REQ-18/AC-2)', () => {
     expect(rideSeconds(120, 480)).toBe(360)
     expect(rideSeconds(120, 120)).toBe(0)

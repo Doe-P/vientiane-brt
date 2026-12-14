@@ -7,6 +7,27 @@ function shifted(now: Date): Date {
   return new Date(now.getTime() + OFFSET_MS)
 }
 
+/** Local seconds since midnight in Vientiane, with milliseconds as a fraction. */
+export function secondsAfterLocalMidnight(now: Date): number {
+  const local = shifted(now)
+  return (
+    local.getUTCHours() * 3600 +
+    local.getUTCMinutes() * 60 +
+    local.getUTCSeconds() +
+    local.getUTCMilliseconds() / 1000
+  )
+}
+
+/** UTC instant for local minutes after midnight on a Vientiane calendar day. */
+export function atLocalMinutes(
+  parts: { y: number; mo: number; d: number },
+  minutes: number,
+  dayOffset: number,
+): Date {
+  const midnightUtc = Date.UTC(parts.y, parts.mo - 1, parts.d) - OFFSET_MS
+  return new Date(midnightUtc + dayOffset * 86_400_000 + minutes * 60_000)
+}
+
 /** Vientiane wall-clock parts for `now` (UTC+7, no DST). */
 export function localParts(now: Date): {
   y: number

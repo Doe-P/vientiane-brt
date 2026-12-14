@@ -1,6 +1,6 @@
 import { describe, expect, test } from 'bun:test'
 import type { DayType } from './index'
-import { dayType, hourBand, localParts, parseHHMM } from './index'
+import { dayType, hourBand, localParts, parseHHMM, secondsAfterLocalMidnight } from './index'
 
 const weekend: DayType = 'weekend'
 const weekday: DayType = 'weekday'
@@ -47,5 +47,10 @@ describe('Vientiane time', () => {
   test('parseHHMM throws on 6:00 and 25:00', () => {
     expect(() => parseHHMM('6:00')).toThrow()
     expect(() => parseHHMM('25:00')).toThrow()
+  })
+
+  test('secondsAfterLocalMidnight is local seconds since midnight, with milliseconds (ARR-REQ-05)', () => {
+    expect(secondsAfterLocalMidnight(new Date('2026-12-13T17:00:00Z'))).toBe(0)
+    expect(secondsAfterLocalMidnight(new Date('2026-12-14T01:55:30.500Z'))).toBe(32130.5)
   })
 })

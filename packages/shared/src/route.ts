@@ -40,12 +40,14 @@ export function pointAtDistance(shape: LonLat[], dist_m: number): LonLat {
   return last
 }
 
-/** Walking minutes for a straight-line distance, rounded up (ARR-D-16, ARR-REQ-18/AC-2). */
+/** Walking minutes for a straight-line distance, rounded up. Throws when the distance is negative or not finite (ARR-D-16, ARR-REQ-18/AC-2). */
 export function walkMinutes(straight_m: number): number {
+  if (!Number.isFinite(straight_m) || straight_m < 0) {
+    throw new Error('walking distance is invalid')
+  }
   if (straight_m === 0) return 0
   const minutes = Math.ceil((straight_m * WALK_DETOUR_FACTOR) / WALK_M_PER_MIN)
-  if (straight_m > 0) return Math.max(1, minutes)
-  return minutes
+  return Math.max(1, minutes)
 }
 
 /** Ride time in seconds from one stop's typical_s to another's (ARR-REQ-18/AC-2). */
