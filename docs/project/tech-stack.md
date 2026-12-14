@@ -7,7 +7,7 @@ Versions are pinned in each `package.json` and the lockfile; this list says what
 | Runtime | Bun 1.4.5 (pinned in `.bun-version` and `packageManager`) workspaces, TypeScript 6.0.3 |
 | Web framework | React 19.3.1 + Vite 8.4.2 (SPA, React Router) |
 | API framework | Elysia 1.4.32 |
-| API types to web | Eden Treaty (`typeof app`); `packages/shared` (planned, from docs) |
+| API types to web | Eden Treaty (`typeof app`); `packages/shared` — types, constants, time, schedule slots, arrival merge and route helpers |
 | Data fetching (web) | TanStack Query |
 | Realtime | WebSocket `/ws` pushes `arrivals` and `vehicles` (planned, from docs) · web: WebSocket `/ws` (`stop:<id>`, `pattern:<id>`), falling back to GET every 20 s (planned, from docs) |
 | Styling | Tailwind CSS 4.3.5 |
