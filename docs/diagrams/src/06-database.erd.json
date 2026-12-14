@@ -47,7 +47,7 @@
         },
         {
           "name": "starts_at",
-          "type": "timestamptz"
+          "type": "timestamptz  -- INDEX (starts_at, ends_at)"
         },
         {
           "name": "ends_at",
@@ -145,7 +145,7 @@
         },
         {
           "name": "direction",
-          "type": "smallint  -- 0 | 1"
+          "type": "smallint  -- 0 | 1; CHECK (direction in (0, 1))"
         },
         {
           "name": "headsign_lo",
@@ -157,7 +157,7 @@
         },
         {
           "name": "shape",
-          "type": "geometry(LineString,4326)"
+          "type": "geometry(LineString,4326)  -- GIST index"
         },
         {
           "name": "length_m",
@@ -185,11 +185,11 @@
         },
         {
           "name": "end_time",
-          "type": "time"
+          "type": "time  -- CHECK (end_time > start_time)"
         },
         {
           "name": "headway_s",
-          "type": "integer"
+          "type": "integer  -- CHECK (headway_s > 0)"
         }
       ]
     },
@@ -215,7 +215,7 @@
         },
         {
           "name": "location",
-          "type": "geometry(Point,4326)"
+          "type": "geometry(Point,4326)  -- GIST index"
         },
         {
           "name": "verified",
@@ -243,7 +243,7 @@
         },
         {
           "name": "stop_id",
-          "type": "text",
+          "type": "text  -- INDEX (stop_id)",
           "key": "fk",
           "references": "stops.id"
         },
@@ -278,7 +278,7 @@
         },
         {
           "name": "day_type",
-          "type": "text",
+          "type": "text  -- CHECK (day_type in ('weekday','weekend'))",
           "key": "pk"
         },
         {
@@ -287,7 +287,7 @@
         },
         {
           "name": "p90_s",
-          "type": "integer"
+          "type": "integer  -- CHECK (p90_s >= median_s)"
         },
         {
           "name": "sample_count",

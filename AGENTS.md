@@ -6,7 +6,7 @@ TypeScript monorepo `vientiane-brt` (PWA that shows Vientiane BRT passengers whe
 - `apps/api` — Elysia 1.4.32 API on Bun: REST + WebSocket (`@vientiane-brt/api`).
 - Other workspaces: `packages/shared` (`@vientiane-brt/shared`) — types, constants, distance-along-route helpers (planned, from docs).
 Languages: lo,en. Environments: local, production (env vars `DATABASE_URL`, `CORS_ORIGIN`, `ADMIN_PASSWORD_HASH`, `JWT_SECRET`, `R2_*` (API) and `VITE_API_URL`, `VITE_WS_URL` (web) (planned, from docs); no `.env*` files yet). Deploy: web on Cloudflare Pages; API + PostgreSQL/PostGIS on a VPS in Singapore (provider not chosen) with Docker Compose + Caddy; nightly backups to Cloudflare R2 (planned, from docs).
-Status: scaffolded — Bun workspaces, the Elysia API skeleton (`GET /api/v1/health`), the web skeleton (router, theme, i18n, query client, Eden client; #5) and the four gates exist; feature tasks #6–#22 follow. Values still marked "(planned, from docs)" come from `docs/` and must be confirmed when the code exists.
+Status: scaffolded — Bun workspaces, the Elysia API skeleton (`GET /api/v1/health`), the web skeleton (router, theme, i18n, query client, Eden client; #5), the database schema and first migrations (#6) and the four gates exist; feature tasks #7–#22 follow. Values still marked "(planned, from docs)" come from `docs/` and must be confirmed when the code exists.
 Follow the existing code. Never invent new architecture, packages, or folder conventions.
 Domain terms: `CONTEXT.md`. Details: `docs/project/` (start at `docs/README.md`).
 
@@ -24,7 +24,7 @@ Domain terms: `CONTEXT.md`. Details: `docs/project/` (start at `docs/README.md`)
 - Auth: passenger routes are public; `/admin` routes need a JWT from a single admin password (planned, from docs). A new route states whether it is public. Rate limits: in memory: pings 1 request / 10 s per ride session, reports 10 / hour per daily device hash (planned, from docs).
 - Config: `apps/api/src/config.ts` (API) and `apps/web/src/config.ts` (web, #5) are the config modules (ADR-0005). Never read `Bun.env` / `process.env` / `import.meta.env` outside the config layer;
   never hard-code secrets or URLs.
-- Database: PostgreSQL 16 + PostGIS (planned, from docs); database access library not chosen (G2 decision). Schema in the ERD `docs/diagrams/06-database.erd.html`; schema changes only with a migration and only when the issue says so (TODO(doe-init): migrations folder).
+- Database: PostgreSQL 16 + PostGIS; Drizzle ORM on Bun.sql (ADR-0001). Schema in `apps/api/src/db/schema.ts` (mirrors the ERD `docs/diagrams/06-database.erd.html`), migrations in `apps/api/drizzle/`; schema changes only with a migration and only when the issue says so.
 - Styling: Tailwind CSS; tokens from `apps/web/src/styles/theme.css`. No hard-coded colours or font sizes outside it.
 - i18n: every user-facing string in `apps/web/src/locales/{lo,en}.json` for ALL of lo,en. No hard-coded UI strings.
 - Never edit generated output by hand: `dist/`, `dev-dist/` (vite-plugin-pwa), `docs/diagrams/*.html` (rendered by Archify from `docs/diagrams/src/`), the lockfile `bun.lock` (edited only by Bun).
@@ -40,7 +40,7 @@ Domain terms: `CONTEXT.md`. Details: `docs/project/` (start at `docs/README.md`)
 Baseline at `e919eda` (lint 0 errors / 0 warnings, typecheck 0, api 20 pass / 0 fail). Web test and build counts below are from #5.
 1. `bun run lint` — 0 errors and no NEW warnings vs baseline (baseline: 0 errors, 0 warnings).
 2. `bun run typecheck` — 0 errors (baseline: 0).
-3. `bun run test` — 0 failures (baseline: api 20 pass / 0 fail, web 19 pass / 0 fail). Judge from the runner's summary per workspace (`N pass` / `N fail`), not the last log line.
+3. `bun run test` — 0 failures (baseline: api 31 pass / 11 skip / 0 fail without a database, 40 pass / 0 fail with one (#6); web 19 pass / 0 fail). Judge from the runner's summary per workspace (`N pass` / `N fail`), not the last log line.
 4. `bun run build` — every workspace builds (baseline: api and web build; shared has no build script).
 
 ## Commands
@@ -49,6 +49,7 @@ Baseline at `e919eda` (lint 0 errors / 0 warnings, typecheck 0, api 20 pass / 0 
   `DATABASE_URL=postgres://brt:brt@localhost:5432/brt CORS_ORIGIN=http://localhost:5173 bun run dev` (API, watch mode).
   Web: `VITE_API_URL=http://localhost:3000 VITE_WS_URL=ws://localhost:3000/ws bun run dev:web`.
   There are no `.env*` files: pass env vars in the shell.
+- Migrate: `DATABASE_URL=postgres://brt:brt@localhost:5432/brt bun run --filter '@vientiane-brt/api' db:migrate`
 
 ## Forbidden
 - Reading, printing, editing or committing: `.env*`, `*.pem`, `*.key`, `*.p12`, `*.pfx`, `.npmrc`, `bunfig.toml`, `serviceAccount*.json`, `*-credentials.json`, `credentials.json`, `.dev.vars`, `.wrangler/` (none exist yet), and any `.env*` file.

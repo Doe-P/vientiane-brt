@@ -3,11 +3,11 @@ title: Architecture — Arrivals at a stop
 feature: arrivals
 key: ARR
 doc_type: architecture
-status: Approved            # Draft | In Review | Approved | Superseded
+status: In Review           # Draft | In Review | Approved | Superseded
 owner: Claude Code
 approver: Doe-P
 approved_in: https://github.com/Doe-P/vientiane-brt/pull/2             # PR link
-updated: 2026-12-11
+updated: 2026-12-14
 related: [requirements.md, api-spec.md, ui-ux-spec.md, api-mapping.md, ADR-0001, ADR-0002, ADR-0003, ADR-0004, ADR-0005, docs/diagrams/02-check-arrivals.sequence.html, docs/diagrams/04-eta-pipeline.dataflow.html, docs/diagrams/06-database.erd.html]
 ---
 
@@ -142,9 +142,9 @@ edited by hand). `vehicles`, `reports`, `ride_sessions` and `pings` belong to fe
 | Table / entity | Field | Type | Null | Index / constraint | REQ |
 |---|---|---|---|---|---|
 | routes | id, short_name, name_lo, name_en, color | text, varchar(16), text, text, char(6) | no | PK id | ARR-REQ-07, 08 |
-| patterns | id, route_id, direction, headsign_lo/en, shape, length_m | text, text, smallint, text, geometry(LineString,4326), real | no | PK id; FK route_id → routes; CHECK direction IN (0,1) *(added at G2)* | ARR-REQ-08, 15 |
+| patterns | id, route_id, direction, headsign_lo/en, shape, length_m | text, text, smallint, text, geometry(LineString,4326), real | no | PK id; FK route_id → routes; CHECK direction IN (0,1) *(added at G2)*; GIST(shape) *(ERD, added in #6)* | ARR-REQ-08, 15 |
 | stops | id, name_lo, name_en, location, verified | text, text, text, geometry(Point,4326), boolean | no | PK id; GIST(location) for `ride` *(added at G2)* | ARR-REQ-07 |
-| pattern_stops | pattern_id, seq, stop_id, dist_m | text, smallint, text, real | no | PK (pattern_id, seq); FK pattern_id → patterns, stop_id → stops | ARR-REQ-03, 08 |
+| pattern_stops | pattern_id, seq, stop_id, dist_m | text, smallint, text, real | no | PK (pattern_id, seq); FK pattern_id → patterns, stop_id → stops; INDEX (stop_id) *(ERD, added in #6)* | ARR-REQ-03, 08 |
 | headways | pattern_id, start_time, end_time, headway_s | text, time, time, integer | no | PK (pattern_id, start_time); FK pattern_id → patterns; CHECK headway_s > 0, end_time > start_time *(added at G2)* | ARR-REQ-05 |
 | segment_times | pattern_id, from_seq, hour_band, day_type, median_s, p90_s, sample_count, updated_at | text, smallint, smallint, text, integer ×3, timestamptz | no | PK (pattern_id, from_seq, hour_band, day_type); FK pattern_id → patterns; CHECK day_type IN ('weekday','weekend'), p90_s ≥ median_s *(added at G2)* | ARR-REQ-03, 18 |
 | alerts | id, route_id, title_lo/en, body_lo/en, starts_at, ends_at, created_at | bigserial, text, text ×4, timestamptz ×3 | route_id, ends_at yes | PK id; FK route_id → routes; INDEX (starts_at, ends_at) *(added at G2)* | ARR-REQ-14 |
@@ -152,6 +152,7 @@ edited by hand). `vehicles`, `reports`, `ride_sessions` and `pings` belong to fe
 **Migrations** (ADR-0001):
 - `0000_postgis.sql` (custom) runs `CREATE EXTENSION IF NOT EXISTS postgis`.
 - `0001_network.sql` creates the 7 tables.
+- They are applied with `bun run --filter '@vientiane-brt/api' db:migrate` (the `drizzle-orm/bun-sql` migrator). `drizzle-kit` only generates them, because `drizzle-kit migrate` needs a `pg`/`postgres` driver, which ADR-0001 rules out.
 - Both are reversible by dropping them, because they are new and empty.
 - No backfill. Data comes from the import script, which is ARR-Q-19.
 - Who owns the first migration of the shared ERD is ARR-Q-18.
@@ -244,4 +245,5 @@ Router, MapLibre, Tailwind, react-i18next and vite-plugin-pwa. The scaffold task
 ## Changelog
 - 2026-12-11 — Draft created; In Review (G2)
 - 2026-12-11 — Approved at G2 (PR #2)
+- 2026-12-14 — §4: added the two network indexes the ERD's Indexes card lists (GIST `patterns.shape`, `pattern_stops (stop_id)`) and how migrations are applied (review of #6, R1-01 and R1-04); In Review
 

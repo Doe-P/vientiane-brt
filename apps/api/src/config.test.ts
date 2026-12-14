@@ -1,5 +1,5 @@
 import { describe, expect, test } from 'bun:test'
-import { ConfigError, loadConfig } from './config'
+import { ConfigError, databaseUrlFromEnv, loadConfig } from './config'
 
 const validEnv = {
   DATABASE_URL: 'postgres://brt:brt@localhost:5432/brt',
@@ -80,5 +80,21 @@ describe('loadConfig', () => {
     expect(message).toContain('CORS_ORIGIN')
     expect(message).not.toContain(secret)
     expect(message).not.toContain('super-secret')
+  })
+})
+
+describe('databaseUrlFromEnv', () => {
+  test('returns DATABASE_URL when it is set', () => {
+    expect(databaseUrlFromEnv({ DATABASE_URL: 'postgres://brt:brt@localhost:5432/brt_t03' })).toBe(
+      'postgres://brt:brt@localhost:5432/brt_t03',
+    )
+  })
+
+  test('returns undefined when DATABASE_URL is unset', () => {
+    expect(databaseUrlFromEnv({})).toBeUndefined()
+  })
+
+  test('returns undefined when DATABASE_URL is empty', () => {
+    expect(databaseUrlFromEnv({ DATABASE_URL: '' })).toBeUndefined()
   })
 })
