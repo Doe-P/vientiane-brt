@@ -11,7 +11,7 @@ Follow the existing code. Never invent new architecture, packages, or folder con
 Domain terms: `CONTEXT.md`. Details: `docs/project/` (start at `docs/README.md`).
 
 ## Architecture (as-is)
-- Web: SPA, React Router. Folders under `apps/web/src` (ADR-0004): `main.tsx`, `App.tsx`, `config.ts`, `pages/`, `components/`, `features/<feature>/`, `lib/`, `locales/`, `styles/`. Pages in `apps/web/src/pages/`, shared UI in `apps/web/src/components/` (created in ARR-T-10).
+- Web: SPA, React Router. Folders under `apps/web/src` (ADR-0004): `main.tsx`, `App.tsx`, `config.ts`, `pages/`, `components/`, `features/<feature>/`, `lib/`, `locales/`, `styles/`. Pages in `apps/web/src/pages/`, shared UI in `apps/web/src/components/`.
 - API: one Elysia plugin per feature in `apps/api/src/modules/<feature>/` (`index.ts` routes, `service.ts` logic, `schemas.ts`, `*.test.ts`; ADR-0004), mounted in
   `apps/api/src/index.ts`. Prefix `/api/v1`. WebSocket: WebSocket `/ws` pushes `arrivals` and `vehicles` (planned, from docs). Jobs: 03:00 refresh `segment_times` and delete data older than 30 days; 02:00 `pg_dump` to R2 (planned, from docs).
 - The web talks to the API over HTTP/WebSocket only. It may import the API's exported `App` **type** for
@@ -28,7 +28,7 @@ Domain terms: `CONTEXT.md`. Details: `docs/project/` (start at `docs/README.md`)
 - Styling: Tailwind CSS; tokens from `apps/web/src/styles/theme.css`. No hard-coded colours or font sizes outside it.
 - i18n: every user-facing string in `apps/web/src/locales/{lo,en}.json` for ALL of lo,en. No hard-coded UI strings.
 - Never edit generated output by hand: `dist/`, `dev-dist/` (vite-plugin-pwa), `docs/diagrams/*.html` (rendered by Archify from `docs/diagrams/src/`), the lockfile `bun.lock` (edited only by Bun).
-- Reuse before writing: check `apps/web/src/components/` (created in ARR-T-10), shared workspaces and existing API modules.
+- Reuse before writing: check `apps/web/src/components/`, shared workspaces and existing API modules.
 
 ## Tests
 - Web: Vitest + Testing Library. API: `bun test`; tests next to the file (`*.test.ts`).
