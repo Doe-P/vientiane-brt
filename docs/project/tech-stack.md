@@ -15,7 +15,7 @@ Versions are pinned in each `package.json` and the lockfile; this list says what
 | Localization | react-i18next (planned, from docs) (lo,en) |
 | PWA | vite-plugin-pwa, offline cache of routes and stops (planned, from docs) |
 | Validation (API) | Elysia `t` (TypeBox) schemas on every body, query and param (ADR-0002) |
-| Database / ORM | PostgreSQL 16 + PostGIS (planned, from docs); database access library not chosen (G2 decision) |
+| Database / ORM | PostgreSQL 16 + PostGIS (planned, from docs); Drizzle ORM on Bun.sql (ADR-0001) |
 | Auth | passenger routes are public; `/admin` routes need a JWT from a single admin password (planned, from docs) |
 | Jobs | 03:00 refresh `segment_times` and delete data older than 30 days; 02:00 `pg_dump` to R2 (planned, from docs) |
 | Lint / format | ESLint 9 (flat config) · Prettier 3 |
