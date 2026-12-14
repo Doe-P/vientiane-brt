@@ -74,9 +74,9 @@ function toCandidate(env: Record<string, string | undefined>): Record<string, un
  */
 export function loadConfig(env: Record<string, string | undefined>): Config {
   const candidate = Value.Default(configSchema, toCandidate(env))
-  const errors = [...Value.Errors(configSchema, candidate)]
 
-  if (errors.length > 0) {
+  if (!Value.Check(configSchema, candidate)) {
+    const errors = [...Value.Errors(configSchema, candidate)]
     const names = [
       ...new Set(
         errors.map((error) => error.path.split('/').filter(Boolean)[0]).filter((name) => !!name),
@@ -85,14 +85,12 @@ export function loadConfig(env: Record<string, string | undefined>): Config {
     throw new ConfigError(`Missing or invalid env: ${names.join(', ')}`)
   }
 
-  const parsed = Value.Cast(configSchema, candidate)
-
   return Object.freeze({
     env: Object.freeze({
-      DATABASE_URL: parsed.DATABASE_URL,
-      PORT: parsed.PORT,
-      CORS_ORIGIN: parsed.CORS_ORIGIN,
-      NODE_ENV: parsed.NODE_ENV,
+      DATABASE_URL: candidate.DATABASE_URL,
+      PORT: candidate.PORT,
+      CORS_ORIGIN: candidate.CORS_ORIGIN,
+      NODE_ENV: candidate.NODE_ENV,
     }),
     tuning,
   })

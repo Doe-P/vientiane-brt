@@ -1,15 +1,19 @@
 import { describe, expect, test } from 'bun:test'
 import { Elysia, t } from 'elysia'
 import { loadConfig } from './config'
-import { createApp, type App } from './index'
-import { errorHandler } from './lib/errors'
+import { createApp } from './index'
+import { errorHandler, NotFoundError } from './lib/errors'
 
 const cfg = loadConfig({
   DATABASE_URL: 'postgres://brt:brt@localhost:5432/brt',
   CORS_ORIGIN: 'http://localhost:5173',
 })
 
-function request(app: App, path: string, init?: RequestInit) {
+function request(
+  app: { handle(request: Request): Response | Promise<Response> },
+  path: string,
+  init?: RequestInit,
+) {
   return app.handle(new Request(`http://localhost${path}`, init))
 }
 
@@ -19,6 +23,9 @@ function testApp() {
     .use(errorHandler)
     .get('/throws', () => {
       throw new Error('database password is hunter2')
+    })
+    .get('/not-found', () => {
+      throw new NotFoundError('Stop not found')
     })
     .get('/validate', ({ query }) => query, { query: t.Object({ n: t.Numeric() }) })
 }
@@ -45,7 +52,7 @@ describe('unknown route', () => {
 
 describe('validation failure', () => {
   test('answers 400 without the TypeBox details', async () => {
-    const response = await request(testApp() as unknown as App, '/validate?n=abc')
+    const response = await request(testApp(), '/validate?n=abc')
 
     expect(response.status).toBe(400)
     expect(await response.json()).toEqual({
@@ -54,9 +61,20 @@ describe('validation failure', () => {
   })
 })
 
+describe('known error', () => {
+  test('keeps its status, code and custom message', async () => {
+    const response = await request(testApp(), '/not-found')
+
+    expect(response.status).toBe(404)
+    expect(await response.json()).toEqual({
+      error: { code: 'NOT_FOUND', message: 'Stop not found' },
+    })
+  })
+})
+
 describe('unexpected error', () => {
   test('answers 500 INTERNAL without a stack or the original message', async () => {
-    const response = await request(testApp() as unknown as App, '/throws')
+    const response = await request(testApp(), '/throws')
     const body = await response.text()
 
     expect(response.status).toBe(500)
