@@ -1,0 +1,6 @@
+dist
+dev-dist
+coverage
+bun.lock
+docs/diagrams/*.html
+*.md

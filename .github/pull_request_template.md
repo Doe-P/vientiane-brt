@@ -6,10 +6,11 @@
 ## Issue PR (into `feature/impl-<feature>`)
 
 ### Test plan
-- [ ] `TODO(doe-init): lint command` — 0 errors, no new warnings vs baseline
-- [ ] `TODO(doe-init): typecheck command` — 0 errors
-- [ ] `TODO(doe-init): test command` — 0 failures
-- [ ] `TODO(doe-init): build command` — every workspace builds
+- [ ] `bun run lint` — 0 errors, no new warnings vs baseline
+- [ ] `bun run format:check` — Prettier check passes
+- [ ] `bun run typecheck` — 0 errors
+- [ ] `bun run test` — 0 failures
+- [ ] `bun run build` — every workspace builds
 - [ ] Translations added for all locales (lo,en) in TODO(doe-init): translation files path
 - [ ] API changes match `api-spec.md` (routes, request/response fields, error codes); migration included if the schema changed
 - [ ] Code review (`/doe-review`) APPROVED — round <N>, summary posted as a PR comment

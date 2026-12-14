@@ -1,7 +1,7 @@
 name: Task
 description: One implementation task from an approved task breakdown (G3)
-title: "[<KEY>-T-NN] "
-labels: ["type:task", "status:ready"]
+title: '[<KEY>-T-NN] '
+labels: ['type:task', 'status:ready']
 body:
   - type: input
     id: task_id
@@ -41,10 +41,10 @@ body:
   - type: input
     id: handoff
     attributes:
-      label: "Implementer handoff (TODO(doe-init): implementer to be assigned)"
+      label: 'Implementer handoff (Cursor or OpenCode CLI)'
       placeholder: docs/implementation/<feature>/handoffs/<issue#>-<KEY>-T-NN.md (local)
   - type: input
     id: depends_on
     attributes:
       label: Depends on
-      placeholder: "#123"
+      placeholder: '#123'
