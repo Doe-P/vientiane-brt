@@ -41,7 +41,7 @@ body:
   - type: input
     id: handoff
     attributes:
-      label: "Implementer handoff (TODO(doe-init): implementer to be assigned)"
+      label: "Implementer handoff (Cursor or OpenCode CLI)"
       placeholder: docs/implementation/<feature>/handoffs/<issue#>-<KEY>-T-NN.md (local)
   - type: input
     id: depends_on

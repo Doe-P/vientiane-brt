@@ -4,7 +4,9 @@ A web app (installable PWA) that shows Vientiane BRT passengers where buses are 
 at their stop. The buses have no public GPS feed, so the app combines the timetable with locations shared
 by riders who open the app on the bus. Lao (default) and English.
 
-**Status:** planning. There is no application code yet; the MVP is planned as a two-week build.
+**Status:** scaffolded. The Bun workspaces monorepo and the Elysia API skeleton exist (`GET /api/v1/health`),
+and the lint, format, typecheck, test and build gates pass. The web app comes next (#5); the MVP is planned
+as a two-week build.
 
 ## Documents
 
@@ -24,7 +26,37 @@ Caddy) · MapLibre + OpenFreeMap · GTFS / GTFS-Realtime feeds.
 
 ## Build and run
 
-Not available yet. Commands will be added when the monorepo is scaffolded (see the technical spec, day 1).
+Prerequisites: Bun 1.4.5 (see `.bun-version`) and Docker (for the local database).
+
+```sh
+bun install --frozen-lockfile
+docker compose up -d db          # PostgreSQL 16 + PostGIS on localhost:5432
+```
+
+The API reads these environment variables:
+
+| Variable | Required | Default | Purpose |
+|---|---|---|---|
+| `DATABASE_URL` | yes | — | PostgreSQL connection string; validated at start |
+| `PORT` | no | `3000` | HTTP port of the API |
+| `CORS_ORIGIN` | yes | — | The one browser origin allowed by CORS, e.g. `http://localhost:5173` |
+| `NODE_ENV` | no | `development` | `development`, `test` or `production` |
+
+There are no `.env*` files: pass the variables in the shell.
+
+```sh
+DATABASE_URL=postgres://brt:brt@localhost:5432/brt CORS_ORIGIN=http://localhost:5173 bun run dev
+```
+
+Quality gates, run from the repository root:
+
+```sh
+bun run lint
+bun run format:check
+bun run typecheck
+bun run test
+bun run build
+```
 
 ## License
 

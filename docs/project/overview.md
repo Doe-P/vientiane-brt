@@ -9,7 +9,7 @@ PWA that shows Vientiane BRT passengers where buses are and when they arrive, fr
 
 ## Features
 
-| Area | Web pages (`apps/web`) | API modules (`TODO(doe-init): API feature module root`) |
+| Area | Web pages (`apps/web`) | API modules (`apps/api/src/modules/`) |
 |---|---|---|
 | Not built yet | — | — |
 | Arrivals at a stop (planned) | home, stop page | stops, arrivals |
@@ -22,11 +22,11 @@ PWA that shows Vientiane BRT passengers where buses are and when they arrive, fr
 | Workspace | Package | Purpose |
 |---|---|---|
 | `apps/web` | `TODO(doe-init): web package name` | Web app |
-| `apps/api` | `TODO(doe-init): api package name` | REST + WebSocket API |
-| `packages/shared` (planned) | TODO(doe-init): package name | Shared types, constants, route-distance helpers |
+| `apps/api` | `@vientiane-brt/api` | REST + WebSocket API |
+| `packages/shared` | `@vientiane-brt/shared` | Shared types, constants, route-distance helpers |
 
 ## Environments
 
-local, production (entry points `apps/web/src/main.tsx`, `apps/api/src/index.ts` (planned, from docs), settings in env vars `DATABASE_URL`, `ADMIN_PASSWORD_HASH`, `JWT_SECRET`, `R2_*` (API) and `VITE_API_URL`, `VITE_WS_URL` (web) (planned, from docs); no `.env*` files yet). Deploy: web on Cloudflare Pages; API + PostgreSQL/PostGIS on a VPS in Singapore (provider not chosen) with Docker Compose + Caddy; nightly backups to Cloudflare R2 (planned, from docs).
+local, production (entry points `apps/web/src/main.tsx`, `apps/api/src/index.ts`, settings in env vars `DATABASE_URL`, `CORS_ORIGIN`, `ADMIN_PASSWORD_HASH`, `JWT_SECRET`, `R2_*` (API) and `VITE_API_URL`, `VITE_WS_URL` (web) (planned, from docs); no `.env*` files yet). Deploy: web on Cloudflare Pages; API + PostgreSQL/PostGIS on a VPS in Singapore (provider not chosen) with Docker Compose + Caddy; nightly backups to Cloudflare R2 (planned, from docs).
 
 Product scope and technical spec (Thai): `docs/ขอบเขตงาน แพลตฟอร์มติดตามรถ BRT เวียงจันทน์.md`, `docs/สเปกเทคนิค ติดตามรถ BRT เวียงจันทน์ (MVP 2 สัปดาห์).md`. Diagrams: `docs/diagrams/`.
