@@ -1,4 +1,5 @@
 import { useTranslation } from 'react-i18next'
+import { TopBar } from '../components/TopBar'
 import { useDocumentTitle } from '../lib/useDocumentTitle'
 
 export function HomePage() {
@@ -6,8 +7,11 @@ export function HomePage() {
   useDocumentTitle('arrivals.app.name')
 
   return (
-    <main className="p-4">
-      <h1 className="font-sans text-title text-text">{t('arrivals.app.name')}</h1>
-    </main>
+    <>
+      <TopBar />
+      <main className="p-4">
+        <h1 className="font-sans text-title text-text">{t('arrivals.app.name')}</h1>
+      </main>
+    </>
   )
 }

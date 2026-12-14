@@ -12,7 +12,10 @@ describe('HomePage', () => {
     await i18n.changeLanguage('lo')
     render(<HomePage />)
 
+    expect(screen.getByRole('banner')).toBeInTheDocument()
     expect(screen.getByRole('heading', { name: 'BRT ວຽງຈັນ' })).toBeInTheDocument()
+    expect(screen.getByRole('button', { name: 'ລາວ', pressed: true })).toBeInTheDocument()
+    expect(screen.getByRole('button', { name: 'EN', pressed: false })).toBeInTheDocument()
     expect(document.title).toBe('BRT ວຽງຈັນ')
   })
 

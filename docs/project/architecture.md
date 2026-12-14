@@ -18,9 +18,9 @@ SPA, React Router.
 | `main.tsx`, `App.tsx` | Entry, router, providers |
 | `config.ts` | The only place that reads `import.meta.env` (ADR-0005) |
 | `pages/` | One file per route (`apps/web/src/pages/`) |
-| `components/` | Shared UI (created in ARR-T-10) |
+| `components/` | Shared UI |
 | `features/<feature>/` | Feature-only components and hooks |
-| `lib/` | `api.ts` (Eden Treaty client) and `i18n.ts`. `ws.ts` and `storage.ts` are later tasks |
+| `lib/` | `api.ts` (Eden Treaty client), `i18n.ts` and `storage.ts` (device storage, `brt.*` keys). `ws.ts` is a later task |
 | `locales/lo.json`, `locales/en.json` | Translations (`apps/web/src/locales/{lo,en}.json`) |
 | `styles/theme.css` | Tailwind theme tokens (`apps/web/src/styles/theme.css`) |
 

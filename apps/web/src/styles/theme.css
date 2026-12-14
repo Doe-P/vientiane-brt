@@ -32,6 +32,9 @@
   --color-danger-soft: #fdecea;
   --color-offline: #1f2937;
   --color-route-1: #0a5ca8;
+  --color-scrim: rgb(
+    15 23 42 / 0.4
+  ); /* overlay behind dialogs and sheets (FigCraft "Overlay/*" frames) */
 
   --text-display: 3.5rem; /* 56px */
   --text-display--line-height: 4rem; /* 64px */
