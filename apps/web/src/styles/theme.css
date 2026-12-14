@@ -4,6 +4,8 @@
   ARR-D-13 tokens from ui-ux-spec.md → Design values.
   space/1…6 are 4, 8, 12, 16 and 24 px. --spacing is 4px, so those are the
   utilities 1, 2, 3, 4 and 6.
+  Font sizes and line heights are in rem (16px root) so they follow the
+  reader's browser text size; the design px value is in each comment.
 */
 @theme {
   --spacing: 4px;
@@ -31,36 +33,36 @@
   --color-offline: #1f2937;
   --color-route-1: #0a5ca8;
 
-  --text-display: 56px;
-  --text-display--line-height: 64px;
+  --text-display: 3.5rem; /* 56px */
+  --text-display--line-height: 4rem; /* 64px */
   --text-display--font-weight: 700;
 
-  --text-title: 22px;
-  --text-title--line-height: 32px;
+  --text-title: 1.375rem; /* 22px */
+  --text-title--line-height: 2rem; /* 32px */
   --text-title--font-weight: 700;
 
-  --text-h: 18px;
-  --text-h--line-height: 28px;
+  --text-h: 1.125rem; /* 18px */
+  --text-h--line-height: 1.75rem; /* 28px */
   --text-h--font-weight: 600;
 
-  --text-body: 16px;
-  --text-body--line-height: 24px;
+  --text-body: 1rem; /* 16px */
+  --text-body--line-height: 1.5rem; /* 24px */
   --text-body--font-weight: 400;
 
-  --text-body-strong: 16px;
-  --text-body-strong--line-height: 24px;
+  --text-body-strong: 1rem; /* 16px */
+  --text-body-strong--line-height: 1.5rem; /* 24px */
   --text-body-strong--font-weight: 600;
 
-  --text-small: 14px;
-  --text-small--line-height: 20px;
+  --text-small: 0.875rem; /* 14px */
+  --text-small--line-height: 1.25rem; /* 20px */
   --text-small--font-weight: 400;
 
-  --text-small-strong: 14px;
-  --text-small-strong--line-height: 20px;
+  --text-small-strong: 0.875rem; /* 14px */
+  --text-small-strong--line-height: 1.25rem; /* 20px */
   --text-small-strong--font-weight: 600;
 
-  --text-badge: 13px;
-  --text-badge--line-height: 18px;
+  --text-badge: 0.8125rem; /* 13px */
+  --text-badge--line-height: 1.125rem; /* 18px */
   --text-badge--font-weight: 600;
 
   --radius-sm: 6px;
