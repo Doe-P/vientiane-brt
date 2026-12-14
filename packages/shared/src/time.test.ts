@@ -1,6 +1,13 @@
 import { describe, expect, test } from 'bun:test'
 import type { DayType } from './index'
-import { dayType, hourBand, localParts, parseHHMM, secondsAfterLocalMidnight } from './index'
+import {
+  dayType,
+  hourBand,
+  localParts,
+  parseHHMM,
+  secondsAfterLocalMidnight,
+  toVientianeIso,
+} from './index'
 
 const weekend: DayType = 'weekend'
 const weekday: DayType = 'weekday'
@@ -52,5 +59,13 @@ describe('Vientiane time', () => {
   test('secondsAfterLocalMidnight is local seconds since midnight, with milliseconds (ARR-REQ-05)', () => {
     expect(secondsAfterLocalMidnight(new Date('2026-12-13T17:00:00Z'))).toBe(0)
     expect(secondsAfterLocalMidnight(new Date('2026-12-14T01:55:30.500Z'))).toBe(32130.5)
+  })
+
+  test('toVientianeIso formats the UTC instant just before local midnight', () => {
+    expect(toVientianeIso(new Date('2026-12-11T16:59:59.500Z'))).toBe('2026-12-11T23:59:59+07:00')
+  })
+
+  test('toVientianeIso formats the UTC instant just after local midnight', () => {
+    expect(toVientianeIso(new Date('2026-12-11T17:00:00.000Z'))).toBe('2026-12-12T00:00:00+07:00')
   })
 })
