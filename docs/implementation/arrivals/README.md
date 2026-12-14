@@ -23,11 +23,11 @@ updated: 2026-12-11
 | [API Spec](api-spec.md) | Approved | [PR #1](https://github.com/Doe-P/vientiane-brt/pull/1), [PR #2](https://github.com/Doe-P/vientiane-brt/pull/2) |
 | [User Flow](user-flow.md) | Approved | [PR #1](https://github.com/Doe-P/vientiane-brt/pull/1) |
 | [UI/UX Spec](ui-ux-spec.md) | Approved (FigCraft file [`design/arrivals.figcraft`](design/arrivals.figcraft): v2 map-first + v1 Stop/Route frames, clickable prototypes) | [PR #1](https://github.com/Doe-P/vientiane-brt/pull/1), [PR #2](https://github.com/Doe-P/vientiane-brt/pull/2) |
-| [Architecture](architecture.md) | Approved | [PR #2](https://github.com/Doe-P/vientiane-brt/pull/2) |
+| [Architecture](architecture.md) | Approved | [PR #2](https://github.com/Doe-P/vientiane-brt/pull/2), [PR #26](https://github.com/Doe-P/vientiane-brt/pull/26) |
 | [API Mapping](api-mapping.md) | Approved | [PR #2](https://github.com/Doe-P/vientiane-brt/pull/2) |
 | ADRs: [0001](../../decisions/adr/0001-drizzle-orm-for-postgres.md), [0002](../../decisions/adr/0002-elysia-typebox-validation.md), [0003](../../decisions/adr/0003-error-body-and-handler.md), [0004](../../decisions/adr/0004-module-and-folder-layout.md), [0005](../../decisions/adr/0005-config-module.md), [0006](../../decisions/adr/0006-eslint-prettier-vitest.md) | Accepted | [PR #2](https://github.com/Doe-P/vientiane-brt/pull/2) |
 | [Implementation Plan](implementation-plan.md) | Approved | [PR #3](https://github.com/Doe-P/vientiane-brt/pull/3) |
-| [Task Breakdown](task-breakdown.md) | Approved | [PR #3](https://github.com/Doe-P/vientiane-brt/pull/3) |
+| [Task Breakdown](task-breakdown.md) | Approved | [PR #3](https://github.com/Doe-P/vientiane-brt/pull/3), [PR #26](https://github.com/Doe-P/vientiane-brt/pull/26) |
 | [Testing Strategy](testing-strategy.md) | Approved | [PR #3](https://github.com/Doe-P/vientiane-brt/pull/3) |
 | [QA Test Cases](qa-test-cases.md) | Approved (QA agreed 2026-12-11) | [PR #3](https://github.com/Doe-P/vientiane-brt/pull/3) |
 
