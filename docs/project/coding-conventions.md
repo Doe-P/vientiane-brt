@@ -10,7 +10,7 @@ Follow the code around you. When modules differ, match the module you are changi
   hooks and pure helpers, not in JSX.
 - API: new endpoints go in the feature's plugin (route → service); schemas validate every input (Elysia `t`, ADR-0002);
   errors use the classes and the global `onError` handler in `apps/api/src/lib/errors.ts` (ADR-0003).
-- Shared request/response types: Eden Treaty (`typeof app`) plus `packages/shared` (planned, from docs).
+- Shared request/response types: Eden Treaty (`typeof app`) plus `packages/shared` — types, constants, time, schedule slots, arrival merge and route helpers.
 - Styling tokens from `apps/web/src/styles/theme.css`. Text: every key in `apps/web/src/locales/{lo,en}.json` for lo,en.
 - Never hand-edit `dist/`, `dev-dist/` (vite-plugin-pwa), `docs/diagrams/*.html` (rendered by Archify from `docs/diagrams/src/`), the lockfile `bun.lock` (edited only by Bun).
 

@@ -60,6 +60,7 @@
     "packages/shared": {
       "name": "@vientiane-brt/shared",
       "devDependencies": {
+        "@types/bun": "^1.4.5",
         "typescript": "~6.0.3",
       },
     },
