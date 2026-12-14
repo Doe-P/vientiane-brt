@@ -45,7 +45,10 @@ export const patterns = pgTable(
     shape: lineString('shape').notNull(),
     length_m: real('length_m').notNull(),
   },
-  (table) => [check('patterns_direction_check', sql`${table.direction} in (0, 1)`)],
+  (table) => [
+    check('patterns_direction_check', sql`${table.direction} in (0, 1)`),
+    index('patterns_shape_gist').using('gist', table.shape),
+  ],
 )
 
 export const stops = pgTable(
@@ -54,6 +57,7 @@ export const stops = pgTable(
     id: text('id').primaryKey(),
     name_lo: text('name_lo').notNull(),
     name_en: text('name_en').notNull(),
+    // drizzle-kit drops the type and SRID when it generates SQL, so the migration carries geometry(Point,4326) by hand; check the generated SQL whenever this column changes.
     location: geometry('location', { type: 'point', mode: 'xy', srid: 4326 }).notNull(),
     verified: boolean('verified').notNull(),
   },
@@ -72,7 +76,10 @@ export const patternStops = pgTable(
       .references(() => stops.id),
     dist_m: real('dist_m').notNull(),
   },
-  (table) => [primaryKey({ columns: [table.pattern_id, table.seq] })],
+  (table) => [
+    primaryKey({ columns: [table.pattern_id, table.seq] }),
+    index('pattern_stops_stop_id_idx').on(table.stop_id),
+  ],
 )
 
 export const headways = pgTable(

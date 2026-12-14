@@ -98,6 +98,25 @@ describe.skipIf(url === undefined)('network migrations', () => {
     expect(row?.indexdef).toContain('USING gist')
   })
 
+  test('creates the GIST index on patterns.shape', async () => {
+    const [row] = await client<{ indexdef: string }[]>`
+      SELECT indexdef FROM pg_indexes
+      WHERE schemaname = 'public' AND tablename = 'patterns' AND indexname = 'patterns_shape_gist'
+    `
+
+    expect(row?.indexdef).toContain('USING gist')
+  })
+
+  test('creates the (stop_id) index on pattern_stops', async () => {
+    const [row] = await client<{ indexdef: string }[]>`
+      SELECT indexdef FROM pg_indexes
+      WHERE schemaname = 'public' AND tablename = 'pattern_stops'
+        AND indexname = 'pattern_stops_stop_id_idx'
+    `
+
+    expect(row?.indexdef).toContain('(stop_id)')
+  })
+
   test('creates the (starts_at, ends_at) index on alerts', async () => {
     const [row] = await client<{ indexdef: string }[]>`
       SELECT indexdef FROM pg_indexes

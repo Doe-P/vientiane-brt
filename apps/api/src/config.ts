@@ -112,7 +112,9 @@ export function getConfig(): Config {
  * `process.env` is used because drizzle-kit runs the config under Node, where
  * `Bun.env` does not exist. Bun exposes the same variable through `process.env`.
  */
-export function databaseUrlFromEnv(): string | undefined {
-  const url = process.env.DATABASE_URL
+export function databaseUrlFromEnv(
+  env: Record<string, string | undefined> = process.env,
+): string | undefined {
+  const url = env.DATABASE_URL
   return url === undefined || url === '' ? undefined : url
 }

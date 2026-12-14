@@ -1,5 +1,5 @@
 {
-  "id": "6b8acb26-300b-464a-b6b5-79679f8fd3af",
+  "id": "d41617ac-57ff-493a-a0fd-e066eb8396cb",
   "prevId": "1a4274eb-02aa-4db1-ae34-819b2954bcfb",
   "version": "7",
   "dialect": "postgresql",
@@ -91,8 +91,12 @@
           "name": "alerts_route_id_routes_id_fk",
           "tableFrom": "alerts",
           "tableTo": "routes",
-          "columnsFrom": ["route_id"],
-          "columnsTo": ["id"],
+          "columnsFrom": [
+            "route_id"
+          ],
+          "columnsTo": [
+            "id"
+          ],
           "onDelete": "no action",
           "onUpdate": "no action"
         }
@@ -138,8 +142,12 @@
           "name": "headways_pattern_id_patterns_id_fk",
           "tableFrom": "headways",
           "tableTo": "patterns",
-          "columnsFrom": ["pattern_id"],
-          "columnsTo": ["id"],
+          "columnsFrom": [
+            "pattern_id"
+          ],
+          "columnsTo": [
+            "id"
+          ],
           "onDelete": "no action",
           "onUpdate": "no action"
         }
@@ -147,7 +155,10 @@
       "compositePrimaryKeys": {
         "headways_pattern_id_start_time_pk": {
           "name": "headways_pattern_id_start_time_pk",
-          "columns": ["pattern_id", "start_time"]
+          "columns": [
+            "pattern_id",
+            "start_time"
+          ]
         }
       },
       "uniqueConstraints": {},
@@ -193,14 +204,34 @@
           "notNull": true
         }
       },
-      "indexes": {},
+      "indexes": {
+        "pattern_stops_stop_id_idx": {
+          "name": "pattern_stops_stop_id_idx",
+          "columns": [
+            {
+              "expression": "stop_id",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            }
+          ],
+          "isUnique": false,
+          "concurrently": false,
+          "method": "btree",
+          "with": {}
+        }
+      },
       "foreignKeys": {
         "pattern_stops_pattern_id_patterns_id_fk": {
           "name": "pattern_stops_pattern_id_patterns_id_fk",
           "tableFrom": "pattern_stops",
           "tableTo": "patterns",
-          "columnsFrom": ["pattern_id"],
-          "columnsTo": ["id"],
+          "columnsFrom": [
+            "pattern_id"
+          ],
+          "columnsTo": [
+            "id"
+          ],
           "onDelete": "no action",
           "onUpdate": "no action"
         },
@@ -208,8 +239,12 @@
           "name": "pattern_stops_stop_id_stops_id_fk",
           "tableFrom": "pattern_stops",
           "tableTo": "stops",
-          "columnsFrom": ["stop_id"],
-          "columnsTo": ["id"],
+          "columnsFrom": [
+            "stop_id"
+          ],
+          "columnsTo": [
+            "id"
+          ],
           "onDelete": "no action",
           "onUpdate": "no action"
         }
@@ -217,7 +252,10 @@
       "compositePrimaryKeys": {
         "pattern_stops_pattern_id_seq_pk": {
           "name": "pattern_stops_pattern_id_seq_pk",
-          "columns": ["pattern_id", "seq"]
+          "columns": [
+            "pattern_id",
+            "seq"
+          ]
         }
       },
       "uniqueConstraints": {},
@@ -272,14 +310,34 @@
           "notNull": true
         }
       },
-      "indexes": {},
+      "indexes": {
+        "patterns_shape_gist": {
+          "name": "patterns_shape_gist",
+          "columns": [
+            {
+              "expression": "shape",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            }
+          ],
+          "isUnique": false,
+          "concurrently": false,
+          "method": "gist",
+          "with": {}
+        }
+      },
       "foreignKeys": {
         "patterns_route_id_routes_id_fk": {
           "name": "patterns_route_id_routes_id_fk",
           "tableFrom": "patterns",
           "tableTo": "routes",
-          "columnsFrom": ["route_id"],
-          "columnsTo": ["id"],
+          "columnsFrom": [
+            "route_id"
+          ],
+          "columnsTo": [
+            "id"
+          ],
           "onDelete": "no action",
           "onUpdate": "no action"
         }
@@ -397,8 +455,12 @@
           "name": "segment_times_pattern_id_patterns_id_fk",
           "tableFrom": "segment_times",
           "tableTo": "patterns",
-          "columnsFrom": ["pattern_id"],
-          "columnsTo": ["id"],
+          "columnsFrom": [
+            "pattern_id"
+          ],
+          "columnsTo": [
+            "id"
+          ],
           "onDelete": "no action",
           "onUpdate": "no action"
         }
@@ -406,7 +468,12 @@
       "compositePrimaryKeys": {
         "segment_times_pattern_id_from_seq_hour_band_day_type_pk": {
           "name": "segment_times_pattern_id_from_seq_hour_band_day_type_pk",
-          "columns": ["pattern_id", "from_seq", "hour_band", "day_type"]
+          "columns": [
+            "pattern_id",
+            "from_seq",
+            "hour_band",
+            "day_type"
+          ]
         }
       },
       "uniqueConstraints": {},

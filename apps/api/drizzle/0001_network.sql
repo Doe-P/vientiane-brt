@@ -76,4 +76,6 @@ ALTER TABLE "pattern_stops" ADD CONSTRAINT "pattern_stops_stop_id_stops_id_fk" F
 ALTER TABLE "patterns" ADD CONSTRAINT "patterns_route_id_routes_id_fk" FOREIGN KEY ("route_id") REFERENCES "public"."routes"("id") ON DELETE no action ON UPDATE no action;--> statement-breakpoint
 ALTER TABLE "segment_times" ADD CONSTRAINT "segment_times_pattern_id_patterns_id_fk" FOREIGN KEY ("pattern_id") REFERENCES "public"."patterns"("id") ON DELETE no action ON UPDATE no action;--> statement-breakpoint
 CREATE INDEX "alerts_starts_at_ends_at_idx" ON "alerts" USING btree ("starts_at","ends_at");--> statement-breakpoint
+CREATE INDEX "pattern_stops_stop_id_idx" ON "pattern_stops" USING btree ("stop_id");--> statement-breakpoint
+CREATE INDEX "patterns_shape_gist" ON "patterns" USING gist ("shape");--> statement-breakpoint
 CREATE INDEX "stops_location_gist" ON "stops" USING gist ("location");
