@@ -56,6 +56,7 @@ export interface SegmentTimeRow {
   hour_band: number
   day_type: string
   median_s: number
+  p90_s: number
 }
 
 /** The six row arrays architecture.md §3 loads at start. */
@@ -74,6 +75,11 @@ export interface NetPatternStop {
   dist_m: number
 }
 
+export interface NetSegmentTime {
+  median_s: number
+  p90_s: number
+}
+
 export interface NetPattern {
   id: string
   route_id: string
@@ -84,8 +90,8 @@ export interface NetPattern {
   length_m: number
   stops: NetPatternStop[]
   headways: Headway[]
-  /** `${hour_band}|${day_type}|${from_seq}` → `median_s`. */
-  segments: Map<string, number>
+  /** `${hour_band}|${day_type}|${from_seq}` → median and p90 seconds. */
+  segments: Map<string, NetSegmentTime>
 }
 
 export interface NetRoute {
@@ -396,7 +402,10 @@ export function buildNetwork(rows: NetworkRows): Network {
       throw new Error(`segment time references an unknown pattern ${row.pattern_id}`)
     }
     const day = asDayType(row.day_type)
-    pattern.segments.set(segmentKey(row.hour_band, day, row.from_seq), row.median_s)
+    pattern.segments.set(segmentKey(row.hour_band, day, row.from_seq), {
+      median_s: row.median_s,
+      p90_s: row.p90_s,
+    })
   }
 
   return { routesById, patternsById, stopsById }
@@ -449,6 +458,7 @@ export async function loadNetwork(db: Db): Promise<NetworkRows> {
       hour_band: segmentTimes.hour_band,
       day_type: segmentTimes.day_type,
       median_s: segmentTimes.median_s,
+      p90_s: segmentTimes.p90_s,
     })
     .from(segmentTimes)
 
@@ -494,6 +504,7 @@ export async function loadNetwork(db: Db): Promise<NetworkRows> {
       hour_band: finiteNumber(row.hour_band),
       day_type: textValue(row.day_type),
       median_s: finiteNumber(row.median_s),
+      p90_s: finiteNumber(row.p90_s),
     })),
   }
 }
@@ -531,6 +542,11 @@ export class NetworkStore {
     const next = buildNetwork(rows)
     this.typicalMemo.clear()
     this.network = next
+  }
+
+  /** The current network, for the live tick and `ride`. */
+  snapshot(): Network {
+    return this.network
   }
 
   routes(): RouteItem[] {
@@ -665,12 +681,12 @@ export class NetworkStore {
 
     for (const stop of pattern.stops) {
       for (let fromSeq = coveredUntil; fromSeq < stop.seq; fromSeq += 1) {
-        const median = pattern.segments.get(segmentKey(band, day, fromSeq))
-        if (median === undefined) {
+        const segment = pattern.segments.get(segmentKey(band, day, fromSeq))
+        if (segment === undefined) {
           missing.push(fromSeq)
           sum += this.defaultSegmentS
         } else {
-          sum += median
+          sum += segment.median_s
         }
       }
       coveredUntil = stop.seq

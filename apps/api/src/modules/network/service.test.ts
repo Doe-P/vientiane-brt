@@ -44,9 +44,16 @@ function rows(overrides?: Partial<Pick<NetworkRows, 'segmentTimes'>>): NetworkRo
   ]
 
   const segmentTimes: SegmentTimeRow[] = overrides?.segmentTimes ?? [
-    { pattern_id: 'p0', from_seq: 1, hour_band: 10, day_type: 'weekday', median_s: 100 },
-    { pattern_id: 'p0', from_seq: 1, hour_band: 15, day_type: 'weekday', median_s: 40 },
-    { pattern_id: 'p0', from_seq: 2, hour_band: 15, day_type: 'weekday', median_s: 50 },
+    {
+      pattern_id: 'p0',
+      from_seq: 1,
+      hour_band: 10,
+      day_type: 'weekday',
+      median_s: 100,
+      p90_s: 140,
+    },
+    { pattern_id: 'p0', from_seq: 1, hour_band: 15, day_type: 'weekday', median_s: 40, p90_s: 60 },
+    { pattern_id: 'p0', from_seq: 2, hour_band: 15, day_type: 'weekday', median_s: 50, p90_s: 70 },
   ]
 
   return {
