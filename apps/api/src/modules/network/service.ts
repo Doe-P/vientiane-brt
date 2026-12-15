@@ -1,11 +1,5 @@
 import { sql } from 'drizzle-orm'
-import {
-  type DayType,
-  type Headway,
-  dayType,
-  haversineM,
-  hourBand,
-} from '../../../../../packages/shared/src/index'
+import { type DayType, type Headway, dayType, haversineM, hourBand } from '@vientiane-brt/shared'
 import type { Db } from '../../db/client'
 import { headways, patternStops, patterns, routes, segmentTimes, stops } from '../../db/schema'
 import type { GeoJsonLineString } from '../../db/types'

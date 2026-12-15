@@ -1,5 +1,5 @@
 import { describe, expect, spyOn, test } from 'bun:test'
-import { haversineM } from '../../../../../packages/shared/src/index'
+import { haversineM } from '@vientiane-brt/shared'
 import {
   buildNetwork,
   NetworkStore,

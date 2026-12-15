@@ -1,10 +1,5 @@
 import { beforeAll, describe, expect, test } from 'bun:test'
-import {
-  type DayType,
-  dayType,
-  haversineM,
-  hourBand,
-} from '../../../../../packages/shared/src/index'
+import { type DayType, dayType, haversineM, hourBand } from '@vientiane-brt/shared'
 import { loadConfig } from '../../config'
 import { createApp } from '../../index'
 import { NetworkStore, type NetworkRows, type SegmentTimeRow, type StopRow } from './service'
