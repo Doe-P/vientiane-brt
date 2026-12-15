@@ -15,6 +15,7 @@ const configSchema = t.Object({
   NODE_ENV: t.Union([t.Literal('development'), t.Literal('test'), t.Literal('production')], {
     default: 'development',
   }),
+  DEV_FAKE_VEHICLES: t.Optional(t.String()),
 })
 
 export type NodeEnv = 'development' | 'test' | 'production'
@@ -25,7 +26,11 @@ export interface Config {
     readonly PORT: number
     readonly CORS_ORIGIN: string
     readonly NODE_ENV: NodeEnv
+    /** Raw `DEV_FAKE_VEHICLES`, empty by default. */
+    readonly DEV_FAKE_VEHICLES: string
   }
+  /** Dev-only fake vehicle pattern ids (task ARR-T-07); empty by default. */
+  readonly devFakeVehicles: readonly string[]
   readonly tuning: {
     readonly liveMaxAgeS: number
     readonly staleToScheduleS: number
@@ -56,7 +61,7 @@ const tuning: Config['tuning'] = Object.freeze({
   defaultSegmentS: 90,
 })
 
-const ENV_KEYS = ['DATABASE_URL', 'PORT', 'CORS_ORIGIN', 'NODE_ENV'] as const
+const ENV_KEYS = ['DATABASE_URL', 'PORT', 'CORS_ORIGIN', 'NODE_ENV', 'DEV_FAKE_VEHICLES'] as const
 
 function toCandidate(env: Record<string, string | undefined>): Record<string, unknown> {
   const candidate: Record<string, unknown> = {}
@@ -68,6 +73,14 @@ function toCandidate(env: Record<string, string | undefined>): Record<string, un
   }
 
   return candidate
+}
+
+/** Comma-separated pattern ids, trimmed; empty entries are ignored. */
+function parsePatternIds(value: string): string[] {
+  return value
+    .split(',')
+    .map((patternId) => patternId.trim())
+    .filter((patternId) => patternId !== '')
 }
 
 /**
@@ -88,13 +101,21 @@ export function loadConfig(env: Record<string, string | undefined>): Config {
     throw new ConfigError(`Missing or invalid env: ${names.join(', ')}`)
   }
 
+  const devFakeVehicles = parsePatternIds(candidate.DEV_FAKE_VEHICLES ?? '')
+
+  if (candidate.NODE_ENV === 'production' && devFakeVehicles.length > 0) {
+    throw new ConfigError('DEV_FAKE_VEHICLES is not allowed in production')
+  }
+
   return Object.freeze({
     env: Object.freeze({
       DATABASE_URL: candidate.DATABASE_URL,
       PORT: candidate.PORT,
       CORS_ORIGIN: candidate.CORS_ORIGIN,
       NODE_ENV: candidate.NODE_ENV,
+      DEV_FAKE_VEHICLES: candidate.DEV_FAKE_VEHICLES ?? '',
     }),
+    devFakeVehicles: Object.freeze(devFakeVehicles),
     tuning,
   })
 }

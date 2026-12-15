@@ -15,3 +15,14 @@ export const headwaySchema = t.Object({
   end_time: hhmmSchema,
   headway_s: t.Integer({ minimum: 1 }),
 })
+
+/** Shared `Arrival` object (api-spec.md, api-mapping.md → `lib/schemas.ts`). */
+export const arrivalSchema = t.Object({
+  source: t.Union([t.Literal('live'), t.Literal('report'), t.Literal('schedule')]),
+  eta_s: t.Integer({ minimum: 0 }),
+  eta_min_s: t.Integer({ minimum: 0 }),
+  eta_max_s: t.Integer({ minimum: 0 }),
+  headway_s: t.Nullable(t.Integer({ minimum: 1 })),
+  vehicle_id: t.Nullable(t.String()),
+  data_age_s: t.Nullable(t.Integer({ minimum: 0 })),
+})
