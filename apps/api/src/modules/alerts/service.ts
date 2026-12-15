@@ -1,5 +1,5 @@
 import { asc, gt, isNull, or } from 'drizzle-orm'
-import { toVientianeIso } from '../../../../../packages/shared/src/time'
+import { toVientianeIso } from '@vientiane-brt/shared'
 import type { Db } from '../../db/client'
 import { alerts } from '../../db/schema'
 
