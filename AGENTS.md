@@ -40,7 +40,7 @@ Domain terms: `CONTEXT.md`. Details: `docs/project/` (start at `docs/README.md`)
 Baseline: `feature/impl-arrivals` after #9 and #11 (lint 0 errors / 0 warnings, typecheck 0; test counts per workspace below).
 1. `bun run lint` — 0 errors and no NEW warnings vs baseline (baseline: 0 errors, 0 warnings).
 2. `bun run typecheck` — 0 errors (baseline: 0).
-3. `bun run test` — 0 failures (baseline: api 80 pass / 20 skip / 0 fail without a database, 94 pass / 0 fail with one (#6, #9, #11); web 41 pass / 0 fail; shared 39 pass / 0 fail). Judge from the runner's summary per workspace (`N pass` / `N fail`), not the last log line.
+3. `bun run test` — 0 failures (baseline: api 102 pass / 27 skip / 0 fail without a database, 121 pass / 0 fail with one (#6, #7, #9, #11); web 41 pass / 0 fail; shared 39 pass / 0 fail). Judge from the runner's summary per workspace (`N pass` / `N fail`), not the last log line.
 4. `bun run build` — every workspace builds (baseline: api and web build; shared has no build script).
 
 ## Commands
@@ -50,6 +50,7 @@ Baseline: `feature/impl-arrivals` after #9 and #11 (lint 0 errors / 0 warnings, 
   Web: `VITE_API_URL=http://localhost:3000 VITE_WS_URL=ws://localhost:3000/ws bun run dev:web`.
   There are no `.env*` files: pass env vars in the shell.
 - Migrate: `DATABASE_URL=postgres://brt:brt@localhost:5432/brt bun run --filter '@vientiane-brt/api' db:migrate`
+- Import data: `DATABASE_URL=postgres://brt:brt@localhost:5432/brt bun run --filter '@vientiane-brt/api' import:gtfs apps/api/fixtures/gtfs-line1` (the placeholder Line 1; replaces the network tables in one transaction, so restart the API afterwards)
 
 ## Forbidden
 - Reading, printing, editing or committing: `.env*`, `*.pem`, `*.key`, `*.p12`, `*.pfx`, `.npmrc`, `bunfig.toml`, `serviceAccount*.json`, `*-credentials.json`, `credentials.json`, `.dev.vars`, `.wrangler/` (none exist yet), and any `.env*` file.
