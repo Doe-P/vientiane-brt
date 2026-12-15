@@ -1,0 +1,2 @@
+route_id,route_short_name,route_long_name,route_color
+L1,1,ສາຍ 1: ປະຕູໄຊ – ດົງໂດກ,1e88e5
