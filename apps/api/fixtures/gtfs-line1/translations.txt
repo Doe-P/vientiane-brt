@@ -1,0 +1,25 @@
+table_name,field_name,language,translation,record_id
+routes,route_long_name,en,Line 1: Patuxai – Dongdok,L1
+stops,stop_name,en,Patuxai,S01
+stops,stop_name,en,Lane Xang Avenue,S02
+stops,stop_name,en,Ministry of Foreign Affairs,S03
+stops,stop_name,en,Pangkham Road,S04
+stops,stop_name,en,Nam Phou Fountain,S05
+stops,stop_name,en,Setthathirath Road,S06
+stops,stop_name,en,Talat Sao,S07
+stops,stop_name,en,Presidential Palace,S08
+stops,stop_name,en,Wat Sisaket,S09
+stops,stop_name,en,Chao Anouvong Park,S10
+stops,stop_name,en,Mekong Riverside,S11
+stops,stop_name,en,Ban Anou,S12
+stops,stop_name,en,Nongbone Road,S13
+stops,stop_name,en,That Luang,S14
+stops,stop_name,en,Sikhottabong,S15
+stops,stop_name,en,Km 2,S16
+stops,stop_name,en,National University,S17
+stops,stop_name,en,Dongdok,S18
+stops,stop_name,en,Sokpaluang,S19
+stops,stop_name,en,That Luang Tai,S20
+stops,stop_name,en,Depot,S99
+trips,trip_headsign,en,Dongdok,L1_T0
+trips,trip_headsign,en,Patuxai,L1_T1

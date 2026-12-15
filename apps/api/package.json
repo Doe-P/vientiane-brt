@@ -12,7 +12,8 @@
     "typecheck": "tsc --noEmit",
     "test": "bun test",
     "db:generate": "drizzle-kit generate",
-    "db:migrate": "bun src/db/migrate.ts"
+    "db:migrate": "bun src/db/migrate.ts",
+    "import:gtfs": "bun src/db/import-gtfs.ts"
   },
   "dependencies": {
     "@elysiajs/cors": "^1.4.3",

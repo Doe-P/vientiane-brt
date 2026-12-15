@@ -1,0 +1,3 @@
+route_id,trip_id,direction_id,trip_headsign,shape_id
+L1,L1_T0,0,ດົງໂດກ,L1_S0
+L1,L1_T1,1,ປະຕູໄຊ,L1_S1
