@@ -149,6 +149,9 @@ describe.skipIf(url === undefined)('loadNetwork', () => {
     expect(network.patternsById.get(p1)?.headways).toEqual([
       { start_time: '07:00', end_time: '21:40', headway_s: 480 },
     ])
-    expect(network.patternsById.get(p0)?.segments.get('10|weekday|1')).toBe(80)
+    expect(network.patternsById.get(p0)?.segments.get('10|weekday|1')).toEqual({
+      median_s: 80,
+      p90_s: 100,
+    })
   })
 })

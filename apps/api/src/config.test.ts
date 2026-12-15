@@ -25,7 +25,9 @@ describe('loadConfig', () => {
       PORT: 3000,
       CORS_ORIGIN: validEnv.CORS_ORIGIN,
       NODE_ENV: 'development',
+      DEV_FAKE_VEHICLES: '',
     })
+    expect(config.devFakeVehicles).toEqual([])
   })
 
   test('returns the ADR-0005 tuning values', () => {
@@ -81,6 +83,31 @@ describe('loadConfig', () => {
     expect(message).toContain('CORS_ORIGIN')
     expect(message).not.toContain(secret)
     expect(message).not.toContain('super-secret')
+  })
+
+  test('parses DEV_FAKE_VEHICLES into trimmed pattern ids', () => {
+    const config = loadConfig({ ...validEnv, DEV_FAKE_VEHICLES: ' L1-0, L1-1 ,, ' })
+
+    expect(config.env.DEV_FAKE_VEHICLES).toBe(' L1-0, L1-1 ,, ')
+    expect(config.devFakeVehicles).toEqual(['L1-0', 'L1-1'])
+  })
+
+  test('defaults DEV_FAKE_VEHICLES to an empty list', () => {
+    expect(loadConfig(validEnv).devFakeVehicles).toEqual([])
+  })
+
+  test('refuses DEV_FAKE_VEHICLES in production', () => {
+    const message = messageOf(() =>
+      loadConfig({ ...validEnv, NODE_ENV: 'production', DEV_FAKE_VEHICLES: 'L1-0' }),
+    )
+
+    expect(message).toBe('DEV_FAKE_VEHICLES is not allowed in production')
+  })
+
+  test('allows DEV_FAKE_VEHICLES outside production', () => {
+    expect(() =>
+      loadConfig({ ...validEnv, NODE_ENV: 'development', DEV_FAKE_VEHICLES: 'L1-0' }),
+    ).not.toThrow()
   })
 })
 

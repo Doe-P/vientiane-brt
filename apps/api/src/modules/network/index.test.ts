@@ -39,8 +39,8 @@ function allBands(): SegmentTimeRow[] {
   for (const day_type of ['weekday', 'weekend'] as const) {
     for (let hour_band = 0; hour_band < 24; hour_band += 1) {
       segmentTimes.push(
-        { pattern_id: 'L1-0', from_seq: 1, hour_band, day_type, median_s: 120 },
-        { pattern_id: 'L1-0', from_seq: 2, hour_band, day_type, median_s: 80 },
+        { pattern_id: 'L1-0', from_seq: 1, hour_band, day_type, median_s: 120, p90_s: 180 },
+        { pattern_id: 'L1-0', from_seq: 2, hour_band, day_type, median_s: 80, p90_s: 120 },
       )
     }
   }
