@@ -36,6 +36,7 @@ describe('loadConfig', () => {
       liveTickMs: 5000,
       patternArrivalsThrottleMs: 5000,
       wsMaxSubscriptions: 10,
+      defaultSegmentS: 90,
     })
   })
 

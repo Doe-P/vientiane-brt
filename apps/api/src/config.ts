@@ -33,6 +33,8 @@ export interface Config {
     readonly liveTickMs: number
     readonly patternArrivalsThrottleMs: number
     readonly wsMaxSubscriptions: number
+    /** Seconds used when a segment time is missing. 90 s is about 500 m at 20 km/h. */
+    readonly defaultSegmentS: number
   }
 }
 
@@ -51,6 +53,7 @@ const tuning: Config['tuning'] = Object.freeze({
   liveTickMs: 5000,
   patternArrivalsThrottleMs: 5000,
   wsMaxSubscriptions: 10,
+  defaultSegmentS: 90,
 })
 
 const ENV_KEYS = ['DATABASE_URL', 'PORT', 'CORS_ORIGIN', 'NODE_ENV'] as const
