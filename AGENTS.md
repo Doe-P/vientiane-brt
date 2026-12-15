@@ -13,7 +13,7 @@ Domain terms: `CONTEXT.md`. Details: `docs/project/` (start at `docs/README.md`)
 ## Architecture (as-is)
 - Web: SPA, React Router. Folders under `apps/web/src` (ADR-0004): `main.tsx`, `App.tsx`, `config.ts`, `pages/`, `components/`, `features/<feature>/`, `lib/`, `locales/`, `styles/`. Pages in `apps/web/src/pages/`, shared UI in `apps/web/src/components/`.
 - API: one Elysia plugin per feature in `apps/api/src/modules/<feature>/` (`index.ts` routes, `service.ts` logic, `schemas.ts`, `*.test.ts`; ADR-0004), mounted in
-  `apps/api/src/index.ts`. Prefix `/api/v1`. WebSocket: WebSocket `/ws` pushes `arrivals` and `vehicles` (planned, from docs). Jobs: 03:00 refresh `segment_times` and delete data older than 30 days; 02:00 `pg_dump` to R2 (planned, from docs).
+  `apps/api/src/index.ts`. Prefix `/api/v1`. The network is loaded into memory at start (`modules/network`). WebSocket: WebSocket `/ws` pushes `arrivals` and `vehicles` (planned, from docs). Jobs: 03:00 refresh `segment_times` and delete data older than 30 days; 02:00 `pg_dump` to R2 (planned, from docs).
 - The web talks to the API over HTTP/WebSocket only. It may import the API's exported `App` **type** for
   Eden Treaty, never API runtime code; the API never imports from `apps/web`. Shared types: Eden Treaty (`typeof app`) plus `packages/shared`.
 
@@ -40,7 +40,7 @@ Domain terms: `CONTEXT.md`. Details: `docs/project/` (start at `docs/README.md`)
 Baseline: `feature/impl-arrivals` after #8 and #13 (lint 0 errors / 0 warnings, typecheck 0; test counts per workspace below).
 1. `bun run lint` — 0 errors and no NEW warnings vs baseline (baseline: 0 errors, 0 warnings).
 2. `bun run typecheck` — 0 errors (baseline: 0).
-3. `bun run test` — 0 failures (baseline: api 31 pass / 11 skip / 0 fail without a database, 40 pass / 0 fail with one (#6); web 41 pass / 0 fail; shared 37 pass / 0 fail). Judge from the runner's summary per workspace (`N pass` / `N fail`), not the last log line.
+3. `bun run test` — 0 failures (baseline: api 60 pass / 17 skip / 0 fail without a database, 73 pass / 0 fail with one (#6, #9); web 41 pass / 0 fail; shared 37 pass / 0 fail). Judge from the runner's summary per workspace (`N pass` / `N fail`), not the last log line.
 4. `bun run build` — every workspace builds (baseline: api and web build; shared has no build script).
 
 ## Commands

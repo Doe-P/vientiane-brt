@@ -1,4 +1,6 @@
-import { describe, expect, test } from 'bun:test'
+import { describe, expect, spyOn, test } from 'bun:test'
+import { loadConfig } from '../config'
+import { createApp } from '../index'
 import {
   AppError,
   NotFoundError,
@@ -7,6 +9,11 @@ import {
   ValidationError,
   errorBody,
 } from './errors'
+
+const cfg = loadConfig({
+  DATABASE_URL: 'postgres://brt:brt@localhost:5432/brt',
+  CORS_ORIGIN: 'http://localhost:5173',
+})
 
 describe('AppError subclasses', () => {
   const cases = [
@@ -54,5 +61,31 @@ describe('errorBody', () => {
     expect(errorBody('NOT_FOUND', 'Not found')).toEqual({
       error: { code: 'NOT_FOUND', message: 'Not found' },
     })
+  })
+})
+
+describe('validation logging', () => {
+  test('does not log lat or lon from a rejected nearby query', async () => {
+    const warn = spyOn(console, 'warn').mockImplementation(() => {})
+    try {
+      const response = await createApp(cfg).handle(
+        new Request('http://localhost/api/v1/stops/nearby?lat=999&lon=102.6'),
+      )
+
+      expect(response.status).toBe(400)
+      expect(await response.json()).toEqual({
+        error: { code: 'VALIDATION_FAILED', message: 'Invalid request' },
+      })
+      expect(warn.mock.calls).toEqual([['validation failed', 'GET', '/api/v1/stops/nearby']])
+      for (const call of warn.mock.calls) {
+        for (const arg of call) {
+          const text = typeof arg === 'string' ? arg : JSON.stringify(arg)
+          expect(text).not.toContain('999')
+          expect(text).not.toContain('102.6')
+        }
+      }
+    } finally {
+      warn.mockRestore()
+    }
   })
 })
