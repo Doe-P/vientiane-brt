@@ -3,20 +3,31 @@ import { Elysia } from 'elysia'
 import { ConfigError, getConfig, type Config } from './config'
 import { getDb } from './db/client'
 import { errorHandler } from './lib/errors'
+import { alertsModule } from './modules/alerts'
+import { AlertsService, dbAlertsSource } from './modules/alerts/service'
 import { networkModule } from './modules/network'
 import { loadNetwork, NetworkStore } from './modules/network/service'
 
 export interface AppDeps {
   network: NetworkStore
+  alerts: AlertsService
 }
 
 /** Builds the app. Tests pass a config so they never need env vars. */
 export function createApp(cfg: Config, deps: Partial<AppDeps> = {}) {
+  const lazyDb = () => getDb()
   const network = deps.network ?? new NetworkStore()
+  const alerts = deps.alerts ?? new AlertsService(dbAlertsSource(lazyDb))
+
   return new Elysia()
     .use(errorHandler)
     .use(cors({ origin: cfg.env.CORS_ORIGIN }))
-    .group('/api/v1', (app) => app.get('/health', () => ({ ok: true })).use(networkModule(network)))
+    .group('/api/v1', (app) =>
+      app
+        .get('/health', () => ({ ok: true }))
+        .use(networkModule(network))
+        .use(alertsModule(alerts)),
+    )
 }
 
 /** The type the web imports for Eden Treaty; never its runtime code. */

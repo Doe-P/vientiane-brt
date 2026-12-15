@@ -6,7 +6,7 @@ TypeScript monorepo `vientiane-brt` (PWA that shows Vientiane BRT passengers whe
 - `apps/api` — Elysia 1.4.32 API on Bun: REST + WebSocket (`@vientiane-brt/api`).
 - Other workspaces: `packages/shared` (`@vientiane-brt/shared`) — types, constants, time, schedule slots, arrival merge and route helpers.
 Languages: lo,en. Environments: local, production (env vars `DATABASE_URL`, `CORS_ORIGIN`, `ADMIN_PASSWORD_HASH`, `JWT_SECRET`, `R2_*` (API) and `VITE_API_URL`, `VITE_WS_URL` (web) (planned, from docs); no `.env*` files yet). Deploy: web on Cloudflare Pages; API + PostgreSQL/PostGIS on a VPS in Singapore (provider not chosen) with Docker Compose + Caddy; nightly backups to Cloudflare R2 (planned, from docs).
-Status: scaffolded — Bun workspaces, the Elysia API skeleton (`GET /api/v1/health`), the web skeleton (router, theme, i18n, query client, Eden client; #5), the database schema and first migrations (#6), the shared helpers (#8), the web shared components (#13) and the four gates exist; the other feature tasks (#7, #9–#12, #14–#22) follow. Values still marked "(planned, from docs)" come from `docs/` and must be confirmed when the code exists.
+Status: scaffolded — Bun workspaces, the Elysia API skeleton (`GET /api/v1/health`), the web skeleton (router, theme, i18n, query client, Eden client; #5), the database schema and first migrations (#6), the shared helpers (#8), the web shared components (#13), the API network module (#9), the API alerts module (#11) and the four gates exist; the other feature tasks (#7, #10, #12, #14–#22) follow. Values still marked "(planned, from docs)" come from `docs/` and must be confirmed when the code exists.
 Follow the existing code. Never invent new architecture, packages, or folder conventions.
 Domain terms: `CONTEXT.md`. Details: `docs/project/` (start at `docs/README.md`).
 
@@ -37,10 +37,10 @@ Domain terms: `CONTEXT.md`. Details: `docs/project/` (start at `docs/README.md`)
 - A bug fix ships with a test that fails before the fix.
 
 ## Quality gates (must pass before a task is "done")
-Baseline: `feature/impl-arrivals` after #8 and #13 (lint 0 errors / 0 warnings, typecheck 0; test counts per workspace below).
+Baseline: `feature/impl-arrivals` after #9 and #11 (lint 0 errors / 0 warnings, typecheck 0; test counts per workspace below).
 1. `bun run lint` — 0 errors and no NEW warnings vs baseline (baseline: 0 errors, 0 warnings).
 2. `bun run typecheck` — 0 errors (baseline: 0).
-3. `bun run test` — 0 failures (baseline: api 60 pass / 17 skip / 0 fail without a database, 73 pass / 0 fail with one (#6, #9); web 41 pass / 0 fail; shared 37 pass / 0 fail). Judge from the runner's summary per workspace (`N pass` / `N fail`), not the last log line.
+3. `bun run test` — 0 failures (baseline: api 80 pass / 20 skip / 0 fail without a database, 94 pass / 0 fail with one (#6, #9, #11); web 41 pass / 0 fail; shared 39 pass / 0 fail). Judge from the runner's summary per workspace (`N pass` / `N fail`), not the last log line.
 4. `bun run build` — every workspace builds (baseline: api and web build; shared has no build script).
 
 ## Commands

@@ -7,6 +7,25 @@ function shifted(now: Date): Date {
   return new Date(now.getTime() + OFFSET_MS)
 }
 
+function pad2(value: number): string {
+  return String(value).padStart(2, '0')
+}
+
+/**
+ * Vientiane local time with a numeric offset.
+ * Seconds are always present and milliseconds are dropped.
+ */
+export function toVientianeIso(date: Date): string {
+  const local = shifted(date)
+  const year = String(local.getUTCFullYear()).padStart(4, '0')
+  const month = pad2(local.getUTCMonth() + 1)
+  const day = pad2(local.getUTCDate())
+  const hour = pad2(local.getUTCHours())
+  const minute = pad2(local.getUTCMinutes())
+  const second = pad2(local.getUTCSeconds())
+  return `${year}-${month}-${day}T${hour}:${minute}:${second}+07:00`
+}
+
 /** Local seconds since midnight in Vientiane, with milliseconds as a fraction. */
 export function secondsAfterLocalMidnight(now: Date): number {
   const local = shifted(now)
